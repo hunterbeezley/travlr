@@ -521,13 +521,23 @@ function MapComponent() {
         const concept = matchConcept(query)
         setMatchedConcept(concept)
 
+        // Concepts with a textQuery (dietary attributes, "pet friendly",
+        // "live music" - things no Places *type* can express) use Text
+        // Search instead of a type-filtered Nearby Search.
         const conceptPlacesPromise = concept && mapCenter
-          ? fetch(`/api/google-places/nearby?${new URLSearchParams({
-              lat: mapCenter.lat().toString(),
-              lng: mapCenter.lng().toString(),
-              radius: '15000',
-              types: concept.placeTypes.join(',')
-            }).toString()}`).then(r => r.json())
+          ? concept.textQuery
+            ? fetch(`/api/google-places/search-text?${new URLSearchParams({
+                query: concept.textQuery,
+                lat: mapCenter.lat().toString(),
+                lng: mapCenter.lng().toString(),
+                radius: '15000'
+              }).toString()}`).then(r => r.json())
+            : fetch(`/api/google-places/nearby?${new URLSearchParams({
+                lat: mapCenter.lat().toString(),
+                lng: mapCenter.lng().toString(),
+                radius: '15000',
+                types: concept.placeTypes.join(',')
+              }).toString()}`).then(r => r.json())
           : Promise.resolve(null)
 
         // Widen our own collection search with the concept's synonym
