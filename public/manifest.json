@@ -1,7 +1,7 @@
 {
-  "name": "Travlr - Map Your World",
+  "name": "Travlr - Curated Places",
   "short_name": "Travlr",
-  "description": "Discover and share amazing places with friends. Create collections, save pins, and explore the world together.",
+  "description": "Discover places through curators you trust. Follow tastemakers, save their collections, and build your own.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0C0C0E",

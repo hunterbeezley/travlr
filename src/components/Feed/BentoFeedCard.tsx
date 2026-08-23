@@ -228,8 +228,8 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
           }}
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <Heart size={12} color="var(--accent)" fill="var(--accent)" />
-            <strong style={{ color: 'var(--accent)', fontWeight: 600 }}>
+            <Heart size={12} color="#EF4444" fill="#EF4444" />
+            <strong style={{ color: 'var(--foreground)', fontWeight: 600 }}>
               {collection.stats?.likes_count || 0}
             </strong>
           </span>

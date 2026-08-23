@@ -309,11 +309,11 @@ export default function FeedCard({ activity, currentUserId }: FeedCardProps) {
           {target_data.stats && (
             <>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-                <Heart size={14} />
+                <Heart size={14} color="#EF4444" />
                 <strong style={{ color: 'var(--foreground)' }}>{target_data.stats.likes_count || 0}</strong>
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-                <Bookmark size={14} />
+                <Bookmark size={14} color="#3B82F6" />
                 <strong style={{ color: 'var(--foreground)' }}>{target_data.stats.saves_count || 0}</strong>
               </span>
               {target_data.stats.comments_count > 0 && (
