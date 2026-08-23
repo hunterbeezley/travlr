@@ -17,8 +17,8 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Travlr - Map Your World",
-  description: "Discover and share amazing places with friends. Create collections, save pins, and explore the world together.",
+  title: "Travlr - Curated Places",
+  description: "Discover places through curators you trust. Follow tastemakers, save their collections, and build your own.",
   applicationName: "Travlr",
   appleWebApp: {
     capable: true,
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://travlr.app",
     siteName: "Travlr",
-    title: "Travlr - Map Your World",
-    description: "Discover and share amazing places with friends",
+    title: "Travlr - Curated Places",
+    description: "Discover places through curators you trust.",
     images: [
       {
         url: "/og-image.png",
@@ -70,8 +70,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Travlr - Map Your World",
-    description: "Discover and share amazing places with friends",
+    title: "Travlr - Curated Places",
+    description: "Discover places through curators you trust.",
     images: ["/og-image.png"],
   },
 };
