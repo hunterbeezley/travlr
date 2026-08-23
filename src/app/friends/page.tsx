@@ -39,8 +39,10 @@ export default function FriendsPage() {
   const [loadingFriends, setLoadingFriends] = useState(true)
   const [following, setFollowing] = useState<Set<string>>(new Set())
   // People who follow the current user - drives "Follows you" / "Follow
-  // back" and, intersected with `following`, the Friends tab (mutual
-  // follows, matching how TikTok's Friends count is <= Following/Followers).
+  // back" wording on Suggested/Search rows. Not used to gate the Friends
+  // tab: in this product "friend" and "follow" are the same relationship
+  // (see get_friends_public_collections, which is just "collections from
+  // people you follow"), so a one-directional follow already counts.
   const [followerIds, setFollowerIds] = useState<Set<string>>(new Set())
   // Suggestions dismissed via "Remove" this session. Not persisted - there's
   // no schema for a durable dismissal list, and a suggestion resurfacing on
@@ -60,15 +62,14 @@ export default function FriendsPage() {
     }
   }, [user])
 
-  // Once we know both who the user follows and who follows the user, the
-  // mutual set is the Friends list. Re-derives whenever either changes, so
-  // following someone back from Suggested immediately surfaces them here
-  // without a separate refetch.
+  // The Friends list is just everyone the user follows, with profile data
+  // attached. Re-derives whenever `following` changes, so following someone
+  // from Suggested immediately surfaces them here without a separate fetch.
   useEffect(() => {
     if (!user) return
     loadFriends()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, following, followerIds])
+  }, [user, following])
 
   // Load which users the current user is following
   const loadFollowingState = async () => {
@@ -106,9 +107,9 @@ export default function FriendsPage() {
   const loadFriends = async () => {
     try {
       setLoadingFriends(true)
-      const mutualIds = Array.from(following).filter((id) => followerIds.has(id))
+      const followingIds = Array.from(following)
 
-      if (mutualIds.length === 0) {
+      if (followingIds.length === 0) {
         setFriends([])
         return
       }
@@ -116,7 +117,7 @@ export default function FriendsPage() {
       const { data, error } = await supabase
         .from('users')
         .select('id, username, full_name, bio, profile_image, location, email')
-        .in('id', mutualIds)
+        .in('id', followingIds)
 
       if (error) throw error
       setFriends(data || [])
@@ -732,7 +733,7 @@ export default function FriendsPage() {
               <EmptyState
                 icon={Users}
                 title="No Friends Yet"
-                description="Friends are people who follow you back. Follow someone from Suggested or Search to get started."
+                description="Follow someone from Suggested or Search and they'll show up here."
                 variant="subtle"
               />
             ) : (
