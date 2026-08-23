@@ -22,6 +22,9 @@ interface UserSearchResult {
   collection_count?: number
   mutual_friends?: number
   is_following?: boolean
+  // Present on rows from get_following_suggestions - a human-readable reason
+  // ("Friend of 3 people you follow", "Similar taste in collections", etc).
+  reason?: string
 }
 
 export default function FriendsPage() {
@@ -30,18 +33,42 @@ export default function FriendsPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState<UserSearchResult[]>([])
   const [suggestions, setSuggestions] = useState<UserSearchResult[]>([])
+  const [friends, setFriends] = useState<UserSearchResult[]>([])
   const [loading, setLoading] = useState(false)
   const [loadingSuggestions, setLoadingSuggestions] = useState(true)
+  const [loadingFriends, setLoadingFriends] = useState(true)
   const [following, setFollowing] = useState<Set<string>>(new Set())
-  const [activeTab, setActiveTab] = useState<'search' | 'suggestions'>('suggestions')
+  // People who follow the current user - drives "Follows you" / "Follow
+  // back" and, intersected with `following`, the Friends tab (mutual
+  // follows, matching how TikTok's Friends count is <= Following/Followers).
+  const [followerIds, setFollowerIds] = useState<Set<string>>(new Set())
+  // Suggestions dismissed via "Remove" this session. Not persisted - there's
+  // no schema for a durable dismissal list, and a suggestion resurfacing on
+  // next visit is an acceptable tradeoff over adding one for this pass.
+  const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set())
+  // Follow/unfollow requests in flight, keyed by user id, so a row's button
+  // can disable itself and a double-tap can't fire two conflicting requests.
+  const [pendingIds, setPendingIds] = useState<Set<string>>(new Set())
+  const [activeTab, setActiveTab] = useState<'search' | 'suggestions' | 'friends'>('suggestions')
 
-  // Load user suggestions and following state on mount
+  // Load user suggestions and following/follower state on mount
   useEffect(() => {
     if (user) {
       loadSuggestions()
       loadFollowingState()
+      loadFollowerIds()
     }
   }, [user])
+
+  // Once we know both who the user follows and who follows the user, the
+  // mutual set is the Friends list. Re-derives whenever either changes, so
+  // following someone back from Suggested immediately surfaces them here
+  // without a separate refetch.
+  useEffect(() => {
+    if (!user) return
+    loadFriends()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, following, followerIds])
 
   // Load which users the current user is following
   const loadFollowingState = async () => {
@@ -57,6 +84,46 @@ export default function FriendsPage() {
       setFollowing(followingIds)
     } catch (error) {
       logger.error('Error loading following state:', error)
+    }
+  }
+
+  // Load which users follow the current user
+  const loadFollowerIds = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('user_follows')
+        .select('follower_id')
+        .eq('following_id', user?.id)
+
+      if (error) throw error
+
+      setFollowerIds(new Set(data?.map((f: any) => f.follower_id) || []))
+    } catch (error) {
+      logger.error('Error loading follower state:', error)
+    }
+  }
+
+  const loadFriends = async () => {
+    try {
+      setLoadingFriends(true)
+      const mutualIds = Array.from(following).filter((id) => followerIds.has(id))
+
+      if (mutualIds.length === 0) {
+        setFriends([])
+        return
+      }
+
+      const { data, error } = await supabase
+        .from('users')
+        .select('id, username, full_name, bio, profile_image, location, email')
+        .in('id', mutualIds)
+
+      if (error) throw error
+      setFriends(data || [])
+    } catch (error) {
+      logger.error('Error loading friends:', error)
+    } finally {
+      setLoadingFriends(false)
     }
   }
 
@@ -128,6 +195,8 @@ export default function FriendsPage() {
   }, [searchQuery])
 
   const handleFollow = async (userId: string) => {
+    if (pendingIds.has(userId)) return
+    setPendingIds(prev => new Set(prev).add(userId))
     try {
       // Try RPC function first
       const { data, error: rpcError } = await supabase
@@ -156,10 +225,18 @@ export default function FriendsPage() {
     } catch (error) {
       logger.error('Error following user:', error)
       alert('Failed to follow user. Please try again.')
+    } finally {
+      setPendingIds(prev => {
+        const next = new Set(prev)
+        next.delete(userId)
+        return next
+      })
     }
   }
 
   const handleUnfollow = async (userId: string) => {
+    if (pendingIds.has(userId)) return
+    setPendingIds(prev => new Set(prev).add(userId))
     try {
       // Try RPC function first
       const { data, error: rpcError } = await supabase
@@ -191,138 +268,233 @@ export default function FriendsPage() {
     } catch (error) {
       logger.error('Error unfollowing user:', error)
       alert('Failed to unfollow user. Please try again.')
+    } finally {
+      setPendingIds(prev => {
+        const next = new Set(prev)
+        next.delete(userId)
+        return next
+      })
     }
   }
 
-  const renderUserCard = (user: UserSearchResult) => (
-    <div
-      key={user.id}
-      style={{
-        padding: '1rem',
-        background: 'var(--card)',
-        border: '1px solid var(--border)',
-        borderRadius: 'var(--radius-lg)',
-        transition: 'var(--transition)'
-      }}
-    >
-      <div style={{
-        display: 'flex',
-        alignItems: 'flex-start',
-        gap: '1rem'
-      }}>
-        {/* Avatar */}
-        <div
-          onClick={() => router.push(`/profile/${user.id}`)}
-          style={{ cursor: 'pointer' }}
-        >
-          <UserAvatar
-            profileImageUrl={user.profile_image}
-            email={user.email || user.username || ''}
-            size="large"
-          />
-        </div>
+  // "Remove" on a suggestion just hides it from this session's list - there
+  // is no durable dismissal table to persist it against.
+  const handleDismissSuggestion = (userId: string) => {
+    setDismissedIds(prev => new Set(prev).add(userId))
+  }
 
-        {/* User Info */}
-        <div style={{ flex: 1, minWidth: 0 }}>
+  // A row's button reads "Following" once followed, "Follow back" when the
+  // other person already follows the current user and it isn't mutual yet,
+  // and "Follow" otherwise - matching TikTok's suggested-friends wording.
+  const getButtonLabel = (userId: string) => {
+    if (following.has(userId)) return 'Following'
+    if (followerIds.has(userId)) return 'Follow back'
+    return 'Follow'
+  }
+
+  // contextLine: the small relationship line under the username ("Follows
+  // you", "Friend of 3 people you follow", etc) - undefined renders nothing.
+  // onRemove/removeLabel: when present, shows a second button (dismiss a
+  // suggestion, or unfollow from the Friends tab) beside Follow/Following.
+  const renderUserCard = (
+    user: UserSearchResult,
+    options: { contextLine?: string; onRemove?: (userId: string) => void; removeLabel?: string } = {}
+  ) => {
+    const { contextLine, onRemove, removeLabel = 'Remove' } = options
+    const isPending = pendingIds.has(user.id)
+    const isFollowing = following.has(user.id)
+    const buttonLabel = getButtonLabel(user.id)
+
+    return (
+      <div
+        key={user.id}
+        style={{
+          padding: '1rem',
+          background: 'var(--card)',
+          border: '1px solid var(--border)',
+          transition: 'var(--transition)'
+        }}
+      >
+        <div style={{
+          display: 'flex',
+          alignItems: 'flex-start',
+          gap: '1rem',
+          marginBottom: onRemove ? '1rem' : 0
+        }}>
+          {/* Avatar */}
           <div
             onClick={() => router.push(`/profile/${user.id}`)}
             style={{ cursor: 'pointer' }}
           >
-            <h3 style={{
-              fontSize: '1rem',
-              fontWeight: '700',
-              marginBottom: '0.25rem',
-              fontFamily: 'var(--font-display)'
-            }}>
-              {user.full_name || user.username || user.email}
-            </h3>
-            <p style={{
-              fontSize: '0.875rem',
-              color: 'var(--muted-foreground)',
-              marginBottom: '0.5rem'
-            }}>
-              {user.username ? `@${user.username}` : user.email}
-            </p>
+            <UserAvatar
+              profileImageUrl={user.profile_image}
+              email={user.email || user.username || ''}
+              size="large"
+            />
           </div>
 
-          {user.bio && (
-            <p style={{
-              fontSize: '0.875rem',
-              color: 'var(--foreground)',
-              marginBottom: '0.75rem',
-              lineHeight: '1.5'
-            }}>
-              {user.bio}
-            </p>
-          )}
+          {/* User Info */}
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div
+              onClick={() => router.push(`/profile/${user.id}`)}
+              style={{ cursor: 'pointer' }}
+            >
+              <h3 style={{
+                fontSize: '1rem',
+                fontWeight: '700',
+                marginBottom: '0.25rem',
+                fontFamily: 'var(--font-display)'
+              }}>
+                {user.full_name || user.username || user.email}
+              </h3>
+              <p style={{
+                fontSize: '0.875rem',
+                color: 'var(--muted-foreground)',
+                marginBottom: '0.5rem'
+              }}>
+                {user.username ? `@${user.username}` : user.email}
+              </p>
+            </div>
 
-          {user.location && (
+            {contextLine && (
+              <p style={{
+                fontSize: '0.75rem',
+                color: 'var(--muted-foreground)',
+                marginBottom: '0.5rem'
+              }}>
+                {contextLine}
+              </p>
+            )}
+
+            {user.bio && (
+              <p style={{
+                fontSize: '0.875rem',
+                color: 'var(--foreground)',
+                marginBottom: '0.75rem',
+                lineHeight: '1.5'
+              }}>
+                {user.bio}
+              </p>
+            )}
+
+            {user.location && (
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.25rem',
+                fontSize: '0.75rem',
+                color: 'var(--muted-foreground)',
+                marginBottom: '0.75rem'
+              }}>
+                <MapPin size={12} strokeWidth={2} /> {user.location}
+              </div>
+            )}
+
+            {/* Stats */}
             <div style={{
               display: 'flex',
-              alignItems: 'center',
-              gap: '0.25rem',
+              gap: '1rem',
               fontSize: '0.75rem',
-              color: 'var(--muted-foreground)',
-              marginBottom: '0.75rem'
+              color: 'var(--muted-foreground)'
             }}>
-              <MapPin size={12} strokeWidth={2} /> {user.location}
+              {user.follower_count !== undefined && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                  <Users size={12} strokeWidth={2} /> {user.follower_count} followers
+                </span>
+              )}
+              {user.collection_count !== undefined && (
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                  <Folder size={12} strokeWidth={2} /> {user.collection_count} collections
+                </span>
+              )}
             </div>
-          )}
-
-          {/* Stats */}
-          <div style={{
-            display: 'flex',
-            gap: '1rem',
-            fontSize: '0.75rem',
-            color: 'var(--muted-foreground)',
-            marginBottom: '0.75rem'
-          }}>
-            {user.follower_count !== undefined && (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                <Users size={12} strokeWidth={2} /> {user.follower_count} followers
-              </span>
-            )}
-            {user.collection_count !== undefined && (
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                <Folder size={12} strokeWidth={2} /> {user.collection_count} collections
-              </span>
-            )}
           </div>
+
+          {/* Follow button - alone when there's no Remove pairing */}
+          {!onRemove && (
+            <button
+              onClick={() => isFollowing ? handleUnfollow(user.id) : handleFollow(user.id)}
+              disabled={isPending}
+              style={{
+                padding: '0.5rem 1rem',
+                background: isFollowing ? 'var(--muted)' : 'var(--accent)',
+                color: isFollowing ? 'var(--muted-foreground)' : 'white',
+                border: isFollowing ? '1px solid var(--border)' : 'none',
+                borderRadius: 'var(--radius)',
+                cursor: isPending ? 'default' : 'pointer',
+                opacity: isPending ? 0.6 : 1,
+                fontSize: '0.75rem',
+                fontWeight: '600',
+                fontFamily: 'var(--font-body)',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+                transition: 'var(--transition)'
+              }}
+              onMouseEnter={(e) => {
+                if (!isFollowing && !isPending) {
+                  e.currentTarget.style.background = 'var(--accent-hover)'
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!isFollowing && !isPending) {
+                  e.currentTarget.style.background = 'var(--accent)'
+                }
+              }}
+            >
+              {buttonLabel}
+            </button>
+          )}
         </div>
 
-        {/* Follow Button */}
-        <button
-          onClick={() => following.has(user.id) ? handleUnfollow(user.id) : handleFollow(user.id)}
-          style={{
-            padding: '0.5rem 1rem',
-            background: following.has(user.id) ? 'var(--muted)' : 'var(--accent)',
-            color: following.has(user.id) ? 'var(--muted-foreground)' : 'white',
-            border: following.has(user.id) ? '1px solid var(--border)' : 'none',
-            borderRadius: 'var(--radius)',
-            cursor: 'pointer',
-            fontSize: '0.75rem',
-            fontWeight: '600',
-            fontFamily: 'var(--font-body)',
-            whiteSpace: 'nowrap',
-            flexShrink: 0,
-            transition: 'var(--transition)'
-          }}
-          onMouseEnter={(e) => {
-            if (!following.has(user.id)) {
-              e.currentTarget.style.background = 'var(--accent-hover)'
-            }
-          }}
-          onMouseLeave={(e) => {
-            if (!following.has(user.id)) {
-              e.currentTarget.style.background = 'var(--accent)'
-            }
-          }}
-        >
-          {following.has(user.id) ? 'Following' : 'Follow'}
-        </button>
+        {/* Remove + Follow pair - a full-width row below the avatar/info,
+            matching the paired-button pattern on TikTok's friends list. */}
+        {onRemove && (
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <button
+              onClick={() => onRemove(user.id)}
+              disabled={isPending}
+              style={{
+                flex: 1,
+                padding: '0.5rem 1rem',
+                background: 'var(--muted)',
+                color: 'var(--foreground)',
+                border: '1px solid var(--border)',
+                borderRadius: 'var(--radius)',
+                cursor: isPending ? 'default' : 'pointer',
+                opacity: isPending ? 0.6 : 1,
+                fontSize: '0.75rem',
+                fontWeight: '600',
+                fontFamily: 'var(--font-body)',
+                transition: 'var(--transition)'
+              }}
+            >
+              {removeLabel}
+            </button>
+            <button
+              onClick={() => isFollowing ? handleUnfollow(user.id) : handleFollow(user.id)}
+              disabled={isPending}
+              style={{
+                flex: 1,
+                padding: '0.5rem 1rem',
+                background: isFollowing ? 'var(--muted)' : 'var(--accent)',
+                color: isFollowing ? 'var(--muted-foreground)' : 'white',
+                border: isFollowing ? '1px solid var(--border)' : 'none',
+                borderRadius: 'var(--radius)',
+                cursor: isPending ? 'default' : 'pointer',
+                opacity: isPending ? 0.6 : 1,
+                fontSize: '0.75rem',
+                fontWeight: '600',
+                fontFamily: 'var(--font-body)',
+                transition: 'var(--transition)'
+              }}
+            >
+              {buttonLabel}
+            </button>
+          </div>
+        )}
       </div>
-    </div>
-  )
+    )
+  }
 
   if (authLoading) {
     return (
@@ -439,6 +611,24 @@ export default function FriendsPage() {
           border: '1px solid var(--border)'
         }}>
           <button
+            onClick={() => setActiveTab('friends')}
+            style={{
+              flex: 1,
+              padding: '0.75rem',
+              background: activeTab === 'friends' ? 'var(--accent)' : 'transparent',
+              color: activeTab === 'friends' ? 'white' : 'var(--foreground)',
+              border: 'none',
+              borderRadius: 'var(--radius)',
+              cursor: 'pointer',
+              fontSize: '0.875rem',
+              fontWeight: '600',
+              fontFamily: 'var(--font-body)',
+              transition: 'var(--transition)'
+            }}
+          >
+            Friends{friends.length > 0 ? ` (${friends.length})` : ''}
+          </button>
+          <button
             onClick={() => setActiveTab('suggestions')}
             style={{
               flex: 1,
@@ -520,7 +710,37 @@ export default function FriendsPage() {
               </div>
             )}
 
-            {searchResults.map(renderUserCard)}
+            {searchResults.map((u) => renderUserCard(u, {
+              contextLine: followerIds.has(u.id) && !following.has(u.id) ? 'Follows you' : undefined
+            }))}
+          </div>
+        ) : activeTab === 'friends' ? (
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1rem'
+          }}>
+            {loadingFriends ? (
+              <div style={{
+                padding: '3rem',
+                textAlign: 'center'
+              }}>
+                <div className="spinner" style={{ width: '2rem', height: '2rem', margin: '0 auto 1rem' }} />
+                <p style={{ color: 'var(--muted-foreground)' }}>Loading friends...</p>
+              </div>
+            ) : friends.length === 0 ? (
+              <EmptyState
+                icon={Users}
+                title="No Friends Yet"
+                description="Friends are people who follow you back. Follow someone from Suggested or Search to get started."
+                variant="subtle"
+              />
+            ) : (
+              friends.map((u) => renderUserCard(u, {
+                onRemove: handleUnfollow,
+                removeLabel: 'Unfollow'
+              }))
+            )}
           </div>
         ) : (
           <div style={{
@@ -536,7 +756,7 @@ export default function FriendsPage() {
                 <div className="spinner" style={{ width: '2rem', height: '2rem', margin: '0 auto 1rem' }} />
                 <p style={{ color: 'var(--muted-foreground)' }}>Loading suggestions...</p>
               </div>
-            ) : suggestions.length === 0 ? (
+            ) : suggestions.filter((u) => !dismissedIds.has(u.id)).length === 0 ? (
               <EmptyState
                 icon={UserPlus}
                 title="No Suggestions Yet"
@@ -544,7 +764,13 @@ export default function FriendsPage() {
                 variant="subtle"
               />
             ) : (
-              suggestions.map(renderUserCard)
+              suggestions
+                .filter((u) => !dismissedIds.has(u.id))
+                .map((u) => renderUserCard(u, {
+                  contextLine: followerIds.has(u.id) ? 'Follows you' : (u.reason || undefined),
+                  onRemove: handleDismissSuggestion,
+                  removeLabel: 'Remove'
+                }))
             )}
           </div>
         )}
