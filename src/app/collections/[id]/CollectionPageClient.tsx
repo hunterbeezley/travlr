@@ -779,7 +779,6 @@ export default function CollectionPageClient({
       }}>
         <div className="collection-page-card" style={{
           background: 'var(--card)',
-          borderRadius: 'var(--radius)',
           border: '1px solid var(--border)',
           padding: '3rem',
           marginBottom: '2rem'
@@ -802,12 +801,12 @@ export default function CollectionPageClient({
                     width: '60px',
                     height: '6px',
                     background: collection.color,
-                    borderRadius: '3px',
+                    borderRadius: 'var(--radius-pill)',
                     marginBottom: '1.5rem'
                   }} />
 
                   <h1 style={{
-                    fontSize: '2.5rem',
+                    fontSize: 'clamp(2rem, 4vw, 3rem)',
                     fontWeight: '700',
                     color: 'var(--foreground)',
                     marginBottom: '1rem',
@@ -1024,7 +1023,7 @@ export default function CollectionPageClient({
               marginBottom: '1.5rem'
             }}>
               <h2 style={{
-                fontSize: '1.5rem',
+                fontSize: 'clamp(1.5rem, 3vw, 2rem)',
                 fontWeight: '700',
                 color: 'var(--foreground)',
                 fontFamily: 'var(--font-display)',
@@ -1243,7 +1242,7 @@ export default function CollectionPageClient({
                               router.push(`/collections/${pin.forked_from!.collectionId}`)
                             }}
                             style={{
-                              fontSize: '0.7rem',
+                              fontSize: '0.75rem',
                               color: 'var(--muted-foreground)',
                               marginBottom: '0.75rem',
                               cursor: 'pointer',
@@ -1371,7 +1370,7 @@ export default function CollectionPageClient({
           padding: '2rem'
         }}>
           <h2 style={{
-            fontSize: '1.5rem',
+            fontSize: 'clamp(1.5rem, 3vw, 2rem)',
             fontWeight: '700',
             color: 'var(--foreground)',
             marginBottom: '1.5rem',
@@ -1755,7 +1754,7 @@ export default function CollectionPageClient({
             padding: '2rem'
           }}>
             <h2 style={{
-              fontSize: '1.5rem',
+              fontSize: 'clamp(1.5rem, 3vw, 2rem)',
               fontWeight: '700',
               fontFamily: 'var(--font-display)',
               marginBottom: '1.5rem'
