@@ -46,23 +46,19 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
         gridTemplateColumns: '2fr 1fr',
         gridTemplateRows: '1fr 1fr',
         gap: '2px',
-        background: 'var(--line)',
-        borderRadius: 'var(--radius-xl)',
+        background: 'var(--border)',
         overflow: 'hidden',
         cursor: 'pointer',
-        transition: 'all 0.2s ease',
-        border: '1px solid transparent',
-        boxShadow: 'var(--shadow)'
+        transition: 'all 0.15s cubic-bezier(0.4, 0, 0.2, 1)',
+        border: '1px solid var(--border)'
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'var(--accent)'
+        e.currentTarget.style.borderColor = collection.color || 'var(--color-terracotta-muted)'
         e.currentTarget.style.transform = 'translateY(-2px)'
-        e.currentTarget.style.boxShadow = 'var(--shadow-lg)'
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = 'transparent'
+        e.currentTarget.style.borderColor = 'var(--border)'
         e.currentTarget.style.transform = 'translateY(0)'
-        e.currentTarget.style.boxShadow = 'var(--shadow)'
       }}
     >
       {/* Photo Tile (top-left, spans 2 rows) */}
@@ -71,7 +67,7 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
           gridRow: 'span 2',
           gridColumn: '1 / 2',
           position: 'relative',
-          background: 'var(--surface)',
+          background: 'var(--card)',
           overflow: 'hidden',
           minHeight: '154px'
         }}
@@ -145,7 +141,7 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
         style={{
           gridRow: '1 / 2',
           gridColumn: '2 / 3',
-          background: 'var(--surface)',
+          background: 'var(--card)',
           position: 'relative',
           overflow: 'hidden',
           minHeight: '76px'
@@ -184,7 +180,7 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
         style={{
           gridRow: '2 / 3',
           gridColumn: '2 / 3',
-          background: 'var(--surface)',
+          background: 'var(--card)',
           padding: '12px',
           display: 'flex',
           flexDirection: 'column',

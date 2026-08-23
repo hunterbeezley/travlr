@@ -44,21 +44,44 @@ export default function CollectionGrid({ collections, currentUserId }: Collectio
             key={collection.collection_id}
             style={{
               background: 'var(--card-elevated)',
-              borderRadius: 'var(--radius-xl)',
-              boxShadow: 'var(--shadow)',
+              border: '1px solid var(--border)',
               overflow: 'hidden',
-              transition: 'all 0.2s ease',
+              transition: 'all 0.15s cubic-bezier(0.4, 0, 0.2, 1)',
               position: 'relative'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-4px)'
-              e.currentTarget.style.boxShadow = 'var(--shadow-lg)'
+              e.currentTarget.style.borderColor = collection.color || 'var(--color-terracotta-muted)'
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'translateY(0)'
-              e.currentTarget.style.boxShadow = 'var(--shadow)'
+              e.currentTarget.style.borderColor = 'var(--border)'
             }}
           >
+            {/* Corner-bracket accent (Crop-Mark Rule): the collection's own color, per-item */}
+            <div style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '24px',
+              height: '24px',
+              borderTop: `2px solid ${collection.color || 'var(--color-terracotta-muted)'}`,
+              borderLeft: `2px solid ${collection.color || 'var(--color-terracotta-muted)'}`,
+              zIndex: 2,
+              pointerEvents: 'none'
+            }} />
+            <div style={{
+              position: 'absolute',
+              bottom: 0,
+              right: 0,
+              width: '24px',
+              height: '24px',
+              borderBottom: `2px solid ${collection.color || 'var(--color-terracotta-muted)'}`,
+              borderRight: `2px solid ${collection.color || 'var(--color-terracotta-muted)'}`,
+              zIndex: 2,
+              pointerEvents: 'none'
+            }} />
+
             {/* Image Grid */}
             {collection.sample_images && collection.sample_images.length > 0 && (
               <Link href={`/collections/${collection.collection_id}`}>

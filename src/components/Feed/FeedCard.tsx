@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import CollectionActions from '../Collection/CollectionActions'
 import UserAvatar from '../UserAvatar'
-import { User, MapPin, Heart, Bookmark, MessageCircle, TrendingUp, Sparkles, Plus } from 'lucide-react'
+import { User, MapPin, Heart, Bookmark, MessageCircle, Star, Sparkles, Plus } from 'lucide-react'
 
 interface FeedCardProps {
   activity: any
@@ -65,15 +65,15 @@ export default function FeedCard({ activity, currentUserId }: FeedCardProps) {
             alignItems: 'center',
             gap: '0.25rem',
             padding: '0.25rem 0.5rem',
-            background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))',
+            background: 'rgba(168, 85, 247, 0.15)',
+            color: '#A855F7',
             borderRadius: 'var(--radius-pill)',
             fontSize: '0.625rem',
             fontWeight: '700',
-            color: 'white',
             textTransform: 'uppercase',
             letterSpacing: '0.05em'
           }}>
-            <TrendingUp size={10} />
+            <Star size={10} />
             Popular
           </div>
         )
@@ -96,26 +96,49 @@ export default function FeedCard({ activity, currentUserId }: FeedCardProps) {
 
   if (!target_data) return null
 
+  const accentColor = target_data.color || 'var(--color-terracotta-muted)'
+
   return (
     <div style={{
       background: 'var(--card-elevated)',
-      borderRadius: 'var(--radius-xl)',
-      boxShadow: 'var(--shadow)',
       overflow: 'hidden',
-      transition: 'all 0.2s ease',
-      border: '1px solid transparent'
+      transition: 'all 0.15s cubic-bezier(0.4, 0, 0.2, 1)',
+      border: '1px solid var(--border)',
+      position: 'relative'
     }}
     onMouseEnter={(e) => {
-      e.currentTarget.style.borderColor = 'var(--accent)'
+      e.currentTarget.style.borderColor = accentColor
       e.currentTarget.style.transform = 'translateY(-2px)'
-      e.currentTarget.style.boxShadow = 'var(--shadow-lg)'
     }}
     onMouseLeave={(e) => {
-      e.currentTarget.style.borderColor = 'transparent'
+      e.currentTarget.style.borderColor = 'var(--border)'
       e.currentTarget.style.transform = 'translateY(0)'
-      e.currentTarget.style.boxShadow = 'var(--shadow)'
     }}
     >
+      {/* Corner-bracket accent (Crop-Mark Rule) */}
+      <div style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '24px',
+        height: '24px',
+        borderTop: `2px solid ${accentColor}`,
+        borderLeft: `2px solid ${accentColor}`,
+        zIndex: 2,
+        pointerEvents: 'none'
+      }} />
+      <div style={{
+        position: 'absolute',
+        bottom: 0,
+        right: 0,
+        width: '24px',
+        height: '24px',
+        borderBottom: `2px solid ${accentColor}`,
+        borderRight: `2px solid ${accentColor}`,
+        zIndex: 2,
+        pointerEvents: 'none'
+      }} />
+
       {/* Header: User Info */}
       <div style={{
         padding: '1rem',

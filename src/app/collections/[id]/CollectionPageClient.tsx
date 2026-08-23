@@ -611,38 +611,39 @@ export default function CollectionPageClient({
                           background: collection.color
                         }} />
                         <span style={{
-                          fontSize: '0.875rem',
-                          fontWeight: '600',
+                          fontSize: '0.75rem',
+                          fontWeight: 600,
                           color: 'white',
-                          fontFamily: 'var(--font-mono)',
-                          textTransform: 'uppercase'
+                          fontFamily: 'var(--font-body)',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.06em'
                         }}>
                           {pinCount} {pinCount === 1 ? 'PIN' : 'PINS'}
                         </span>
                       </div>
                       <h1 className="collection-hero-title" style={{
-                        fontSize: '2.5rem',
-                        fontWeight: '700',
-                        color: 'var(--accent)',
+                        fontSize: 'clamp(2rem, 4vw, 3rem)',
+                        fontWeight: 700,
+                        color: 'var(--foreground)',
                         margin: 0,
-                        fontFamily: 'var(--font-mono)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
+                        fontFamily: 'var(--font-display)',
+                        letterSpacing: '-0.02em',
+                        lineHeight: 1.2,
                         textShadow: '0 2px 8px rgba(0, 0, 0, 0.5)'
                       }}>
                         {collection.title}
                       </h1>
                     </div>
                   </div>
-                  {/* Corner brackets on hero image */}
+                  {/* Corner-bracket accent (Crop-Mark Rule): the collection's own color, not the brand accent */}
                   <div style={{
                     position: 'absolute',
                     top: 0,
                     left: 0,
                     width: '30px',
                     height: '30px',
-                    borderTop: '2px solid var(--color-red-muted)',
-                    borderLeft: '2px solid var(--color-red-muted)',
+                    borderTop: `2px solid ${collection.color}`,
+                    borderLeft: `2px solid ${collection.color}`,
                     zIndex: 10
                   }} />
                   <div style={{
@@ -651,8 +652,8 @@ export default function CollectionPageClient({
                     right: 0,
                     width: '30px',
                     height: '30px',
-                    borderBottom: '2px solid var(--color-red-muted)',
-                    borderRight: '2px solid var(--color-red-muted)',
+                    borderBottom: `2px solid ${collection.color}`,
+                    borderRight: `2px solid ${collection.color}`,
                     zIndex: 10
                   }} />
                 </>
@@ -714,38 +715,39 @@ export default function CollectionPageClient({
                           background: collection.color
                         }} />
                         <span style={{
-                          fontSize: '0.875rem',
-                          fontWeight: '600',
+                          fontSize: '0.75rem',
+                          fontWeight: 600,
                           color: 'white',
-                          fontFamily: 'var(--font-mono)',
-                          textTransform: 'uppercase'
+                          fontFamily: 'var(--font-body)',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.06em'
                         }}>
                           {pinCount} {pinCount === 1 ? 'PIN' : 'PINS'}
                         </span>
                       </div>
                       <h1 className="collection-hero-title" style={{
-                        fontSize: '2.5rem',
-                        fontWeight: '700',
-                        color: 'var(--accent)',
+                        fontSize: 'clamp(2rem, 4vw, 3rem)',
+                        fontWeight: 700,
+                        color: 'var(--foreground)',
                         margin: 0,
-                        fontFamily: 'var(--font-mono)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
+                        fontFamily: 'var(--font-display)',
+                        letterSpacing: '-0.02em',
+                        lineHeight: 1.2,
                         textShadow: '0 2px 8px rgba(0, 0, 0, 0.5)'
                       }}>
                         {collection.title}
                       </h1>
                     </div>
                   </div>
-                  {/* Corner brackets on hero map */}
+                  {/* Corner-bracket accent (Crop-Mark Rule): the collection's own color, not the brand accent */}
                   <div style={{
                     position: 'absolute',
                     top: 0,
                     left: 0,
                     width: '30px',
                     height: '30px',
-                    borderTop: '2px solid var(--color-red-muted)',
-                    borderLeft: '2px solid var(--color-red-muted)',
+                    borderTop: `2px solid ${collection.color}`,
+                    borderLeft: `2px solid ${collection.color}`,
                     zIndex: 10
                   }} />
                   <div style={{
@@ -754,8 +756,8 @@ export default function CollectionPageClient({
                     right: 0,
                     width: '30px',
                     height: '30px',
-                    borderBottom: '2px solid var(--color-red-muted)',
-                    borderRight: '2px solid var(--color-red-muted)',
+                    borderBottom: `2px solid ${collection.color}`,
+                    borderRight: `2px solid ${collection.color}`,
                     zIndex: 10
                   }} />
                 </>
