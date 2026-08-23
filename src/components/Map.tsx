@@ -10,6 +10,7 @@ import { DatabaseService, FriendsCollection, DiscoverCollectionInBounds, Collect
 import { logger } from '@/lib/logger'
 import { getCachedPlaces, setCachedPlaces } from '@/lib/placesCache'
 import { Z_INDEX, FAB } from '@/lib/mapUiConstants'
+import { matchConcept, SearchConcept } from '@/lib/searchConcepts'
 import { Search, Map as MapIcon, MapPin, Folder, X } from 'lucide-react'
 import PinCreationModal from './PinCreationModal'
 import PinEditModal from './PinEditModal'
@@ -268,6 +269,12 @@ function MapComponent() {
   const [peopleSearchResults, setPeopleSearchResults] = useState<PersonSearchResult[]>([])
   const [followingIds, setFollowingIds] = useState<Set<string>>(new Set())
 
+  // Concept-based ("quick snack" -> cafes/bakeries/takeout) search results -
+  // see src/lib/searchConcepts.ts. Populated alongside the literal
+  // autocomplete/collection/people results in handleSearch.
+  const [matchedConcept, setMatchedConcept] = useState<SearchConcept | null>(null)
+  const [conceptResults, setConceptResults] = useState<POI[]>([])
+
   // Create a blank collection directly from the map (no place required yet -
   // covers "I'm traveling but don't know what to add" before any pins exist)
   const [creatingBlankCollection, setCreatingBlankCollection] = useState(false)
@@ -486,6 +493,8 @@ function MapComponent() {
       setSearchResults([])
       setCollectionSearchResults([])
       setPeopleSearchResults([])
+      setConceptResults([])
+      setMatchedConcept(null)
       setIsSearching(false)
       setHasSearched(false)
       return
@@ -507,10 +516,39 @@ function MapComponent() {
 
         logger.log('🔍 Searching for:', query)
 
+        // Concept-based discovery ("quick snack" -> cafes/bakeries/takeout)
+        // alongside the literal search below - see src/lib/searchConcepts.ts
+        const concept = matchConcept(query)
+        setMatchedConcept(concept)
+
+        const conceptPlacesPromise = concept && mapCenter
+          ? fetch(`/api/google-places/nearby?${new URLSearchParams({
+              lat: mapCenter.lat().toString(),
+              lng: mapCenter.lng().toString(),
+              radius: '15000',
+              types: concept.placeTypes.join(',')
+            }).toString()}`).then(r => r.json())
+          : Promise.resolve(null)
+
+        // Widen our own collection search with the concept's synonym
+        // keywords, since a collection about "quick snacks" likely doesn't
+        // literally contain that phrase in its title/description.
+        const conceptCollectionsPromise = concept
+          ? Promise.all(concept.keywords.map(keyword =>
+              supabase.rpc('search_collections', {
+                search_query: keyword,
+                filter_category: null,
+                filter_location: null,
+                sort_by: 'relevance',
+                result_limit: 3
+              })
+            ))
+          : Promise.resolve([])
+
         // Search places, collections, and people in parallel - one search
         // bar covers everything (replaces the old standalone /search and
         // /friends pages)
-        const [placesResponse, collectionsResult, peopleResult] = await Promise.all([
+        const [placesResponse, collectionsResult, peopleResult, conceptPlacesData, conceptCollectionsResults] = await Promise.all([
           fetch(`/api/google-places/autocomplete?${params.toString()}`).then(r => r.json()),
           supabase.rpc('search_collections', {
             search_query: query.trim(),
@@ -522,8 +560,16 @@ function MapComponent() {
           supabase.rpc('search_users', {
             search_query: query.trim(),
             result_limit: 5
-          })
+          }),
+          conceptPlacesPromise,
+          conceptCollectionsPromise
         ])
+
+        if (conceptPlacesData && !conceptPlacesData.error) {
+          setConceptResults((conceptPlacesData.results || []).slice(0, 6))
+        } else {
+          setConceptResults([])
+        }
 
         if (placesResponse.error) {
           logger.error('Google Places API error:', placesResponse.error)
@@ -547,7 +593,18 @@ function MapComponent() {
           logger.error('Collection search error:', collectionsResult.error)
           setCollectionSearchResults([])
         } else {
-          setCollectionSearchResults(collectionsResult.data || [])
+          const mergedCollections: CollectionSearchResult[] = [...(collectionsResult.data || [])]
+          const seenCollectionIds = new Set(mergedCollections.map(c => c.id))
+          for (const keywordResult of conceptCollectionsResults) {
+            if (keywordResult.error) continue
+            for (const col of keywordResult.data || []) {
+              if (!seenCollectionIds.has(col.id)) {
+                seenCollectionIds.add(col.id)
+                mergedCollections.push(col)
+              }
+            }
+          }
+          setCollectionSearchResults(mergedCollections)
         }
 
         if (peopleResult.error) {
@@ -563,6 +620,8 @@ function MapComponent() {
         setSearchResults([])
         setCollectionSearchResults([])
         setPeopleSearchResults([])
+        setConceptResults([])
+        setMatchedConcept(null)
         setHasSearched(true)
       } finally {
         setIsSearching(false)
@@ -735,6 +794,51 @@ function MapComponent() {
 
     } catch (error) {
       logger.error('Error selecting search result:', error)
+      alert('An error occurred while loading the place. Please try again.')
+    }
+  }
+
+  // Select a concept-search result (a real place matched by intent, e.g.
+  // "quick snack" -> a nearby cafe) - flies the map to it and opens the
+  // add-to-collection flow directly, same destination as tapping a POI
+  // marker's "+ Add to Collection" button.
+  const selectConceptResult = async (poi: POI) => {
+    if (!map.current) return
+
+    try {
+      const response = await fetch(`/api/google-places/details?place_id=${poi.place_id}`)
+      const data = await response.json()
+
+      if (!response.ok || data.error || !data.result) {
+        logger.error('Failed to fetch place details:', data.error)
+        alert('Failed to load place details. Please try again.')
+        return
+      }
+
+      map.current.panTo({ lat: poi.geometry.location.lat, lng: poi.geometry.location.lng })
+      map.current.setZoom(15)
+
+      setSelectedLocation({
+        lat: poi.geometry.location.lat,
+        lng: poi.geometry.location.lng
+      })
+      setSelectedSearchLocation({
+        id: poi.place_id,
+        place_name: poi.name,
+        center: [poi.geometry.location.lng, poi.geometry.location.lat],
+        place_type: poi.types,
+        properties: { category: poi.types[0] },
+        placeDetails: data.result
+      })
+      setShowAddLocationModal(true)
+
+      setSearchQuery('')
+      setSearchResults([])
+      setConceptResults([])
+      setMatchedConcept(null)
+      setShowSearch(false)
+    } catch (error) {
+      logger.error('Error selecting concept result:', error)
       alert('An error occurred while loading the place. Please try again.')
     }
   }
@@ -1646,14 +1750,11 @@ function MapComponent() {
       zoom: zoomRef.current,
       mapTypeId: mapStyle === 'dark' ? google.maps.MapTypeId.ROADMAP : mapStyle as google.maps.MapTypeId,
       disableDoubleClickZoom: false, // Enable double-click/tap to zoom
-      zoomControl: true,
-      zoomControlOptions: {
-        position: google.maps.ControlPosition.RIGHT_BOTTOM // Thumb-friendly position on mobile
-      },
-      fullscreenControl: true,
-      fullscreenControlOptions: {
-        position: google.maps.ControlPosition.RIGHT_TOP
-      },
+      // Zoom/fullscreen controls removed - pinch-to-zoom and double-tap are
+      // the expected mobile gestures, and the default buttons collided with
+      // the collections FAB stack and the custom geolocate button below.
+      zoomControl: false,
+      fullscreenControl: false,
       mapTypeControl: false,
       streetViewControl: false,
       clickableIcons: false, // Disable clicking on default POI markers
@@ -1670,18 +1771,23 @@ function MapComponent() {
       mapInstance.setMapTypeId('dark_mode')
     }
 
-    // Add custom geolocate control
+    // Add custom geolocate control - the one floating map control we keep,
+    // since "find me" isn't a gesture. Styled to match the app's dark/glass
+    // system rather than Google's raw default white square.
     const geolocateButton = document.createElement('button')
     geolocateButton.textContent = '⊙'
-    geolocateButton.style.backgroundColor = 'white'
-    geolocateButton.style.border = '2px solid white'
-    geolocateButton.style.borderRadius = '2px'
-    geolocateButton.style.boxShadow = '0 2px 6px rgba(0,0,0,.3)'
+    geolocateButton.style.backgroundColor = 'rgba(28, 28, 32, 0.85)'
+    geolocateButton.style.backdropFilter = 'blur(8px)'
+    geolocateButton.style.border = '1px solid rgba(255, 255, 255, 0.15)'
+    geolocateButton.style.borderRadius = '50%'
+    geolocateButton.style.boxShadow = '0 2px 10px rgba(0,0,0,.35)'
     geolocateButton.style.cursor = 'pointer'
     geolocateButton.style.width = '44px' // Apple HIG minimum touch target
     geolocateButton.style.height = '44px' // Apple HIG minimum touch target
-    geolocateButton.style.margin = '10px'
+    geolocateButton.style.margin = '16px'
     geolocateButton.style.fontSize = '18px'
+    geolocateButton.style.color = '#F4F4F5'
+    geolocateButton.style.lineHeight = '1'
     geolocateButton.title = 'Go to your location'
 
     geolocateButton.addEventListener('click', () => {
@@ -2278,7 +2384,7 @@ function MapComponent() {
           </div>
 
           {/* Search Results Dropdown */}
-          {showSearch && (searchResults.length > 0 || collectionSearchResults.length > 0 || peopleSearchResults.length > 0 || (hasSearched && searchQuery)) && (
+          {showSearch && (searchResults.length > 0 || collectionSearchResults.length > 0 || peopleSearchResults.length > 0 || conceptResults.length > 0 || (hasSearched && searchQuery)) && (
             <div style={{
               position: 'absolute',
               top: 'calc(100% + 0.5rem)',
@@ -2383,6 +2489,66 @@ function MapComponent() {
                 </>
               )}
 
+              {/* Concept/Discovery Results - places matched by intent rather
+                  than literal name, e.g. "quick snack" -> nearby cafes */}
+              {conceptResults.length > 0 && matchedConcept && (
+                <>
+                  <div style={{
+                    padding: '0.75rem 1rem 0.25rem',
+                    fontSize: '0.7rem',
+                    fontFamily: 'var(--font-body)',
+                    color: 'var(--accent)',
+                    fontWeight: '700'
+                  }}>
+                    Matches for &quot;{matchedConcept.label}&quot;
+                  </div>
+                  {conceptResults.map((poi) => (
+                    <button
+                      key={poi.place_id}
+                      onClick={() => selectConceptResult(poi)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.75rem',
+                        width: '100%',
+                        padding: '0.75rem 1rem',
+                        background: 'none',
+                        border: 'none',
+                        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                        transition: 'background 0.15s ease'
+                      }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-terracotta-subtle)' }}
+                      onMouseLeave={(e) => { e.currentTarget.style.background = 'none' }}
+                    >
+                      <MapPin size={18} style={{ flexShrink: 0, color: 'var(--accent)' }} />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{
+                          fontWeight: '600',
+                          fontSize: '0.875rem',
+                          color: 'var(--foreground)',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap'
+                        }}>
+                          {poi.name}
+                        </div>
+                        {poi.rating ? (
+                          <div style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>
+                            ★ {poi.rating} {poi.user_ratings_total ? `(${poi.user_ratings_total})` : ''}
+                          </div>
+                        ) : (
+                          <div style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>
+                            {poi.types[0]?.replace(/_/g, ' ')}
+                          </div>
+                        )}
+                      </div>
+                    </button>
+                  ))}
+                </>
+              )}
+
               {/* Places Results Header */}
               {searchResults.length > 0 && (
                 <div style={{
@@ -2397,7 +2563,7 @@ function MapComponent() {
               )}
 
               {/* No Results Message */}
-              {searchResults.length === 0 && collectionSearchResults.length === 0 && peopleSearchResults.length === 0 && hasSearched && searchQuery && (
+              {searchResults.length === 0 && collectionSearchResults.length === 0 && peopleSearchResults.length === 0 && conceptResults.length === 0 && hasSearched && searchQuery && (
                 <div style={{
                   padding: '2rem 1.5rem',
                   textAlign: 'center'
