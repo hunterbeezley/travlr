@@ -12,8 +12,8 @@ interface CollectionTabsProps {
 }
 
 const TABS: Array<[CollectionTabId, string]> = [
-  ['discover', 'Discover'],
   ['my-collections', 'Mine'],
+  ['discover', 'Discover'],
   ['friends', 'Friends'],
 ]
 
