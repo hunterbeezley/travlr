@@ -581,6 +581,7 @@ function MapComponent() {
           setConceptResults([])
         }
 
+        let literalPlacesCount = 0
         if (placesResponse.error) {
           logger.error('Google Places API error:', placesResponse.error)
           setSearchResults([])
@@ -596,9 +597,11 @@ function MapComponent() {
                 category: pred.types?.[0] || 'establishment'
               }
             }))
+          literalPlacesCount = transformedResults.length
           setSearchResults(transformedResults)
         }
 
+        let literalCollectionsCount = 0
         if (collectionsResult.error) {
           logger.error('Collection search error:', collectionsResult.error)
           setCollectionSearchResults([])
@@ -614,7 +617,26 @@ function MapComponent() {
               }
             }
           }
+          literalCollectionsCount = mergedCollections.length
           setCollectionSearchResults(mergedCollections)
+        }
+
+        // No concept match - log it (fire-and-forget) so dictionary gaps
+        // like "lunch" (#165) show up as data instead of only by someone
+        // noticing in the field. Table is write-only from the client; see
+        // migrations/add-search-concept-miss-logging.sql.
+        if (!concept && query.trim().length > 2) {
+          supabase
+            .from('search_concept_misses')
+            .insert({
+              query: query.trim().toLowerCase(),
+              user_id: user?.id ?? null,
+              places_result_count: literalPlacesCount,
+              collections_result_count: literalCollectionsCount
+            })
+            .then(({ error }) => {
+              if (error) logger.warn('Failed to log search concept miss:', error)
+            })
         }
 
         if (peopleResult.error) {
