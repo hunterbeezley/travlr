@@ -521,13 +521,23 @@ function MapComponent() {
         const concept = matchConcept(query)
         setMatchedConcept(concept)
 
+        // Concepts with a textQuery (dietary attributes, "pet friendly",
+        // "live music" - things no Places *type* can express) use Text
+        // Search instead of a type-filtered Nearby Search.
         const conceptPlacesPromise = concept && mapCenter
-          ? fetch(`/api/google-places/nearby?${new URLSearchParams({
-              lat: mapCenter.lat().toString(),
-              lng: mapCenter.lng().toString(),
-              radius: '15000',
-              types: concept.placeTypes.join(',')
-            }).toString()}`).then(r => r.json())
+          ? concept.textQuery
+            ? fetch(`/api/google-places/search-text?${new URLSearchParams({
+                query: concept.textQuery,
+                lat: mapCenter.lat().toString(),
+                lng: mapCenter.lng().toString(),
+                radius: '15000'
+              }).toString()}`).then(r => r.json())
+            : fetch(`/api/google-places/nearby?${new URLSearchParams({
+                lat: mapCenter.lat().toString(),
+                lng: mapCenter.lng().toString(),
+                radius: '15000',
+                types: concept.placeTypes.join(',')
+              }).toString()}`).then(r => r.json())
           : Promise.resolve(null)
 
         // Widen our own collection search with the concept's synonym
@@ -571,6 +581,7 @@ function MapComponent() {
           setConceptResults([])
         }
 
+        let literalPlacesCount = 0
         if (placesResponse.error) {
           logger.error('Google Places API error:', placesResponse.error)
           setSearchResults([])
@@ -586,9 +597,11 @@ function MapComponent() {
                 category: pred.types?.[0] || 'establishment'
               }
             }))
+          literalPlacesCount = transformedResults.length
           setSearchResults(transformedResults)
         }
 
+        let literalCollectionsCount = 0
         if (collectionsResult.error) {
           logger.error('Collection search error:', collectionsResult.error)
           setCollectionSearchResults([])
@@ -604,7 +617,26 @@ function MapComponent() {
               }
             }
           }
+          literalCollectionsCount = mergedCollections.length
           setCollectionSearchResults(mergedCollections)
+        }
+
+        // No concept match - log it (fire-and-forget) so dictionary gaps
+        // like "lunch" (#165) show up as data instead of only by someone
+        // noticing in the field. Table is write-only from the client; see
+        // migrations/add-search-concept-miss-logging.sql.
+        if (!concept && query.trim().length > 2) {
+          supabase
+            .from('search_concept_misses')
+            .insert({
+              query: query.trim().toLowerCase(),
+              user_id: user?.id ?? null,
+              places_result_count: literalPlacesCount,
+              collections_result_count: literalCollectionsCount
+            })
+            .then(({ error }) => {
+              if (error) logger.warn('Failed to log search concept miss:', error)
+            })
         }
 
         if (peopleResult.error) {

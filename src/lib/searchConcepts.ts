@@ -12,11 +12,17 @@ export interface SearchConcept {
   // Phrases that trigger this concept. Checked as substring/word-overlap
   // matches against the normalized query, not exact equality.
   triggers: string[]
-  // Google Places (New) API included types for a searchNearby call
+  // Google Places (New) API included types for a searchNearby call. Used
+  // when textQuery is absent.
   placeTypes: string[]
   // Extra free-text words ORed into our own collection/pin search so
   // collections titled/described with these words also surface
   keywords: string[]
+  // For concepts a place *type* can't express (dietary attributes, "pet
+  // friendly", "live music" - there's no Places type for these) - runs a
+  // Text Search instead of a type-filtered Nearby Search. Takes precedence
+  // over placeTypes when set.
+  textQuery?: string
 }
 
 export const SEARCH_CONCEPTS: SearchConcept[] = [
@@ -127,6 +133,71 @@ export const SEARCH_CONCEPTS: SearchConcept[] = [
     triggers: ['work remotely', 'place to work', 'study spot', 'wifi', 'laptop friendly'],
     placeTypes: ['cafe', 'coffee_shop', 'library'],
     keywords: ['wifi', 'work', 'study', 'quiet'],
+  },
+  {
+    label: 'vegan',
+    triggers: ['vegan'],
+    placeTypes: ['restaurant'],
+    keywords: ['vegan', 'plant based'],
+    textQuery: 'vegan restaurant',
+  },
+  {
+    label: 'vegetarian',
+    triggers: ['vegetarian'],
+    placeTypes: ['restaurant'],
+    keywords: ['vegetarian'],
+    textQuery: 'vegetarian restaurant',
+  },
+  {
+    label: 'gluten free',
+    triggers: ['gluten free', 'gluten-free', 'celiac'],
+    placeTypes: ['restaurant', 'bakery'],
+    keywords: ['gluten free'],
+    textQuery: 'gluten free restaurant',
+  },
+  {
+    label: 'pet friendly',
+    triggers: ['pet friendly', 'dog friendly', 'bring my dog', 'takes dogs'],
+    placeTypes: ['restaurant', 'cafe', 'park'],
+    keywords: ['pet friendly', 'dog friendly'],
+    textQuery: 'dog friendly restaurant',
+  },
+  {
+    label: 'live music',
+    triggers: ['live music', 'music venue', 'concert'],
+    placeTypes: ['bar', 'night_club'],
+    keywords: ['live music', 'concert'],
+    textQuery: 'live music venue',
+  },
+  {
+    label: 'fitness',
+    triggers: ['gym', 'workout', 'fitness', 'yoga'],
+    placeTypes: ['gym'],
+    keywords: ['gym', 'fitness', 'workout', 'yoga'],
+  },
+  {
+    label: 'group activity',
+    triggers: ['big group', 'group activity', 'birthday party', 'group event', 'large groups'],
+    placeTypes: ['event_venue', 'bowling_alley', 'amusement_center'],
+    keywords: ['group', 'party', 'event space'],
+  },
+  {
+    label: 'things to do',
+    triggers: ['things to do', 'bored', 'something to do', 'stuff to do'],
+    placeTypes: ['tourist_attraction', 'amusement_park', 'bowling_alley', 'museum', 'park'],
+    keywords: ['activity', 'attraction', 'fun'],
+  },
+  {
+    label: 'hot day',
+    triggers: ['hot day', 'stay cool', 'beat the heat', 'too hot outside'],
+    placeTypes: ['ice_cream_shop', 'shopping_mall', 'cafe'],
+    keywords: ['ice cream', 'air conditioned', 'cool'],
+  },
+  {
+    label: 'cold day',
+    triggers: ['cold day', 'freezing outside', 'warm up', 'chilly'],
+    placeTypes: ['cafe', 'coffee_shop', 'museum'],
+    keywords: ['warm', 'cozy', 'soup'],
   },
 ]
 
