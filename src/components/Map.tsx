@@ -2908,10 +2908,15 @@ function MapComponent() {
           onClose={() => setIsBottomSheetOpen(false)}
           snapPoints={[40, 85]}
           defaultSnap={0}
+          header={
+            /* View filter - one continuous view, filtered (not 3 separate
+               destinations). Lives in the sheet's header slot so it shares
+               the handle's draggable hit area - dragging from the tab row
+               (where a thumb naturally lands) now moves the sheet instead
+               of only working from the thin handle bar above it. */
+            <CollectionTabs activeTab={activeTab} onTabChange={handleTabChange} buttonPadding="0.6rem 0.5rem" />
+          }
         >
-          {/* View filter - one continuous view, filtered (not 3 separate destinations) */}
-          <CollectionTabs activeTab={activeTab} onTabChange={handleTabChange} buttonPadding="0.6rem 0.5rem" />
-
           {/* Tab Content - Discover */}
           {activeTab === 'discover' && (
             <DiscoverTab

@@ -8,6 +8,11 @@ interface BottomSheetProps {
   children: React.ReactNode
   snapPoints?: number[] // Heights in vh (e.g., [30, 60, 90])
   defaultSnap?: number // Index of default snap point
+  // Rendered between the drag handle and the scrollable content, and part
+  // of the same draggable hit area as the handle (e.g. a tab bar). Without
+  // this, only the ~28px handle bar itself can start a drag, which reads as
+  // "the sheet won't move" when a thumb naturally lands just below it.
+  header?: React.ReactNode
 }
 
 // Drag physics tuned to feel like Instagram's comments sheet: the sheet
@@ -23,7 +28,8 @@ export default function BottomSheet({
   onClose,
   children,
   snapPoints = [40, 85],
-  defaultSnap = 0
+  defaultSnap = 0,
+  header
 }: BottomSheetProps) {
   const [currentSnap, setCurrentSnap] = useState(defaultSnap)
   const [isDragging, setIsDragging] = useState(false)
@@ -238,17 +244,15 @@ export default function BottomSheet({
           overflow: 'hidden'
         }}
       >
-        {/* Handle */}
+        {/* Drag zone: the handle bar plus any header content (e.g. a tab
+            row) share one hit area, so a thumb landing anywhere in this
+            region - not just on the thin 4px bar - can drag the sheet. */}
         <div
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           onMouseDown={handleMouseDown}
           style={{
-            padding: '0.75rem',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
             cursor: 'grab',
             flexShrink: 0,
             touchAction: 'none'
@@ -256,13 +260,29 @@ export default function BottomSheet({
         >
           <div
             style={{
-              width: '40px',
-              height: '4px',
-              borderRadius: '2px',
-              background: 'var(--muted-foreground)',
-              opacity: 0.4
+              padding: '1rem 0.75rem 0.5rem',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              minHeight: '44px',
+              boxSizing: 'border-box'
             }}
-          />
+          >
+            <div
+              style={{
+                width: '40px',
+                height: '4px',
+                borderRadius: '2px',
+                background: 'var(--muted-foreground)',
+                opacity: 0.4
+              }}
+            />
+          </div>
+          {header && (
+            <div style={{ padding: '0 1rem' }}>
+              {header}
+            </div>
+          )}
         </div>
 
         {/* Content */}
