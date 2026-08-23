@@ -57,6 +57,24 @@ export const SEARCH_CONCEPTS: SearchConcept[] = [
     keywords: ['breakfast', 'brunch', 'pancakes', 'eggs'],
   },
   {
+    label: 'lunch',
+    triggers: ['lunch', 'somewhere for lunch', 'lunch spot', 'lunch place'],
+    placeTypes: ['restaurant', 'sandwich_shop', 'cafe', 'fast_food_restaurant', 'meal_takeaway'],
+    keywords: ['lunch', 'sandwich', 'salad'],
+  },
+  {
+    label: 'dinner',
+    triggers: ['dinner', 'somewhere for dinner', 'dinner spot', 'dinner place', 'what to eat tonight'],
+    placeTypes: ['restaurant', 'bar_and_grill', 'fine_dining_restaurant'],
+    keywords: ['dinner', 'supper'],
+  },
+  {
+    label: 'something to eat',
+    triggers: ['hungry', 'something to eat', 'get some food', 'where to eat', 'food near me'],
+    placeTypes: ['restaurant', 'cafe', 'fast_food_restaurant', 'meal_takeaway'],
+    keywords: ['food', 'eat', 'restaurant'],
+  },
+  {
     label: 'dessert',
     triggers: ['dessert', 'sweet tooth', 'ice cream', 'something sweet', 'donuts'],
     placeTypes: ['dessert_shop', 'ice_cream_shop', 'bakery', 'donut_shop'],
