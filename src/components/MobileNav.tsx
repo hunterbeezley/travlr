@@ -1,7 +1,7 @@
 'use client'
 import { useRouter, usePathname } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
-import { Map, Users } from 'lucide-react'
+import { Map, PenLine, Users } from 'lucide-react'
 import UserAvatar from './UserAvatar'
 import { Z_INDEX } from '@/lib/mapUiConstants'
 
@@ -9,14 +9,6 @@ export default function MobileNav() {
   const router = useRouter()
   const pathname = usePathname()
   const { user, profile } = useAuth()
-
-  // Debug: Log profile data
-  console.log('MobileNav - Profile data:', {
-    hasProfile: !!profile,
-    hasProfileImage: !!profile?.profile_image,
-    profileImageUrl: profile?.profile_image,
-    email: user?.email
-  })
 
   const isActive = (path: string) => {
     if (path === '/') {
@@ -28,26 +20,16 @@ export default function MobileNav() {
   const navItems = [
     { path: '/map', label: 'Map' },
     { path: '/friends', label: 'Friends' },
+    { path: '/write', label: 'Write' },
     { path: '/profile', label: 'Profile' }
   ]
-
-  const handleNavClick = (path: string, label: string, index: number) => {
-    console.log('MobileNav - Button clicked:', {
-      index,
-      path,
-      label,
-      currentPathname: pathname,
-      totalButtons: navItems.length
-    })
-    router.push(path)
-    console.log('MobileNav - router.push() called with:', path)
-  }
 
   const renderIcon = (path: string, active: boolean) => {
     const props = { size: 22, strokeWidth: active ? 2.5 : 2 }
     switch (path) {
       case '/map': return <Map {...props} />
       case '/friends': return <Users {...props} />
+      case '/write': return <PenLine {...props} />
       case '/profile': return (
         <div style={{
           width: '24px',
@@ -92,7 +74,7 @@ export default function MobileNav() {
         return (
           <button
             key={item.path}
-            onClick={() => handleNavClick(item.path, item.label, index)}
+            onClick={() => router.push(item.path)}
             aria-label={item.label}
             data-nav-path={item.path}
             data-nav-index={index}

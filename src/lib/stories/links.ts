@@ -1,0 +1,25 @@
+import type { Coordinates } from './types'
+
+interface MapsTarget {
+  placeName: string
+  googlePlaceId: string | null
+  location?: Coordinates | null
+}
+
+/** Google's documented link format. Needs no API key and opens the app on phones. */
+export function getMapsUrl(target: MapsTarget, city: string): string | null {
+  const params = new URLSearchParams({ api: '1' })
+  if (target.googlePlaceId) {
+    params.set('query', `${target.placeName}, ${city}`)
+    params.set('query_place_id', target.googlePlaceId)
+  } else if (target.location) {
+    params.set('query', `${target.location.lat},${target.location.lng}`)
+  } else {
+    return null
+  }
+  return `https://www.google.com/maps/search/?${params.toString()}`
+}
+
+export function getStoryPath(username: string, slug: string): string {
+  return `/s/${encodeURIComponent(username)}/${slug}`
+}

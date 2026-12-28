@@ -57,6 +57,10 @@ export default function Navbar() {
           >
             Friends
           </button>
+
+          <button onClick={() => router.push('/write')} className="nav-link">
+            Write
+          </button>
         </div>
 
         {/* Always visible (mobile + desktop) so Feedback has one safe,
