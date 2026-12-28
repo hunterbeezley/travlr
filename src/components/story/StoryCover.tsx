@@ -1,10 +1,13 @@
 import Image from 'next/image'
+import Link from 'next/link'
+import { getCityPath } from '@/lib/stories/links'
 import type { Story } from '@/lib/stories/types'
 import ShareButton from './ShareButton'
 import styles from './Story.module.css'
 
 export default function StoryCover({ story }: { story: Story }) {
   const { author, cover } = story
+  const cityPath = getCityPath(story.city)
 
   return (
     <header className={cover ? styles.cover : styles.coverPlain}>
@@ -25,7 +28,10 @@ export default function StoryCover({ story }: { story: Story }) {
             {author.bio && <p className={styles.small}>{author.bio}</p>}
           </div>
         </div>
-        <ShareButton title={story.title} />
+        <div className={styles.actions}>
+          <ShareButton title={story.title} />
+          {cityPath && <Link href={cityPath}>More {story.city} stories</Link>}
+        </div>
       </div>
     </header>
   )

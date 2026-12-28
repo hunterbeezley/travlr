@@ -201,8 +201,8 @@ export default function Auth() {
               padding: '0.75rem',
               border: 'none',
               borderRadius: 'var(--radius)',
-              background: mode === 'signin' ? 'var(--accent)' : 'transparent',
-              color: mode === 'signin' ? 'white' : 'var(--foreground)',
+              background: mode === 'signin' ? 'var(--foreground)' : 'transparent',
+              color: mode === 'signin' ? 'var(--background)' : 'var(--foreground)',
               fontWeight: '700',
               fontFamily: 'var(--font-body)',
               fontSize: '0.875rem',
@@ -224,8 +224,8 @@ export default function Auth() {
               padding: '0.75rem',
               border: 'none',
               borderRadius: 'var(--radius)',
-              background: mode === 'signup' ? 'var(--accent)' : 'transparent',
-              color: mode === 'signup' ? 'white' : 'var(--foreground)',
+              background: mode === 'signup' ? 'var(--foreground)' : 'transparent',
+              color: mode === 'signup' ? 'var(--background)' : 'var(--foreground)',
               fontWeight: '700',
               fontFamily: 'var(--font-body)',
               fontSize: '0.875rem',
@@ -242,10 +242,10 @@ export default function Auth() {
       {successMessage && (
         <div style={{
           padding: '0.75rem',
-          background: 'rgba(34, 197, 94, 0.1)',
-          border: '2px solid #22c55e',
+          background: 'var(--success-subtle)',
+          border: '2px solid var(--success)',
           borderRadius: 'var(--radius)',
-          color: '#22c55e',
+          color: 'var(--success)',
           fontSize: '0.875rem',
           marginBottom: '1rem'
         }}>
@@ -257,10 +257,10 @@ export default function Auth() {
       {error && (
         <div style={{
           padding: '0.75rem',
-          background: 'rgba(239, 68, 68, 0.1)',
-          border: '2px solid #ef4444',
+          background: 'var(--destructive-subtle)',
+          border: '2px solid var(--destructive)',
           borderRadius: 'var(--radius)',
-          color: '#ef4444',
+          color: 'var(--destructive)',
           fontSize: '0.875rem',
           marginBottom: '1rem'
         }}>

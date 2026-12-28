@@ -104,13 +104,11 @@ export default function PWAInstallPrompt() {
     >
       <div
         style={{
-          background: 'rgba(39, 39, 42, 0.95)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
+          background: 'var(--background)',
           border: '2px solid var(--accent)',
           borderRadius: 'var(--radius-lg)',
           padding: '1.5rem',
-          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)',
+          boxShadow: 'var(--shadow-xl)',
           position: 'relative'
         }}
       >
@@ -145,22 +143,11 @@ export default function PWAInstallPrompt() {
           gap: '1rem',
           alignItems: 'flex-start'
         }}>
-          {/* Icon */}
-          <svg width="48" height="48" viewBox="0 0 48 48" style={{ flexShrink: 0 }}>
-            <rect x="4" y="4" width="40" height="40" fill="none" stroke="var(--color-white)" strokeWidth="2"/>
-            <rect x="8" y="8" width="32" height="32" fill="none" stroke="var(--accent)" strokeWidth="2"/>
-            <circle cx="24" cy="24" r="6" fill="var(--accent)"/>
-            <line x1="4" y1="4" x2="8" y2="8" stroke="var(--accent)" strokeWidth="2"/>
-            <line x1="44" y1="4" x2="40" y2="8" stroke="var(--accent)" strokeWidth="2"/>
-            <line x1="4" y1="44" x2="8" y2="40" stroke="var(--accent)" strokeWidth="2"/>
-            <line x1="44" y1="44" x2="40" y2="40" stroke="var(--accent)" strokeWidth="2"/>
-          </svg>
-
           {/* Content */}
           <div style={{ flex: 1, paddingRight: '1.5rem' }}>
             <h3 style={{
               fontSize: '1.125rem',
-              fontWeight: '700',
+              fontWeight: 500,
               marginBottom: '0.5rem',
               fontFamily: 'var(--font-display)',
               color: 'var(--foreground)',
@@ -189,7 +176,7 @@ export default function PWAInstallPrompt() {
                 style={{
                   padding: '0.625rem 1.25rem',
                   background: 'var(--accent)',
-                  color: 'white',
+                  color: 'var(--accent-foreground)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   cursor: 'pointer',

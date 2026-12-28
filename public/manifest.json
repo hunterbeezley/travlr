@@ -1,14 +1,18 @@
 {
-  "name": "Travlr - Curated Places",
+  "name": "Travlr - Places from locals",
   "short_name": "Travlr",
-  "description": "Discover places through curators you trust. Follow tastemakers, save their collections, and build your own.",
+  "description": "Find places through stories by people who know the city.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0C0C0E",
-  "theme_color": "#E05C3A",
+  "background_color": "#ffffff",
+  "theme_color": "#1746d1",
   "orientation": "portrait-primary",
   "scope": "/",
-  "categories": ["travel", "lifestyle", "social"],
+  "categories": [
+    "travel",
+    "lifestyle",
+    "social"
+  ],
   "icons": [
     {
       "src": "/icons/icon-72.png",
@@ -83,7 +87,7 @@
     {
       "name": "Map",
       "short_name": "Map",
-      "description": "View map and create pins",
+      "description": "See places from stories on a map",
       "url": "/map",
       "icons": [
         {
@@ -94,10 +98,10 @@
       ]
     },
     {
-      "name": "Explore",
-      "short_name": "Explore",
-      "description": "Discover new collections",
-      "url": "/explore",
+      "name": "Portland",
+      "short_name": "Portland",
+      "description": "Read stories about Portland",
+      "url": "/city/portland",
       "icons": [
         {
           "src": "/icons/explore-icon.png",

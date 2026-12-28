@@ -121,7 +121,7 @@
 
 .danger,
 .error {
-  color: light-dark(#b3261e, #ffb4ab);
+  color: var(--red);
 }
 
 .button:disabled,

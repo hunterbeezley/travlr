@@ -46,7 +46,7 @@ export const LIMITS = {
 } as const
 
 // Portland is the only city open to authors for now
-export const LAUNCH_CITY = { name: 'Portland', center: '45.5231,-122.6765' } as const
+export const LAUNCH_CITY = { name: 'Portland', slug: 'portland', center: '45.5231,-122.6765' } as const
 
 export function slugify(title: string): string {
   const slug = title

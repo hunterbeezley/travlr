@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { notFound } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/hooks/useAuth'
-import ProfilePageClient, { PublicUserProfile, PublicCollection } from './ProfilePageClient'
+import ProfilePageClient, { PublicUserProfile } from './ProfilePageClient'
 import { PinPageSkeleton } from '@/components/SkeletonLoader'
 
 interface PageProps {
@@ -17,8 +17,7 @@ export default function PublicProfilePage({ params }: PageProps) {
   const { user: viewer, loading: authLoading } = useAuth()
   const [profileUserId, setProfileUserId] = useState<string | null>(null)
   const [profile, setProfile] = useState<PublicUserProfile | null>(null)
-  const [collections, setCollections] = useState<PublicCollection[]>([])
-  const [stats, setStats] = useState({ public_collections_count: 0, followers_count: 0, following_count: 0 })
+  const [stats, setStats] = useState({ followers_count: 0, following_count: 0 })
   const [loading, setLoading] = useState(true)
   const [notFoundError, setNotFoundError] = useState(false)
 
@@ -58,15 +57,9 @@ export default function PublicProfilePage({ params }: PageProps) {
 
         setProfile(profileData)
 
-        const [{ data: collectionsData }, { data: statsData }] = await Promise.all([
-          supabase.rpc('get_user_collections_with_stats', { user_uuid: profileUserId }),
-          supabase.rpc('get_user_stats', { user_uuid: profileUserId })
-        ])
-
-        setCollections((collectionsData || []).filter((c: PublicCollection) => c.is_public))
+        const { data: statsData } = await supabase.rpc('get_user_stats', { user_uuid: profileUserId })
         if (statsData) {
           setStats({
-            public_collections_count: statsData.public_collections_count ?? 0,
             followers_count: statsData.followers_count ?? 0,
             following_count: statsData.following_count ?? 0
           })
@@ -91,5 +84,5 @@ export default function PublicProfilePage({ params }: PageProps) {
     return notFound()
   }
 
-  return <ProfilePageClient profile={profile} collections={collections} stats={stats} />
+  return <ProfilePageClient profile={profile} stats={stats} />
 }

@@ -54,8 +54,7 @@ export default function EmptyState({
           size: 64,
           strokeWidth: 1.5,
           style: {
-            color: 'rgba(255, 255, 255, 0.3)',
-            filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1))'
+            color: 'var(--muted-foreground)'
           }
         })}
       </div>
@@ -63,7 +62,7 @@ export default function EmptyState({
       {/* Title */}
       <h3 style={{
         fontSize: '1.25rem',
-        fontWeight: '700',
+        fontWeight: 500,
         marginBottom: '0.75rem',
         color: 'var(--foreground)'
       }}>
@@ -91,7 +90,7 @@ export default function EmptyState({
               display: 'inline-block',
               padding: '0.875rem 1.75rem',
               background: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               border: 'none',
               borderRadius: 'var(--radius-pill)',
               fontSize: '0.875rem',
@@ -118,7 +117,7 @@ export default function EmptyState({
             style={{
               padding: '0.875rem 1.75rem',
               background: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               border: 'none',
               borderRadius: 'var(--radius-pill)',
               fontSize: '0.875rem',

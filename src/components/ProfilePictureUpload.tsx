@@ -235,16 +235,16 @@ export default function ProfilePictureUpload({
           width: '6rem',
           height: '6rem',
           borderRadius: '50%',
-          background: previewUrl ? 'transparent' : 'linear-gradient(135deg, var(--accent), var(--accent-hover))',
+          background: previewUrl ? 'transparent' : 'var(--foreground)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: 'white',
+          color: 'var(--background)',
           fontSize: '2rem',
-          fontWeight: '700',
+          fontWeight: '500',
           cursor: uploading ? 'not-allowed' : 'pointer',
           border: '3px solid var(--card)',
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+          boxShadow: 'var(--shadow-xl)',
           transition: 'var(--transition)',
           position: 'relative',
           overflow: 'hidden'
@@ -340,7 +340,7 @@ export default function ProfilePictureUpload({
             borderRadius: '50%',
             background: 'var(--destructive)',
             border: '2px solid var(--card)',
-            color: 'white',
+            color: 'var(--destructive-foreground)',
             fontSize: '0.75rem',
             cursor: 'pointer',
             display: 'flex',
@@ -384,7 +384,7 @@ export default function ProfilePictureUpload({
             maxWidth: '400px',
             boxShadow: 'var(--shadow-xl)'
           }}>
-            <h3 style={{ fontSize: '1.25rem', fontWeight: '600', marginBottom: 'var(--space-md)' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 500, marginBottom: 'var(--space-md)' }}>
               Delete Profile Picture
             </h3>
             <p style={{ marginBottom: 'var(--space-lg)', color: 'var(--muted-foreground)' }}>

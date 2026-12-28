@@ -81,7 +81,7 @@ export default function SettingsPage() {
         padding: '40px',
         boxShadow: 'var(--shadow-xl)'
       }}>
-        <h1 style={{ fontSize: '32px', fontWeight: 'bold', fontFamily: 'var(--font-display)', marginBottom: '10px' }}>
+        <h1 style={{ fontSize: '32px', fontWeight: 500, fontFamily: 'var(--font-display)', marginBottom: '10px' }}>
           Settings & Privacy
         </h1>
         <p style={{ color: 'var(--muted-foreground)', marginBottom: '40px' }}>
@@ -97,7 +97,7 @@ export default function SettingsPage() {
         }}>
           <h2 style={{
             fontSize: '20px',
-            fontWeight: 'bold',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             marginBottom: '10px',
             display: 'flex',
@@ -108,7 +108,7 @@ export default function SettingsPage() {
             Download Your Data
           </h2>
           <p style={{ color: 'var(--muted-foreground)', marginBottom: '20px', lineHeight: '1.6' }}>
-            Export all your data including profile information, pins, collections, and followers.
+            Export all your data including your profile, stories, followers, and any older pins and collections.
             This will download a JSON file with all your information.
           </p>
           <button
@@ -116,7 +116,7 @@ export default function SettingsPage() {
             disabled={loading}
             style={{
               background: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               padding: '12px 24px',
               borderRadius: 'var(--radius)',
               border: 'none',
@@ -144,7 +144,7 @@ export default function SettingsPage() {
         }}>
           <h2 style={{
             fontSize: '20px',
-            fontWeight: 'bold',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             marginBottom: '10px',
             color: 'var(--destructive)',
@@ -157,14 +157,14 @@ export default function SettingsPage() {
           </h2>
           <p style={{ color: 'var(--muted-foreground)', marginBottom: '20px', lineHeight: '1.6' }}>
             Permanently delete your account and all associated data. This action cannot be undone.
-            All your pins, collections, and profile information will be removed.
+            Your stories, photos, and profile will be removed, along with any older pins and collections.
           </p>
           <button
             onClick={() => setShowDeleteModal(true)}
             disabled={loading}
             style={{
               background: 'var(--destructive)',
-              color: 'white',
+              color: 'var(--destructive-foreground)',
               padding: '12px 24px',
               borderRadius: 'var(--radius)',
               border: 'none',
@@ -238,7 +238,7 @@ export default function SettingsPage() {
           }}>
             <h3 style={{
               fontSize: '24px',
-              fontWeight: 'bold',
+              fontWeight: 500,
               fontFamily: 'var(--font-display)',
               marginBottom: '20px',
               color: 'var(--destructive)',
@@ -254,8 +254,8 @@ export default function SettingsPage() {
             </p>
             <ul style={{ marginBottom: '20px', paddingLeft: '20px', color: 'var(--muted-foreground)' }}>
               <li>Your profile and account information</li>
-              <li>All your pins and images</li>
-              <li>All your collections</li>
+              <li>All your stories and photos</li>
+              <li>Any older pins and collections</li>
               <li>All your follows and followers</li>
               <li>All your notifications</li>
             </ul>
@@ -310,7 +310,7 @@ export default function SettingsPage() {
                   flex: 1,
                   padding: '12px',
                   background: 'var(--destructive)',
-                  color: 'white',
+                  color: 'var(--destructive-foreground)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   fontSize: '16px',

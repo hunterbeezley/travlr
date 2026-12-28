@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { getMapsUrl } from '@/lib/stories/links'
+import { getChapterAnchor, getMapsUrl } from '@/lib/stories/links'
 import type { StoryChapter as Chapter } from '@/lib/stories/types'
 import styles from './Story.module.css'
 
@@ -17,7 +17,7 @@ export default function StoryChapter({ chapter, number, city }: StoryChapterProp
   ].filter(fact => fact.value)
 
   return (
-    <article className={styles.chapter} data-chapter={number - 1}>
+    <article id={getChapterAnchor(chapter.id)} className={styles.chapter} data-chapter={number - 1}>
       <div>
         <h2>{number}. {chapter.placeName}</h2>
         {chapter.neighborhood && <p className={styles.neighborhood}>{chapter.neighborhood}</p>}

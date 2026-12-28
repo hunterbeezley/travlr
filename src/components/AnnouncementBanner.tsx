@@ -32,16 +32,16 @@ export default function AnnouncementBanner({
 
   const variantStyles = {
     info: {
-      background: 'linear-gradient(135deg, rgba(224, 92, 58, 0.9) 0%, rgba(201, 78, 48, 0.9) 100%)',
-      borderColor: 'rgba(224, 92, 58, 0.5)'
+      background: 'var(--muted)',
+      borderColor: 'var(--accent-subtle)'
     },
     success: {
-      background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.9) 0%, rgba(22, 163, 74, 0.9) 100%)',
-      borderColor: 'rgba(34, 197, 94, 0.5)'
+      background: 'var(--muted)',
+      borderColor: 'var(--success-subtle)'
     },
     warning: {
-      background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.9) 0%, rgba(245, 158, 11, 0.9) 100%)',
-      borderColor: 'rgba(251, 191, 36, 0.5)'
+      background: 'var(--muted)',
+      borderColor: 'var(--border)'
     }
   }
 
@@ -62,12 +62,12 @@ export default function AnnouncementBanner({
         gap: '1rem',
         position: 'relative',
         zIndex: 50,
-        color: 'white',
+        color: 'var(--foreground)',
         fontSize: '0.875rem',
         fontFamily: 'var(--font-body)',
         fontWeight: '500',
         textAlign: 'center',
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)'
+        boxShadow: 'none'
       }}
     >
       {/* Content */}
@@ -88,9 +88,9 @@ export default function AnnouncementBanner({
           width: 32,
           height: 32,
           borderRadius: '50%',
-          background: 'rgba(255, 255, 255, 0.2)',
-          border: '1px solid rgba(255, 255, 255, 0.3)',
-          color: 'white',
+          background: 'transparent',
+          border: '1px solid var(--border)',
+          color: 'var(--foreground)',
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
@@ -103,7 +103,7 @@ export default function AnnouncementBanner({
           e.currentTarget.style.transform = 'scale(1.05)'
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)'
+          e.currentTarget.style.background = 'transparent'
           e.currentTarget.style.transform = 'scale(1)'
         }}
       >

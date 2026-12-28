@@ -1,11 +1,9 @@
 import 'server-only'
 import { cache } from 'react'
-import { createClient } from '@supabase/supabase-js'
 import { getPlaceCoordinates } from './coordinates'
+import { createPublicClient, toImage } from './publicClient'
 import { SAMPLE_STORY } from './sample'
-import type { Story, StoryChapter, StoryImage } from './types'
-
-const IMAGE_BUCKET = 'travlr-images'
+import type { Story, StoryChapter } from './types'
 
 const STORY_COLUMNS = `
   slug, title, intro, city, cover_image_path, cover_image_alt,
@@ -52,14 +50,6 @@ interface StoryRow {
 const bySortOrder = (a: { sort_order: number }, b: { sort_order: number }) =>
   a.sort_order - b.sort_order
 
-function toImage(path: string, alt: string): StoryImage {
-  const encodedPath = path.split('/').map(encodeURIComponent).join('/')
-  return {
-    src: `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${IMAGE_BUCKET}/${encodedPath}`,
-    alt,
-  }
-}
-
 async function toChapter(row: ChapterRow): Promise<StoryChapter> {
   const pinned =
     row.latitude !== null && row.longitude !== null
@@ -99,13 +89,7 @@ export const getPublishedStory = cache(
       return SAMPLE_STORY
     }
 
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      { auth: { persistSession: false } }
-    )
-
-    const { data, error } = await supabase
+    const { data, error } = await createPublicClient()
       .from('stories')
       .select(STORY_COLUMNS)
       .eq('status', 'published')

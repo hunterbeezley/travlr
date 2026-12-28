@@ -60,8 +60,6 @@ export default function GlassModal({
         alignItems: 'center',
         justifyContent: 'center',
         zIndex: 1000,
-        backdropFilter: 'blur(4px)',
-        WebkitBackdropFilter: 'blur(4px)',
         animation: 'fadeIn 0.2s ease'
       }}
       onClick={onClose}
@@ -69,16 +67,14 @@ export default function GlassModal({
       <div
         className="modal-content"
         style={{
-          backgroundColor: 'rgba(39, 39, 42, 0.85)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
+          backgroundColor: 'var(--background)',
           borderRadius: 'var(--radius-lg)',
           width: '100%',
           maxWidth,
           maxHeight: 'calc(100vh - 2rem)',
           overflow: 'auto',
-          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
+          boxShadow: 'var(--shadow-xl)',
+          border: '1px solid var(--border)',
           position: 'relative',
           animation: 'slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
         }}
@@ -90,15 +86,13 @@ export default function GlassModal({
             style={{
               padding: '1.5rem',
               paddingRight: showCloseButton ? '4rem' : '1.5rem',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              borderBottom: '1px solid var(--border)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               position: 'sticky',
               top: 0,
-              backgroundColor: 'rgba(39, 39, 42, 0.95)',
-              backdropFilter: 'blur(12px)',
-              WebkitBackdropFilter: 'blur(12px)',
+              backgroundColor: 'var(--background)',
               zIndex: 10
             }}
           >
@@ -107,7 +101,7 @@ export default function GlassModal({
                 style={{
                   margin: 0,
                   fontSize: '1.25rem',
-                  fontWeight: '700',
+                  fontWeight: 500,
                   fontFamily: 'var(--font-display)',
                   color: 'var(--foreground)'
                 }}
@@ -129,9 +123,9 @@ export default function GlassModal({
                   width: '44px',
                   height: '44px',
                   borderRadius: '50%',
-                  backgroundColor: 'var(--color-terracotta-subtle)',
+                  backgroundColor: 'var(--accent-subtle)',
                   color: 'var(--foreground)',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  border: '1px solid var(--border)',
                   cursor: 'pointer',
                   fontSize: '20px',
                   fontWeight: 'bold',
@@ -142,11 +136,11 @@ export default function GlassModal({
                   zIndex: 20
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-terracotta-muted)'
+                  e.currentTarget.style.backgroundColor = 'var(--accent)'
                   e.currentTarget.style.transform = 'rotate(90deg)'
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--color-terracotta-subtle)'
+                  e.currentTarget.style.backgroundColor = 'var(--accent-subtle)'
                   e.currentTarget.style.transform = 'rotate(0deg)'
                 }}
                 aria-label="Close modal"
@@ -161,32 +155,6 @@ export default function GlassModal({
         <div style={{ padding: '1.5rem' }}>
           {children}
         </div>
-
-        {/* Decorative corners */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '20px',
-            height: '20px',
-            borderTop: '2px solid var(--color-terracotta-muted)',
-            borderLeft: '2px solid var(--color-terracotta-muted)',
-            pointerEvents: 'none'
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            right: 0,
-            width: '20px',
-            height: '20px',
-            borderBottom: '2px solid var(--color-terracotta-muted)',
-            borderRight: '2px solid var(--color-terracotta-muted)',
-            pointerEvents: 'none'
-          }}
-        />
       </div>
 
       <style jsx>{`
