@@ -34,6 +34,7 @@ export interface StoryCredit {
 }
 
 export interface Story {
+  id: string
   slug: string
   title: string
   intro: string

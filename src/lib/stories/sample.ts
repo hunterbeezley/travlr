@@ -5,6 +5,7 @@ import type { Story } from './types'
  * at /s/sample/hot-dogs. Pins mark neighborhoods, not real businesses.
  */
 export const SAMPLE_STORY: Story = {
+  id: 'sample',
   slug: 'hot-dogs',
   title: 'Top five hot dogs in Portland',
   intro:

@@ -15,7 +15,10 @@ export default function StoryShelf({ stories, hasOwnPlaces, cityPath }: StoryShe
     <section className={styles.shelf} aria-label="Stories to read">
       <div className={styles.shelfHeader}>
         <h2>Stories to read</h2>
-        <a href={cityPath}>See all</a>
+        <div className={styles.shelfLinks}>
+          <a href="/saved">Saved</a>
+          <a href={cityPath}>See all</a>
+        </div>
       </div>
       {hasOwnPlaces && (
         <p className={styles.key}>

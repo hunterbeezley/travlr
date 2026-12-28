@@ -13,7 +13,6 @@ const nextConfig: NextConfig = {
       { source: '/collections/:path*', destination: '/city/portland', permanent: false },
       { source: '/pins/:path*', destination: '/map', permanent: false },
       { source: '/explore/:path*', destination: '/city/portland', permanent: false },
-      { source: '/saved', destination: '/profile', permanent: false },
       { source: '/analytics', destination: '/profile', permanent: false },
     ]
   },

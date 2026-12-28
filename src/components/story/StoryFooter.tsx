@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getCityPath } from '@/lib/stories/links'
 import type { Story } from '@/lib/stories/types'
+import SaveButton from './saved/SaveButton'
 import styles from './Story.module.css'
 
 export default function StoryFooter({ story }: { story: Story }) {
@@ -11,6 +12,7 @@ export default function StoryFooter({ story }: { story: Story }) {
       <h2>{cityPath ? `Find more in ${story.city}` : 'Find more on Travlr'}</h2>
       <p className={styles.reading}>Travlr is where locals share the places they&apos;d send a friend.</p>
       <div className={styles.actions}>
+        {!story.sample && <SaveButton storyId={story.id} title={story.title} />}
         {cityPath && <Link className={styles.button} href={cityPath}>More {story.city} stories</Link>}
         <Link className={styles.button} href="/write">Write your own</Link>
       </div>
