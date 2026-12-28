@@ -90,7 +90,6 @@ export interface CollectionWithPins {
 
 export interface UserProfile {
   id: string
-  email: string
   username: string | null
   bio: string | null
   profile_image: string | null
@@ -668,7 +667,7 @@ export class DatabaseService {
     try {
       const { data, error } = await supabase
         .from('users')
-        .select('*')
+        .select('id, username, bio, profile_image, created_at')
         .eq('id', userId)
         .single()
 
@@ -696,7 +695,7 @@ export class DatabaseService {
         .from('users')
         .update(updates)
         .eq('id', userId)
-        .select()
+        .select('id, username, bio, profile_image')
         .single()
 
       if (error) {

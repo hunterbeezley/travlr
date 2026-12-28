@@ -36,7 +36,6 @@ export default function FeedbackButton() {
         body: JSON.stringify({
           feedback: feedback.trim(),
           type: feedbackType,
-          userEmail: user?.email || 'Anonymous',
           username: profile?.username || 'Anonymous',
           currentPage: pathname,
           userAgent: navigator.userAgent

@@ -1,6 +1,6 @@
 import { logger } from '@/lib/logger'
 import { checkRateLimit, RateLimitConfig } from '@/lib/rate-limit'
-import { sanitizeString, validateEmail, validateStringLength } from '@/lib/validation'
+import { sanitizeString, validateStringLength } from '@/lib/validation'
 import { NextRequest, NextResponse } from 'next/server'
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN
@@ -10,11 +10,11 @@ const GITHUB_REPO = process.env.GITHUB_REPO || 'travlr'
 export async function POST(request: NextRequest) {
   try {
     // Rate limiting - 5 feedback submissions per 15 minutes per IP
-    const rateLimitResponse = await checkRateLimit(request, RateLimitConfig.AUTH)
+    const rateLimitResponse = checkRateLimit(request, RateLimitConfig.FEEDBACK)
     if (rateLimitResponse) return rateLimitResponse
 
     const body = await request.json()
-    const { feedback, type, userEmail, username, currentPage, userAgent } = body
+    const { feedback, type, username, currentPage, userAgent } = body
 
     // Server-side validation
     const feedbackValidation = validateStringLength(feedback, 10, 2000, 'Feedback')
@@ -23,17 +23,6 @@ export async function POST(request: NextRequest) {
         { error: feedbackValidation.error },
         { status: 400 }
       )
-    }
-
-    // Validate email if provided
-    if (userEmail) {
-      const emailValidation = validateEmail(userEmail)
-      if (!emailValidation.valid) {
-        return NextResponse.json(
-          { error: emailValidation.error },
-          { status: 400 }
-        )
-      }
     }
 
     // Sanitize inputs to prevent XSS
@@ -79,7 +68,7 @@ ${sanitizedFeedback}
 
 ### Metadata
 - **Type**: ${type}
-- **Submitted by**: ${sanitizedUsername} (${userEmail})
+- **Submitted by**: ${sanitizedUsername}
 - **Page**: \`${sanitizedCurrentPage}\`
 - **User Agent**: \`${userAgent}\`
 - **Timestamp**: ${new Date().toISOString()}

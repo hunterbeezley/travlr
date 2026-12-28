@@ -48,7 +48,7 @@ export function useAuth(): AuthData {
 
       const { data: profileData, error: profileError } = await supabase
         .from('users')
-        .select('id, email, username, full_name, bio, location, website, profile_image, preferences, created_at, updated_at')
+        .select('id, username, full_name, bio, location, website, profile_image, preferences, created_at, updated_at')
         .eq('id', currentUser.id)
         .single()
 
@@ -79,7 +79,7 @@ export function useAuth(): AuthData {
       }
 
       logger.log('Profile fetched successfully')
-      const profile = profileData as UserProfile
+      const profile: UserProfile = { ...profileData, email: currentUser.email }
 
       // Update cache
       profileCache.set(currentUser.id, { profile, timestamp: Date.now() })

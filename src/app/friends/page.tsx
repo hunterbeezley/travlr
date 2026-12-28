@@ -14,7 +14,6 @@ interface UserSearchResult {
   id: string
   username: string | null
   full_name: string | null
-  email: string
   bio: string | null
   profile_image: string | null
   location: string | null
@@ -116,7 +115,7 @@ export default function FriendsPage() {
 
       const { data, error } = await supabase
         .from('users')
-        .select('id, username, full_name, bio, profile_image, location, email')
+        .select('id, username, full_name, bio, profile_image, location')
         .in('id', followingIds)
 
       if (error) throw error
@@ -142,7 +141,7 @@ export default function FriendsPage() {
         // Fallback: Get random public users (don't require username)
         const { data, error } = await supabase
           .from('users')
-          .select('id, username, full_name, bio, profile_image, location, email')
+          .select('id, username, full_name, bio, profile_image, location')
           .neq('id', user?.id || '')
           .limit(20)
 
@@ -329,7 +328,7 @@ export default function FriendsPage() {
           >
             <UserAvatar
               profileImageUrl={user.profile_image}
-              email={user.email || user.username || ''}
+              email={user.username || user.full_name || ''}
               size="large"
             />
           </div>
@@ -346,14 +345,14 @@ export default function FriendsPage() {
                 marginBottom: '0.25rem',
                 fontFamily: 'var(--font-display)'
               }}>
-                {user.full_name || user.username || user.email}
+                {user.full_name || user.username || 'Travlr user'}
               </h3>
               <p style={{
                 fontSize: '0.875rem',
                 color: 'var(--muted-foreground)',
                 marginBottom: '0.5rem'
               }}>
-                {user.username ? `@${user.username}` : user.email}
+                {user.username ? `@${user.username}` : 'No username yet'}
               </p>
             </div>
 

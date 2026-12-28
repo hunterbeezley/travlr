@@ -17,7 +17,7 @@ import { NextRequest, NextResponse } from 'next/server'
  */
 export async function GET(request: NextRequest) {
   try {
-    const rateLimitResponse = await checkRateLimit(request, RateLimitConfig.SEARCH)
+    const rateLimitResponse = checkRateLimit(request, RateLimitConfig.SEARCH)
     if (rateLimitResponse) return rateLimitResponse
 
     const { searchParams } = new URL(request.url)
@@ -69,14 +69,13 @@ export async function GET(request: NextRequest) {
       maxResultCount: 10
     }
 
+    // Ratings and prices are left out: they move the whole request to a
+    // higher pricing tier. The details lookup returns them for a chosen place.
     const fieldMask = [
       'places.id',
       'places.displayName',
       'places.types',
       'places.location',
-      'places.rating',
-      'places.userRatingCount',
-      'places.priceLevel',
       'places.businessStatus'
     ].join(',')
 
@@ -107,9 +106,6 @@ export async function GET(request: NextRequest) {
       displayName?: { text: string }
       types?: string[]
       location?: { latitude: number; longitude: number }
-      rating?: number
-      userRatingCount?: number
-      priceLevel?: string
       businessStatus?: string
     }) => ({
       place_id: place.id,
@@ -121,9 +117,6 @@ export async function GET(request: NextRequest) {
           lng: place.location?.longitude || 0
         }
       },
-      rating: place.rating || 0,
-      user_ratings_total: place.userRatingCount || 0,
-      price_level: place.priceLevel || null,
       business_status: place.businessStatus || ''
     }))
 

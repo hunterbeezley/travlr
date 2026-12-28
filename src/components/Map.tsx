@@ -262,6 +262,8 @@ function MapComponent() {
   const [showSearch, setShowSearch] = useState(false)
   const [hasSearched, setHasSearched] = useState(false)
   const searchTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  // Shared by autocomplete and the details lookup after it, then discarded
+  const placesSessionRef = useRef<string | null>(null)
   const [isMapLoaded, setIsMapLoaded] = useState(false)
 
   // Unified search - collections and people (alongside Places, above)
@@ -508,8 +510,10 @@ function MapComponent() {
         const mapCenter = map.current?.getCenter()
         const location = mapCenter ? `${mapCenter.lat()},${mapCenter.lng()}` : ''
 
+        placesSessionRef.current ??= crypto.randomUUID()
         const params = new URLSearchParams({
           input: query,
+          session: placesSessionRef.current,
           ...(location && { location }),
           radius: '50000'
         })
@@ -675,7 +679,11 @@ function MapComponent() {
     if (!map.current) return
 
     try {
-      const response = await fetch(`/api/google-places/details?place_id=${result.id}`)
+      const params = new URLSearchParams({ place_id: result.id })
+      if (placesSessionRef.current) params.set('session', placesSessionRef.current)
+      placesSessionRef.current = null
+
+      const response = await fetch(`/api/google-places/details?${params.toString()}`)
 
       if (!response.ok) {
         logger.error('Failed to fetch place details: HTTP', response.status)

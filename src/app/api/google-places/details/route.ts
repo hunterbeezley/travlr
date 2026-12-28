@@ -1,6 +1,6 @@
 import { logger } from '@/lib/logger'
 import { checkRateLimit, RateLimitConfig } from '@/lib/rate-limit'
-import { sanitizeString } from '@/lib/validation'
+import { isValidPlaceId, parseSessionToken } from '@/lib/placesRequest'
 import { NextRequest, NextResponse } from 'next/server'
 
 /**
@@ -11,11 +11,12 @@ import { NextRequest, NextResponse } from 'next/server'
  *
  * Query Parameters:
  * - place_id: Google Places place_id (required)
+ * - session: Optional session token from the autocomplete requests before it
  */
 export async function GET(request: NextRequest) {
   try {
-    // Rate limiting - 30 requests per minute for search
-    const rateLimitResponse = await checkRateLimit(request, RateLimitConfig.SEARCH)
+    // Rate limiting
+    const rateLimitResponse = checkRateLimit(request, RateLimitConfig.SEARCH)
     if (rateLimitResponse) return rateLimitResponse
 
     const { searchParams } = new URL(request.url)
@@ -29,9 +30,7 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    // Validate place_id format (alphanumeric, max 200 chars)
-    const sanitizedPlaceId = sanitizeString(placeId)
-    if (sanitizedPlaceId.length === 0 || sanitizedPlaceId.length > 200) {
+    if (!isValidPlaceId(placeId)) {
       return NextResponse.json(
         { error: 'Invalid place_id format' },
         { status: 400 }
@@ -49,7 +48,8 @@ export async function GET(request: NextRequest) {
     }
 
     // NEW Places API endpoint
-    const googleUrl = `https://places.googleapis.com/v1/places/${sanitizedPlaceId}`
+    const sessionToken = parseSessionToken(searchParams.get('session'))
+    const googleUrl = `https://places.googleapis.com/v1/places/${placeId}${sessionToken ? `?sessionToken=${sessionToken}` : ''}`
 
     // Field mask for NEW API - specify which fields to return
     const fieldMask = [
