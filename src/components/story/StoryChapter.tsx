@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { getMapsUrl } from '@/lib/stories/links'
 import type { StoryChapter as Chapter } from '@/lib/stories/types'
 import styles from './Story.module.css'
 
@@ -6,20 +7,6 @@ interface StoryChapterProps {
   chapter: Chapter
   number: number
   city: string
-}
-
-/** Google's documented link format. Needs no API key and opens the app on phones. */
-function getMapsUrl(chapter: Chapter, city: string): string | null {
-  const params = new URLSearchParams({ api: '1' })
-  if (chapter.googlePlaceId) {
-    params.set('query', `${chapter.placeName}, ${city}`)
-    params.set('query_place_id', chapter.googlePlaceId)
-  } else if (chapter.location) {
-    params.set('query', `${chapter.location.lat},${chapter.location.lng}`)
-  } else {
-    return null
-  }
-  return `https://www.google.com/maps/search/?${params.toString()}`
 }
 
 export default function StoryChapter({ chapter, number, city }: StoryChapterProps) {

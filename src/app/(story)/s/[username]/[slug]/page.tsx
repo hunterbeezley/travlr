@@ -4,6 +4,7 @@ import StoryBody from '@/components/story/StoryBody'
 import StoryChapter from '@/components/story/StoryChapter'
 import StoryCover from '@/components/story/StoryCover'
 import StoryFooter from '@/components/story/StoryFooter'
+import { getStoryPath } from '@/lib/stories/links'
 import { getPublishedStory } from '@/lib/stories/queries'
 
 interface StoryPageProps {
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
   const story = await loadStory(params)
   if (!story) return { title: 'Story not found | Travlr' }
 
-  const path = `/s/${encodeURIComponent(story.author.username)}/${story.slug}`
+  const path = getStoryPath(story.author.username, story.slug)
   const description = story.intro || `${story.author.name}'s places in ${story.city}`
   const images = story.cover ? [{ url: story.cover.src, alt: story.cover.alt }] : ['/og-image.png']
 
