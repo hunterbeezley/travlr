@@ -1,151 +1,55 @@
-'use client'
+import type { Metadata } from 'next'
+import { unstable_cache } from 'next/cache'
+import { connection } from 'next/server'
+import StoriesMap from '@/components/story/map/StoriesMap'
 import { logger } from '@/lib/logger'
-import { useAuth } from '@/hooks/useAuth'
-import { useState, useEffect } from 'react'
-import Map from '@/components/Map'
-import ProfileCompletion from '@/components/ProfileCompletion'
-import Link from 'next/link'
-import Auth from '@/components/Auth'
-import Navbar from '@/components/Navbar'
-import { supabase } from '@/lib/supabase'
+import { getCityStories } from '@/lib/stories/city'
+import { getPlaceCoordinates } from '@/lib/stories/coordinates'
+import { LAUNCH_CITY } from '@/lib/stories/draft'
+import type { Locations, MapStory } from '@/lib/stories/mapPlaces'
 
-export default function HomePage() {
-  const { user, profile, loading, refreshProfile } = useAuth()
-  const [showProfileCompletion, setShowProfileCompletion] = useState(false)
-  const [authChecked, setAuthChecked] = useState(false)
+export const metadata: Metadata = {
+  title: `${LAUNCH_CITY.name} map | Travlr`,
+  description: `Places in ${LAUNCH_CITY.name} from stories by people who know the city.`,
+}
 
-  // Verify authentication state before showing Auth screen
-  // This prevents premature Auth display on page load
-  useEffect(() => {
-    const checkAuthState = async () => {
-      try {
-        const { data: { session } } = await supabase.auth.getSession()
-        logger.log('Auth check - session exists:', !!session)
+// More than are shown, because the reader's own stories are taken out
+const MAX_STORIES = 12
 
-        // Give useAuth hook a moment to initialize if session exists
-        if (session && !user && !loading) {
-          logger.log('Session exists but user not loaded, waiting...')
-          // Wait a bit for useAuth to catch up
-          await new Promise(resolve => setTimeout(resolve, 500))
-        }
+const getMapStories = unstable_cache(
+  async (): Promise<MapStory[]> => {
+    const stories = await getCityStories(LAUNCH_CITY.name, MAX_STORIES)
+    return stories.map(story => ({ ...story, isMine: false, isPublished: true }))
+  },
+  ['map-stories'],
+  { revalidate: 60 }
+)
 
-        setAuthChecked(true)
-      } catch (error) {
-        logger.error('Error checking auth state:', error)
-        setAuthChecked(true)
-      }
-    }
-
-    if (!authChecked) {
-      checkAuthState()
-    }
-  }, [authChecked, user, loading])
-
-  useEffect(() => {
-    if (user && !loading) {
-      // Only check for profile completion after auth loading is complete
-      // and we have confirmed the profile data
-      if (profile !== null && !profile?.username) {
-        setShowProfileCompletion(true)
-      }
-    }
-  }, [user, profile, loading])
-
-  // Show loading while checking auth or while useAuth is initializing
-  if (loading || !authChecked) {
-    return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        minHeight: '100vh',
-        background: 'var(--background)'
-      }}>
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '1rem'
-        }}>
-          <div style={{
-            width: '3rem',
-            height: '3rem',
-            border: '3px solid var(--muted)',
-            borderTop: '3px solid var(--accent)',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite'
-          }} />
-          <p style={{ color: 'var(--muted-foreground)' }}>Loading...</p>
-        </div>
-      </div>
-    )
-  }
-
-  // Only show Auth component after we've verified there's no valid session
-  if (!user) {
-    return (
-      <div className="auth-page">
-        <div className="auth-container" style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '2rem'
-        }}>
-          <div style={{ maxWidth: '400px', width: '100%' }}>
-            {/* App Header */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '1rem',
-              marginBottom: '3rem',
-              justifyContent: 'center'
-            }}>
-              <h1 style={{
-                fontSize: '3rem',
-                fontWeight: 500,
-                color: 'var(--foreground)',
-                margin: 0,
-                fontFamily: 'var(--font-display)'
-              }}>
-                Travlr
-              </h1>
-            </div>
-
-            {/* Use the Auth component instead of hardcoded Google button */}
-            <Auth />
-            {/* Stories are open to everyone */}
-            <p style={{ textAlign: 'center', padding: '0 1rem 2rem' }}>
-              Just visiting? <Link href="/city/portland">Browse Portland stories</Link>
-            </p>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="app">
-      {showProfileCompletion && (
-        <ProfileCompletion
-          onComplete={async () => {
-            // Wait for profile to refresh before closing modal
-            await refreshProfile()
-            setShowProfileCompletion(false)
-          }}
-        />
-      )}
-
-      <Navbar />
-
-      <main className="main-content">
-        <div className="map-container-full">
-          <div className="map-card-full fade-in">
-            <div className="map-wrapper-full">
-              <Map />
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
+/**
+ * Keep this out of the cache above. Each location is cached for weeks by
+ * itself, but inside another cache it would be looked up, and paid for,
+ * every time that one refreshes.
+ */
+async function getLocations(stories: MapStory[]): Promise<Locations> {
+  const placeIds = stories.flatMap(story => story.places.map(place => place.googlePlaceId))
+  const locations: Locations = {}
+  await Promise.all(
+    [...new Set(placeIds)].map(async id => {
+      const location = id && (await getPlaceCoordinates(id))
+      if (location) locations[id] = location
+    })
   )
+  return locations
+}
+
+export default async function MapPage() {
+  // Render per visit, so a build never depends on the database
+  await connection()
+
+  // Place search and the reader's own stories are still useful without these
+  const stories = await getMapStories().catch((error: unknown): MapStory[] => {
+    logger.error('Failed to load map stories:', error)
+    return []
+  })
+  return <StoriesMap publicStories={stories} publicLocations={await getLocations(stories)} />
 }

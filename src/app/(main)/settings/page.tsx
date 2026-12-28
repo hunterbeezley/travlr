@@ -108,7 +108,7 @@ export default function SettingsPage() {
             Download Your Data
           </h2>
           <p style={{ color: 'var(--muted-foreground)', marginBottom: '20px', lineHeight: '1.6' }}>
-            Export all your data including profile information, pins, collections, and followers.
+            Export all your data including your profile, stories, followers, and any older pins and collections.
             This will download a JSON file with all your information.
           </p>
           <button
@@ -157,7 +157,7 @@ export default function SettingsPage() {
           </h2>
           <p style={{ color: 'var(--muted-foreground)', marginBottom: '20px', lineHeight: '1.6' }}>
             Permanently delete your account and all associated data. This action cannot be undone.
-            All your pins, collections, and profile information will be removed.
+            Your stories, photos, and profile will be removed, along with any older pins and collections.
           </p>
           <button
             onClick={() => setShowDeleteModal(true)}
@@ -254,8 +254,8 @@ export default function SettingsPage() {
             </p>
             <ul style={{ marginBottom: '20px', paddingLeft: '20px', color: 'var(--muted-foreground)' }}>
               <li>Your profile and account information</li>
-              <li>All your pins and images</li>
-              <li>All your collections</li>
+              <li>All your stories and photos</li>
+              <li>Any older pins and collections</li>
               <li>All your follows and followers</li>
               <li>All your notifications</li>
             </ul>

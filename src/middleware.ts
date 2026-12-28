@@ -41,7 +41,6 @@ export async function middleware(request: NextRequest) {
   const publicRoutes = [
     '/',
     '/offline',
-    '/explore',
     '/login',
     '/signup',
     '/auth/callback',
@@ -56,10 +55,7 @@ export async function middleware(request: NextRequest) {
   // Check if current path should be allowed through
   const shouldAllowThrough =
     publicRoutes.some((route) => pathname === route) ||
-    pathname.startsWith('/explore/') ||
     pathname.startsWith('/legal/') ||
-    pathname.startsWith('/collections/') || // Collections are viewable (RLS handles privacy)
-    pathname.startsWith('/pins/') || // Pins are viewable (RLS handles privacy)
     pathname.startsWith('/profile/') || // Profile pages are viewable
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api/') || // All API routes handle their own auth

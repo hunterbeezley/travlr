@@ -1423,7 +1423,7 @@ a:focus-visible {
 
   .profile-header-content {
     flex-direction: column !important;
-    gap: 1.5rem !important;
+    gap: 2.5rem !important;
     align-items: flex-start !important;
   }
 
@@ -1741,4 +1741,46 @@ a.card,
   .collection-page-card {
     padding: 1.5rem !important;
   }
+}
+
+/* Stories on a profile */
+.profile-stories-header .btn {
+  flex: none;
+  width: auto;
+}
+
+.profile-stories-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.profile-stories {
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-stories li {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  border-top: 1px solid var(--border);
+}
+
+.profile-stories li a {
+  padding-block: 14px;
+}
+
+.profile-stories li a:first-child {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.profile-stories li a:first-child:hover strong {
+  text-decoration: underline;
 }

@@ -283,11 +283,7 @@ export default function NotificationSettingsPage() {
           gap: '0.75rem'
         }}>
           {[
-            { key: 'notify_on_like', label: 'Likes', desc: 'Someone likes your collection' },
-            { key: 'notify_on_save', label: 'Saves', desc: 'Someone saves your collection' },
-            { key: 'notify_on_comment', label: 'Comments', desc: 'Someone comments on your collection' },
-            { key: 'notify_on_follow', label: 'Follows', desc: 'Someone starts following you' },
-            { key: 'notify_on_mention', label: 'Mentions', desc: 'Someone mentions you in a comment' }
+            { key: 'notify_on_follow', label: 'Follows', desc: 'Someone starts following you' }
           ].map(({ key, label, desc }) => (
             <label
               key={key}

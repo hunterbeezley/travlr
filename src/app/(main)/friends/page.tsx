@@ -18,7 +18,6 @@ interface UserSearchResult {
   profile_image: string | null
   location: string | null
   follower_count?: number
-  collection_count?: number
   mutual_friends?: number
   is_following?: boolean
   // Present on rows from get_following_suggestions - a human-readable reason
@@ -400,11 +399,6 @@ export default function FriendsPage() {
               {user.follower_count !== undefined && (
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
                   <Users size={12} strokeWidth={2} /> {user.follower_count} followers
-                </span>
-              )}
-              {user.collection_count !== undefined && (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                  <Folder size={12} strokeWidth={2} /> {user.collection_count} collections
                 </span>
               )}
             </div>

@@ -7,8 +7,8 @@ import PWARegister from "@/components/PWARegister";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 
 export const metadata: Metadata = {
-  title: "Travlr - Curated Places",
-  description: "Discover places through curators you trust. Follow tastemakers, save their collections, and build your own.",
+  title: "Travlr - Places from locals",
+  description: "Find places through stories by people who know the city.",
   applicationName: "Travlr",
   appleWebApp: {
     capable: true,
@@ -33,8 +33,7 @@ export const metadata: Metadata = {
     "travel",
     "maps",
     "places",
-    "collections",
-    "pins",
+    "stories",
     "social",
     "discover",
     "explore",
@@ -47,8 +46,8 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://travlr.app",
     siteName: "Travlr",
-    title: "Travlr - Curated Places",
-    description: "Discover places through curators you trust.",
+    title: "Travlr - Places from locals",
+    description: "Find places through stories by people who know the city.",
     images: [
       {
         url: "/og-image.png",
@@ -60,8 +59,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Travlr - Curated Places",
-    description: "Discover places through curators you trust.",
+    title: "Travlr - Places from locals",
+    description: "Find places through stories by people who know the city.",
     images: ["/og-image.png"],
   },
 };

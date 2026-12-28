@@ -1,8 +1,9 @@
 'use client'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, User as UserIcon, Calendar, Folder } from 'lucide-react'
+import { ArrowLeft, User as UserIcon, Calendar } from 'lucide-react'
 import FollowButton from '@/components/FollowButton'
 import Navbar from '@/components/Navbar'
+import ProfileStories from '@/components/Profile/ProfileStories'
 
 export interface PublicUserProfile {
   id: string
@@ -13,21 +14,9 @@ export interface PublicUserProfile {
   created_at: string
 }
 
-export interface PublicCollection {
-  id: string
-  title: string
-  description: string | null
-  is_public: boolean
-  pin_count?: number
-  first_pin_image?: string | null
-  color?: string
-}
-
 interface ProfilePageClientProps {
   profile: PublicUserProfile
-  collections: PublicCollection[]
   stats: {
-    public_collections_count: number
     followers_count: number
     following_count: number
   }
@@ -43,7 +32,7 @@ const formatJoinDate = (dateString: string): string => {
   return new Date(dateString).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 }
 
-export default function ProfilePageClient({ profile, collections, stats }: ProfilePageClientProps) {
+export default function ProfilePageClient({ profile, stats }: ProfilePageClientProps) {
   const router = useRouter()
 
   return (
@@ -135,7 +124,6 @@ export default function ProfilePageClient({ profile, collections, stats }: Profi
           marginBottom: '1.5rem'
         }}>
           {[
-            ['Collections', stats.public_collections_count],
             ['Followers', stats.followers_count],
             ['Following', stats.following_count]
           ].map(([label, value]) => (
@@ -146,68 +134,7 @@ export default function ProfilePageClient({ profile, collections, stats }: Profi
           ))}
         </div>
 
-        {/* Public collections */}
-        <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--muted-foreground)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.75rem' }}>
-          Public Collections
-        </div>
-
-        {collections.length === 0 ? (
-          <div style={{ padding: '2rem 1rem', textAlign: 'center', color: 'var(--muted-foreground)', fontSize: '0.875rem', border: '1px dashed var(--border)', borderRadius: 'var(--radius)' }}>
-            No public collections yet.
-          </div>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-            {collections.map(collection => (
-              <button
-                key={collection.id}
-                onClick={() => router.push(`/collections/${collection.id}`)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  width: '100%',
-                  padding: '0.75rem',
-                  background: 'none',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius)',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  color: 'var(--foreground)'
-                }}
-              >
-                {collection.first_pin_image ? (
-                  <img
-                    src={collection.first_pin_image}
-                    alt=""
-                    style={{ width: '48px', height: '48px', borderRadius: 'var(--radius)', objectFit: 'cover', flexShrink: 0 }}
-                  />
-                ) : (
-                  <div style={{
-                    width: '48px',
-                    height: '48px',
-                    borderRadius: 'var(--radius)',
-                    background: collection.color ? `${collection.color}22` : 'var(--muted)',
-                    border: '1px solid var(--border)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0
-                  }}>
-                    <Folder size={18} color="var(--muted-foreground)" />
-                  </div>
-                )}
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 600, fontSize: '0.9375rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {collection.title}
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>
-                    {collection.pin_count || 0} pins
-                  </div>
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
+        <ProfileStories userId={profile.id} username={profile.username} />
       </div>
     </div>
   )

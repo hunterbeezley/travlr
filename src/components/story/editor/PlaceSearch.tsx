@@ -1,69 +1,17 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { LAUNCH_CITY } from '@/lib/stories/draft'
+import { useState } from 'react'
+import { usePlaceSearch, type GooglePlace } from '@/lib/stories/usePlaceSearch'
 import styles from './Editor.module.css'
-
-const MIN_QUERY = 2
-const DEBOUNCE_MS = 300
-
-interface Place {
-  id: string
-  name: string
-  address: string
-}
-
-interface AutocompleteResponse {
-  predictions?: { place_id: string; description: string }[]
-}
 
 interface PlaceSearchProps {
   label: string
-  onSelect: (place: Place) => void
+  onSelect: (place: GooglePlace) => void
 }
 
 export default function PlaceSearch({ label, onSelect }: PlaceSearchProps) {
   const [query, setQuery] = useState('')
-  const [results, setResults] = useState<Place[] | null>(null)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    const input = query.trim()
-    if (input.length < MIN_QUERY) return
-
-    const controller = new AbortController()
-    const timer = setTimeout(async () => {
-      const params = new URLSearchParams({ input, location: LAUNCH_CITY.center, radius: '20000' })
-      try {
-        const response = await fetch(`/api/google-places/autocomplete?${params}`, {
-          signal: controller.signal,
-        })
-        if (!response.ok) throw new Error(`Place search returned ${response.status}`)
-        const { predictions = [] } = (await response.json()) as AutocompleteResponse
-        setError('')
-        setResults(
-          predictions
-            .filter(prediction => prediction.place_id)
-            .map(({ place_id, description }) => {
-              const [name, ...address] = description.split(', ')
-              return { id: place_id, name, address: address.join(', ') }
-            })
-        )
-      } catch {
-        if (!controller.signal.aborted) setError("Search isn't working right now. Try again in a minute.")
-      }
-    }, DEBOUNCE_MS)
-
-    return () => {
-      clearTimeout(timer)
-      controller.abort()
-    }
-  }, [query])
-
-  const handleQuery = (value: string) => {
-    setQuery(value)
-    if (value.trim().length < MIN_QUERY) setResults(null)
-  }
+  const { results, hasError } = usePlaceSearch(query)
 
   return (
     <div className={styles.search}>
@@ -75,10 +23,14 @@ export default function PlaceSearch({ label, onSelect }: PlaceSearchProps) {
           maxLength={200}
           autoComplete="off"
           placeholder="Search by name"
-          onChange={event => handleQuery(event.target.value)}
+          onChange={event => setQuery(event.target.value)}
         />
       </label>
-      {error && <p role="alert" className={styles.error}>{error}</p>}
+      {hasError && (
+        <p role="alert" className={styles.error}>
+          Search isn&apos;t working right now. Try again in a minute.
+        </p>
+      )}
       {results && results.length === 0 && (
         <p role="status" className={styles.hint}>No matches. Try adding the street name.</p>
       )}
@@ -92,7 +44,6 @@ export default function PlaceSearch({ label, onSelect }: PlaceSearchProps) {
                   onClick={() => {
                     onSelect(place)
                     setQuery('')
-                    setResults(null)
                   }}
                 >
                   <strong>{place.name}</strong>

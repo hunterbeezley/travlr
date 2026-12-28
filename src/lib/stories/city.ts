@@ -56,7 +56,10 @@ function toCityStory(row: CityStoryRow): CityStory {
 }
 
 /** Published stories in a city, newest first */
-export async function getCityStories(city: string): Promise<CityStory[]> {
+export async function getCityStories(
+  city: string,
+  limit = MAX_STORIES
+): Promise<CityStory[]> {
   const { data, error } = await createPublicClient()
     .from('stories')
     .select(`
@@ -70,7 +73,7 @@ export async function getCityStories(city: string): Promise<CityStory[]> {
     .eq('status', 'published')
     .eq('city', city)
     .order('published_at', { ascending: false })
-    .limit(MAX_STORIES)
+    .limit(limit)
     .overrideTypes<CityStoryRow[], { merge: false }>()
 
   if (error) throw new Error(`Failed to load city stories: ${error.message}`)

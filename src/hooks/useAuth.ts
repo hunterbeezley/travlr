@@ -100,6 +100,7 @@ export function useAuth(): AuthData {
 
   useEffect(() => {
     let mounted = true
+    let latestUserId: string | null = null
 
     const getSession = async () => {
       try {
@@ -174,39 +175,37 @@ export function useAuth(): AuthData {
 
     getSession()
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        logger.log('Auth state changed:', event)
-        if (!mounted) return
+    const applySession = async (currentUser: User) => {
+      // Fetch profile with a timeout to prevent hanging
+      const profileData = await Promise.race([
+        fetchUserProfile(currentUser),
+        new Promise<UserProfile | null>(resolve => {
+          setTimeout(() => resolve(null), 3000)
+        }),
+      ])
+      // Ignore the answer if the person signed out while it was loading
+      if (!mounted || latestUserId !== currentUser.id) return
+      setUser(currentUser)
+      setProfile(profileData)
+      setLoading(false)
+    }
 
-        const currentUser = session?.user ?? null
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      logger.log('Auth state changed:', event)
+      if (!mounted) return
 
-        if (currentUser) {
-          // Fetch profile with a timeout to prevent hanging
-          const profilePromise = fetchUserProfile(currentUser)
-          const timeoutPromise = new Promise<UserProfile | null>((resolve) => {
-            setTimeout(() => {
-              logger.warn('Profile fetch timeout after 3 seconds, continuing anyway')
-              resolve(null)
-            }, 3000)
-          })
-
-          const profileData = await Promise.race([profilePromise, timeoutPromise])
-
-          if (mounted) {
-            setUser(currentUser)
-            setProfile(profileData)
-            setLoading(false)
-          }
-        } else {
-          if (mounted) {
-            setUser(null)
-            setProfile(null)
-            setLoading(false)
-          }
-        }
+      const currentUser = session?.user ?? null
+      latestUserId = currentUser?.id ?? null
+      if (currentUser) {
+        // Supabase holds a lock until this callback returns, and any query
+        // waits for that lock. Querying in here would stall until the timeout.
+        setTimeout(() => applySession(currentUser), 0)
+      } else {
+        setUser(null)
+        setProfile(null)
+        setLoading(false)
       }
-    )
+    })
 
     // Periodic session refresh to prevent expiration (every 5 minutes)
     // Supabase sessions expire after 1 hour by default

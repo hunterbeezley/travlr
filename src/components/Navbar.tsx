@@ -62,6 +62,11 @@ export default function Navbar() {
             never-colliding home instead of floating over page content */}
         <div className="navbar-actions">
           <FeedbackButton />
+          {!loading && !user && (
+            <button onClick={() => router.push('/login')} className="btn btn-primary btn-small">
+              Sign in
+            </button>
+          )}
           {!loading && user && (
             <div className="navbar-user">
               <div
