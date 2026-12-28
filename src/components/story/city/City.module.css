@@ -1,0 +1,204 @@
+.page {
+  display: grid;
+  gap: 22px;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 34px var(--gutter) 64px;
+}
+
+.header {
+  display: grid;
+  gap: 8px;
+}
+
+.header h1 {
+  font-size: clamp(44px, 11vw, 84px);
+}
+
+.header p {
+  max-width: 50ch;
+  color: var(--soft);
+  font-size: 18px;
+}
+
+/* Stays in reach while scrolling a long list */
+.search {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 10px var(--gutter);
+  background: var(--bg);
+}
+
+.search input {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 20px;
+  border: 1px solid var(--soft);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.4 var(--font-sans), system-ui, sans-serif;
+}
+
+.grid {
+  display: grid;
+  gap: 38px 24px;
+}
+
+.tile,
+.lead {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tileImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--tint);
+}
+
+.tileImage img {
+  object-fit: cover;
+}
+
+/* A story without a photo gets a rule in place of one */
+.tileText {
+  display: grid;
+  gap: 8px;
+}
+
+.tileText:first-child {
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+}
+
+.tileText h2 {
+  font-size: 28px;
+}
+
+.tile:hover h2,
+.lead:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.intro,
+.places {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.places {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.soft {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.lead h2 {
+  font-size: clamp(34px, 8vw, 56px);
+}
+
+.results {
+  display: grid;
+  gap: 30px;
+  justify-items: start;
+}
+
+.results section {
+  width: 100%;
+  max-width: 760px;
+}
+
+.results h2 {
+  margin-bottom: 10px;
+  color: var(--soft);
+  font: 600 16px/1.4 var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.results h3 {
+  margin: 0;
+  font: 500 23px/1.2 var(--font-serif), Georgia, serif;
+}
+
+.results ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results li {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.results a {
+  padding-block: 9px;
+  text-underline-offset: 3px;
+}
+
+.empty {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.empty h2 {
+  font-size: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 15px/1.4 var(--font-sans), system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (min-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lead {
+    grid-column: 1 / -1;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+    align-items: end;
+  }
+
+  .lead .tileImage {
+    aspect-ratio: 3 / 2;
+  }
+}

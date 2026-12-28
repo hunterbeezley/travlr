@@ -63,11 +63,20 @@
   font: 500 20px var(--font-serif), Georgia, serif;
 }
 
-.share {
+.share,
+.actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
+}
+
+.actions {
+  gap: 12px 20px;
+}
+
+.actions > a:not(.button) {
+  padding-block: 10px;
 }
 
 .button {

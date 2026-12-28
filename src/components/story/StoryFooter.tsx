@@ -1,14 +1,19 @@
+import Link from 'next/link'
+import { getCityPath } from '@/lib/stories/links'
 import type { Story } from '@/lib/stories/types'
 import styles from './Story.module.css'
 
 export default function StoryFooter({ story }: { story: Story }) {
+  const cityPath = getCityPath(story.city)
+
   return (
     <footer className={styles.footer}>
-      <h2>Know {story.city} better?</h2>
+      <h2>{cityPath ? `Find more in ${story.city}` : 'Find more on Travlr'}</h2>
       <p className={styles.reading}>Travlr is where locals share the places they&apos;d send a friend.</p>
-      {/* A plain link: the main app has its own root layout */}
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-      <a className={styles.button} href="/">Go to Travlr</a>
+      <div className={styles.actions}>
+        {cityPath && <Link className={styles.button} href={cityPath}>More {story.city} stories</Link>}
+        <Link className={styles.button} href="/write">Write your own</Link>
+      </div>
       {story.sample && (
         <details className={styles.small}>
           <summary>Sample story and photo credits</summary>

@@ -1,3 +1,4 @@
+import { LAUNCH_CITY } from './draft'
 import type { Coordinates } from './types'
 
 interface MapsTarget {
@@ -22,4 +23,14 @@ export function getMapsUrl(target: MapsTarget, city: string): string | null {
 
 export function getStoryPath(username: string, slug: string): string {
   return `/s/${encodeURIComponent(username)}/${slug}`
+}
+
+/** Link to one place within a story */
+export function getChapterAnchor(chapterId: string): string {
+  return `place-${chapterId}`
+}
+
+/** Null for a city that doesn't have a page yet */
+export function getCityPath(city: string): string | null {
+  return city === LAUNCH_CITY.name ? `/city/${LAUNCH_CITY.slug}` : null
 }
