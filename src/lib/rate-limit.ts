@@ -1,144 +1,82 @@
-import { RateLimiter } from 'limiter'
-
-interface RateLimitStore {
-  [key: string]: {
-    limiter: RateLimiter
-    lastReset: number
-  }
+/**
+ * Fixed-window rate limiting, keyed by client IP and bucket.
+ *
+ * Counts live in memory, so each serverless instance keeps its own. This
+ * stops a single noisy client but is not a hard spending cap - that comes
+ * from the quotas set in Google Cloud.
+ */
+interface RateLimitRule {
+  bucket: string
+  limit: number
+  windowMs: number
 }
 
-// In-memory store for rate limiters (per IP address)
-const limiters: RateLimitStore = {}
+interface RateLimitWindow {
+  count: number
+  resetAt: number
+}
 
-// Cleanup old limiters every 10 minutes
-setInterval(() => {
-  const now = Date.now()
-  Object.keys(limiters).forEach((key) => {
-    if (now - limiters[key].lastReset > 600000) {
-      // 10 minutes
-      delete limiters[key]
-    }
-  })
-}, 600000)
+const MINUTE_MS = 60_000
+const MAX_TRACKED_WINDOWS = 10_000
 
-/**
- * Rate limiting configuration presets
- */
 export const RateLimitConfig = {
-  // Authentication endpoints: 5 requests per 15 minutes per IP
-  AUTH: {
-    tokensPerInterval: 5,
-    interval: 'minute' as const,
-    intervalMultiplier: 15,
-  },
-  // API endpoints: 100 requests per minute per IP
-  API: {
-    tokensPerInterval: 100,
-    interval: 'minute' as const,
-    intervalMultiplier: 1,
-  },
-  // Search endpoints: 30 requests per minute per IP
-  SEARCH: {
-    tokensPerInterval: 30,
-    interval: 'minute' as const,
-    intervalMultiplier: 1,
-  },
-  // File upload endpoints: 10 requests per hour per IP
-  UPLOAD: {
-    tokensPerInterval: 10,
-    interval: 'hour' as const,
-    intervalMultiplier: 1,
-  },
-} as const
+  // Feedback submissions: 5 per 15 minutes
+  FEEDBACK: { bucket: 'feedback', limit: 5, windowMs: 15 * MINUTE_MS },
+  // Place search and lookups: 60 per minute. One typed search can make two
+  // requests (autocomplete plus a concept search).
+  SEARCH: { bucket: 'search', limit: 60, windowMs: MINUTE_MS },
+  // Place photos: 120 per minute. Separate from search because a single
+  // screen can load many images at once.
+  PHOTO: { bucket: 'photo', limit: 120, windowMs: MINUTE_MS },
+} as const satisfies Record<string, RateLimitRule>
 
-/**
- * Get or create a rate limiter for a specific identifier and config
- */
-function getLimiter(
-  identifier: string,
-  config: (typeof RateLimitConfig)[keyof typeof RateLimitConfig]
-) {
-  const key = `${identifier}:${config.tokensPerInterval}:${config.interval}`
+const windows = new Map<string, RateLimitWindow>()
 
-  if (!limiters[key]) {
-    limiters[key] = {
-      limiter: new RateLimiter({
-        tokensPerInterval: config.tokensPerInterval,
-        interval: config.interval,
-      }),
-      lastReset: Date.now(),
-    }
+function removeExpired(now: number) {
+  for (const [key, window] of windows) {
+    if (window.resetAt <= now) windows.delete(key)
   }
-
-  return limiters[key].limiter
 }
 
 /**
- * Rate limit a request based on IP address
- * @param identifier - Usually the IP address
- * @param config - Rate limit configuration preset
- * @returns true if rate limit exceeded, false otherwise
+ * Count a request. Returns 0 if it is allowed, otherwise the number of
+ * milliseconds until the client may try again.
  */
-export async function rateLimit(
-  identifier: string,
-  config: (typeof RateLimitConfig)[keyof typeof RateLimitConfig]
-): Promise<boolean> {
-  const limiter = getLimiter(identifier, config)
-  const tokensRemaining = await limiter.removeTokens(1)
+export function consume(identifier: string, rule: RateLimitRule, now = Date.now()): number {
+  const key = `${rule.bucket}:${identifier}`
+  const current = windows.get(key)
 
-  // If no tokens remaining, rate limit exceeded
-  return tokensRemaining < 0
+  if (!current || current.resetAt <= now) {
+    if (windows.size >= MAX_TRACKED_WINDOWS) removeExpired(now)
+    windows.set(key, { count: 1, resetAt: now + rule.windowMs })
+    return 0
+  }
+
+  if (current.count >= rule.limit) return current.resetAt - now
+
+  current.count += 1
+  return 0
 }
 
 /**
  * Get the client IP address from a request
  */
 export function getClientIp(request: Request): string {
-  // Check various headers that might contain the real IP
   const forwardedFor = request.headers.get('x-forwarded-for')
-  const realIp = request.headers.get('x-real-ip')
-  const cfConnectingIp = request.headers.get('cf-connecting-ip')
+  if (forwardedFor) return forwardedFor.split(',')[0].trim()
 
-  // Return the first available IP
-  if (forwardedFor) {
-    return forwardedFor.split(',')[0].trim()
-  }
-  if (realIp) {
-    return realIp
-  }
-  if (cfConnectingIp) {
-    return cfConnectingIp
-  }
-
-  // Fallback to a default (should not happen in production)
-  return 'unknown'
+  return request.headers.get('x-real-ip') ?? 'unknown'
 }
 
 /**
- * Middleware helper to check rate limit and return 429 if exceeded
+ * Returns a 429 response if the client is over the limit, otherwise null
  */
-export async function checkRateLimit(
-  request: Request,
-  config: (typeof RateLimitConfig)[keyof typeof RateLimitConfig]
-): Promise<Response | null> {
-  const ip = getClientIp(request)
-  const isRateLimited = await rateLimit(ip, config)
+export function checkRateLimit(request: Request, rule: RateLimitRule): Response | null {
+  const retryAfterMs = consume(getClientIp(request), rule)
+  if (retryAfterMs === 0) return null
 
-  if (isRateLimited) {
-    return new Response(
-      JSON.stringify({
-        error: 'Too many requests',
-        message: 'Please try again later',
-      }),
-      {
-        status: 429,
-        headers: {
-          'Content-Type': 'application/json',
-          'Retry-After': '60',
-        },
-      }
-    )
-  }
-
-  return null
+  return Response.json(
+    { error: 'Too many requests', message: 'Please try again later' },
+    { status: 429, headers: { 'Retry-After': String(Math.ceil(retryAfterMs / 1000)) } }
+  )
 }

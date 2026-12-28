@@ -10,7 +10,7 @@ const GITHUB_REPO = process.env.GITHUB_REPO || 'travlr'
 export async function POST(request: NextRequest) {
   try {
     // Rate limiting - 5 feedback submissions per 15 minutes per IP
-    const rateLimitResponse = await checkRateLimit(request, RateLimitConfig.AUTH)
+    const rateLimitResponse = checkRateLimit(request, RateLimitConfig.FEEDBACK)
     if (rateLimitResponse) return rateLimitResponse
 
     const body = await request.json()

@@ -17,7 +17,7 @@ import { NextRequest, NextResponse } from 'next/server'
  */
 export async function GET(request: NextRequest) {
   try {
-    const rateLimitResponse = await checkRateLimit(request, RateLimitConfig.SEARCH)
+    const rateLimitResponse = checkRateLimit(request, RateLimitConfig.SEARCH)
     if (rateLimitResponse) return rateLimitResponse
 
     const { searchParams } = new URL(request.url)
