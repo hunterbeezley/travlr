@@ -31,7 +31,7 @@ export default function FollowingSuggestions() {
         // Fallback: Get random users
         const { data, error } = await supabase
           .from('users')
-          .select('id, username, full_name, profile_image, email')
+          .select('id, username, full_name, profile_image')
           .neq('id', user?.id || '')
           .limit(5)
 
@@ -42,7 +42,7 @@ export default function FollowingSuggestions() {
           // Transform to match expected format
           const transformed = data.map(u => ({
             user_id: u.id,
-            username: u.username || u.full_name || u.email.split('@')[0],
+            username: u.username || u.full_name || 'Travlr user',
             avatar_url: u.profile_image,
             reason: 'Suggested for you'
           }))

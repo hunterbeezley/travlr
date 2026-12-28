@@ -321,7 +321,7 @@ export default function ProfilePage() {
           updated_at: new Date().toISOString()
         })
         .eq('id', user.id)
-        .select()
+        .select('id')
 
       logger.log('Update result:', { data, error })
 
@@ -453,7 +453,7 @@ export default function ProfilePage() {
                         updated_at: new Date().toISOString()
                       })
                       .eq('id', user.id)
-                      .select()
+                      .select('id')
 
                     logger.log('Update result:', { data, error, count, rowCount: data?.length })
 
@@ -489,7 +489,7 @@ export default function ProfilePage() {
                         updated_at: new Date().toISOString()
                       })
                       .eq('id', user.id)
-                      .select()
+                      .select('id')
                       .single()
 
                     logger.log('Avatar delete result:', { data, error })

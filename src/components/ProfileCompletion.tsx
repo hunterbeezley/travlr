@@ -6,11 +6,9 @@ import { useAuth } from '@/hooks/useAuth'
 
 interface UserProfile {
   id: string
-  email: string
   username: string | null
   bio: string | null
   profile_image: string | null
-  created_at: string
 }
 
 interface ProfileCompletionProps {
@@ -41,7 +39,7 @@ const ProfileCompletion: React.FC<ProfileCompletionProps> = ({ onComplete }) => 
     try {
       const { data, error } = await supabase
         .from('users')
-        .select('*')
+        .select('id, username, bio, profile_image')
         .eq('id', user.id)
         .single()
 
