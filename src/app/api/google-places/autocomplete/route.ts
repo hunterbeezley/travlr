@@ -1,5 +1,6 @@
 import { logger } from '@/lib/logger'
 import { checkRateLimit, RateLimitConfig } from '@/lib/rate-limit'
+import { parseSessionToken } from '@/lib/placesRequest'
 import { sanitizeString, validateCoordinates, validateNumber } from '@/lib/validation'
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -13,6 +14,7 @@ import { NextRequest, NextResponse } from 'next/server'
  * - input: Search query string
  * - location: Optional lat,lng for proximity bias
  * - radius: Optional radius in meters for proximity bias
+ * - session: Optional session token shared with the details request that follows
  */
 export async function GET(request: NextRequest) {
   try {
@@ -59,6 +61,11 @@ export async function GET(request: NextRequest) {
       includedRegionCodes: ['us'] // Restrict to US
     }
 
+    const sessionToken = parseSessionToken(searchParams.get('session'))
+    if (sessionToken) {
+      requestBody.sessionToken = sessionToken
+    }
+
     // Add location bias if provided
     if (location) {
       const [lat, lng] = location.split(',').map(Number)
@@ -102,7 +109,13 @@ export async function GET(request: NextRequest) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Goog-Api-Key': apiKey
+        'X-Goog-Api-Key': apiKey,
+        // Only the fields returned below
+        'X-Goog-FieldMask': [
+          'suggestions.placePrediction.placeId',
+          'suggestions.placePrediction.text.text',
+          'suggestions.placePrediction.types'
+        ].join(',')
       },
       body: JSON.stringify(requestBody)
     })
