@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS public.story_chapters (
   body text NOT NULL DEFAULT '' CHECK (char_length(body) <= 2000),
   what_to_get text NOT NULL DEFAULT '' CHECK (char_length(what_to_get) <= 120),
   best_time text NOT NULL DEFAULT '' CHECK (char_length(best_time) <= 120),
-  google_place_id text CHECK (google_place_id ~ '^[A-Za-z0-9_-]{1,300}$'),
+  google_place_id text CHECK (google_place_id ~ '^[A-Za-z0-9_-]+$' AND char_length(google_place_id) <= 300),
   -- Only for spots the author pins by hand because Google has no entry
   latitude double precision CHECK (latitude BETWEEN -90 AND 90),
   longitude double precision CHECK (longitude BETWEEN -180 AND 180),
