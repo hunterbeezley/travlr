@@ -528,7 +528,7 @@ export default function CollectionPageClient({
     <div style={{
       minHeight: '100vh',
       background: 'var(--background)',
-      paddingTop: '80px'
+      paddingTop: '1rem'
     }}>
       {/* Navigation Bar */}
       <Navbar />
@@ -545,7 +545,7 @@ export default function CollectionPageClient({
           aria-label="Go back to previous page"
           style={{ marginBottom: '1rem' }}
         >
-          ← BACK
+          ← Back
         </button>
       </div>
 
@@ -598,11 +598,10 @@ export default function CollectionPageClient({
                         alignItems: 'center',
                         gap: '0.5rem',
                         padding: '0.5rem 1rem',
-                        background: `${collection.color}40`,
+                        background: 'rgba(0, 0, 0, 0.55)',
                         border: `1px solid ${collection.color}`,
                         borderRadius: 'var(--radius)',
                         marginBottom: '1rem',
-                        backdropFilter: 'blur(10px)'
                       }}>
                         <div style={{
                           width: '8px',
@@ -615,16 +614,14 @@ export default function CollectionPageClient({
                           fontWeight: 600,
                           color: 'white',
                           fontFamily: 'var(--font-body)',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.06em'
                         }}>
-                          {pinCount} {pinCount === 1 ? 'PIN' : 'PINS'}
+                          {pinCount} {pinCount === 1 ? 'pin' : 'pins'}
                         </span>
                       </div>
                       <h1 className="collection-hero-title" style={{
                         fontSize: 'clamp(2rem, 4vw, 3rem)',
-                        fontWeight: 700,
-                        color: 'var(--foreground)',
+                        fontWeight: 500,
+                        color: 'white',
                         margin: 0,
                         fontFamily: 'var(--font-display)',
                         letterSpacing: '-0.02em',
@@ -635,27 +632,6 @@ export default function CollectionPageClient({
                       </h1>
                     </div>
                   </div>
-                  {/* Corner-bracket accent (Crop-Mark Rule): the collection's own color, not the brand accent */}
-                  <div style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '30px',
-                    height: '30px',
-                    borderTop: `2px solid ${collection.color}`,
-                    borderLeft: `2px solid ${collection.color}`,
-                    zIndex: 10
-                  }} />
-                  <div style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    right: 0,
-                    width: '30px',
-                    height: '30px',
-                    borderBottom: `2px solid ${collection.color}`,
-                    borderRight: `2px solid ${collection.color}`,
-                    zIndex: 10
-                  }} />
                 </>
               )
             } else {
@@ -702,11 +678,10 @@ export default function CollectionPageClient({
                         alignItems: 'center',
                         gap: '0.5rem',
                         padding: '0.5rem 1rem',
-                        background: `${collection.color}40`,
+                        background: 'rgba(0, 0, 0, 0.55)',
                         border: `1px solid ${collection.color}`,
                         borderRadius: 'var(--radius)',
                         marginBottom: '1rem',
-                        backdropFilter: 'blur(10px)'
                       }}>
                         <div style={{
                           width: '8px',
@@ -719,16 +694,14 @@ export default function CollectionPageClient({
                           fontWeight: 600,
                           color: 'white',
                           fontFamily: 'var(--font-body)',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.06em'
                         }}>
-                          {pinCount} {pinCount === 1 ? 'PIN' : 'PINS'}
+                          {pinCount} {pinCount === 1 ? 'pin' : 'pins'}
                         </span>
                       </div>
                       <h1 className="collection-hero-title" style={{
                         fontSize: 'clamp(2rem, 4vw, 3rem)',
-                        fontWeight: 700,
-                        color: 'var(--foreground)',
+                        fontWeight: 500,
+                        color: 'white',
                         margin: 0,
                         fontFamily: 'var(--font-display)',
                         letterSpacing: '-0.02em',
@@ -739,27 +712,6 @@ export default function CollectionPageClient({
                       </h1>
                     </div>
                   </div>
-                  {/* Corner-bracket accent (Crop-Mark Rule): the collection's own color, not the brand accent */}
-                  <div style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '30px',
-                    height: '30px',
-                    borderTop: `2px solid ${collection.color}`,
-                    borderLeft: `2px solid ${collection.color}`,
-                    zIndex: 10
-                  }} />
-                  <div style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    right: 0,
-                    width: '30px',
-                    height: '30px',
-                    borderBottom: `2px solid ${collection.color}`,
-                    borderRight: `2px solid ${collection.color}`,
-                    zIndex: 10
-                  }} />
                 </>
               )
             }
@@ -807,7 +759,7 @@ export default function CollectionPageClient({
 
                   <h1 style={{
                     fontSize: 'clamp(2rem, 4vw, 3rem)',
-                    fontWeight: '700',
+                    fontWeight: 500,
                     color: 'var(--foreground)',
                     marginBottom: '1rem',
                     fontFamily: 'var(--font-display)'
@@ -1024,7 +976,7 @@ export default function CollectionPageClient({
             }}>
               <h2 style={{
                 fontSize: 'clamp(1.5rem, 3vw, 2rem)',
-                fontWeight: '700',
+                fontWeight: 500,
                 color: 'var(--foreground)',
                 fontFamily: 'var(--font-display)',
                 margin: 0
@@ -1139,20 +1091,10 @@ export default function CollectionPageClient({
                       onMouseEnter={(e) => {
                         e.currentTarget.style.transform = 'translateY(-4px)'
                         e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.3)'
-                        // Show corner brackets
-                        const brackets = e.currentTarget.querySelectorAll('.pin-corner-bracket')
-                        brackets.forEach((b) => {
-                          (b as HTMLElement).style.opacity = '1'
-                        })
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.transform = 'translateY(0)'
                         e.currentTarget.style.boxShadow = 'none'
-                        // Hide corner brackets
-                        const brackets = e.currentTarget.querySelectorAll('.pin-corner-bracket')
-                        brackets.forEach((b) => {
-                          (b as HTMLElement).style.opacity = '0'
-                        })
                       }}
                     >
                       {/* Pin Image */}
@@ -1178,7 +1120,7 @@ export default function CollectionPageClient({
                         <div style={{
                           width: '100%',
                           paddingTop: '75%',
-                          background: 'linear-gradient(135deg, var(--muted) 0%, var(--accent) 100%)',
+                          background: 'var(--muted)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -1190,7 +1132,7 @@ export default function CollectionPageClient({
                             left: '50%',
                             transform: 'translate(-50%, -50%)'
                           }}>
-                            <CategoryIcon size={48} color="white" />
+                            <CategoryIcon size={48} color="var(--muted-foreground)" />
                           </div>
                         </div>
                       )}
@@ -1206,7 +1148,7 @@ export default function CollectionPageClient({
                           <CategoryIcon size={18} color="var(--muted-foreground)" />
                           <h3 style={{
                             fontSize: '1rem',
-                            fontWeight: '600',
+                            fontWeight: 500,
                             color: 'var(--foreground)',
                             margin: 0,
                             fontFamily: 'var(--font-display)',
@@ -1265,7 +1207,7 @@ export default function CollectionPageClient({
                               width: '100%',
                               padding: '0.5rem 0.75rem',
                               background: 'var(--accent)',
-                              color: 'white',
+                              color: 'var(--accent-foreground)',
                               border: 'none',
                               borderRadius: 'var(--radius)',
                               fontSize: '0.75rem',
@@ -1285,37 +1227,6 @@ export default function CollectionPageClient({
                           </button>
                         )}
                       </div>
-                      {/* Corner brackets (shown on hover) */}
-                      <div
-                        className="pin-corner-bracket"
-                        style={{
-                          position: 'absolute',
-                          top: 0,
-                          left: 0,
-                          width: '20px',
-                          height: '20px',
-                          borderTop: '2px solid var(--color-terracotta-muted)',
-                          borderLeft: '2px solid var(--color-terracotta-muted)',
-                          zIndex: 10,
-                          opacity: 0,
-                          transition: 'opacity 0.2s ease'
-                        }}
-                      />
-                      <div
-                        className="pin-corner-bracket"
-                        style={{
-                          position: 'absolute',
-                          bottom: 0,
-                          right: 0,
-                          width: '20px',
-                          height: '20px',
-                          borderBottom: '2px solid var(--color-terracotta-muted)',
-                          borderRight: '2px solid var(--color-terracotta-muted)',
-                          zIndex: 10,
-                          opacity: 0,
-                          transition: 'opacity 0.2s ease'
-                        }}
-                      />
                     </div>
                   )
                 })}
@@ -1336,7 +1247,7 @@ export default function CollectionPageClient({
             </div>
             <h3 style={{
               fontSize: '1.25rem',
-              fontWeight: '600',
+              fontWeight: 500,
               color: 'var(--foreground)',
               marginBottom: '0.5rem'
             }}>
@@ -1371,7 +1282,7 @@ export default function CollectionPageClient({
         }}>
           <h2 style={{
             fontSize: 'clamp(1.5rem, 3vw, 2rem)',
-            fontWeight: '700',
+            fontWeight: 500,
             color: 'var(--foreground)',
             marginBottom: '1.5rem',
             fontFamily: 'var(--font-display)'
@@ -1570,7 +1481,7 @@ export default function CollectionPageClient({
                                   border: 'none',
                                   borderRadius: 'var(--radius)',
                                   fontSize: '0.75rem',
-                                  color: 'white',
+                                  color: 'var(--destructive-foreground)',
                                   cursor: 'pointer'
                                 }}
                               >
@@ -1755,7 +1666,7 @@ export default function CollectionPageClient({
           }}>
             <h2 style={{
               fontSize: 'clamp(1.5rem, 3vw, 2rem)',
-              fontWeight: '700',
+              fontWeight: 500,
               fontFamily: 'var(--font-display)',
               marginBottom: '1.5rem'
             }}>
@@ -1998,7 +1909,7 @@ export default function CollectionPageClient({
                     flex: 1,
                     padding: '0.75rem',
                     background: 'var(--accent)',
-                    color: 'white',
+                    color: 'var(--accent-foreground)',
                     border: 'none',
                     borderRadius: 'var(--radius)',
                     cursor: savingCollection || !editForm.title.trim() ? 'not-allowed' : 'pointer',

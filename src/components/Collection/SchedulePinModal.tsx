@@ -127,7 +127,7 @@ export default function SchedulePinModal({
         <h2
           style={{
             fontSize: '1.5rem',
-            fontWeight: '700',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             marginBottom: '0.5rem'
           }}
@@ -349,7 +349,7 @@ export default function SchedulePinModal({
                   flex: 1,
                   padding: '0.75rem',
                   background: scheduledDate ? 'var(--accent)' : 'var(--muted)',
-                  color: scheduledDate ? 'white' : 'var(--muted-foreground)',
+                  color: scheduledDate ? 'var(--accent-foreground)' : 'var(--muted-foreground)',
                   border: '1px solid var(--border)',
                   borderRadius: 'var(--radius)',
                   cursor: saving || !scheduledDate ? 'not-allowed' : 'pointer',

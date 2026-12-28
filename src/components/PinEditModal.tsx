@@ -315,7 +315,7 @@ export default function PinEditModal({
             style={{
               padding: '0.75rem 1.5rem',
               backgroundColor: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               border: 'none',
               borderRadius: 'var(--radius)',
               cursor: 'pointer'
@@ -342,16 +342,14 @@ export default function PinEditModal({
       zIndex: 1000
     }}>
       <div className="modal-content" style={{
-        backgroundColor: 'rgba(39, 39, 42, 0.85)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        backgroundColor: 'var(--background)',
         borderRadius: 'var(--radius-lg)',
         width: '100%',
         maxWidth: 'min(500px, calc(100vw - 2rem))',
         maxHeight: 'calc(100vh - 2rem)',
         overflow: 'auto',
-        boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-        border: '1px solid rgba(255, 255, 255, 0.15)'
+        boxShadow: 'var(--shadow-xl)',
+        border: '1px solid var(--border)'
       }}>
         {/* Header */}
         <div style={{
@@ -366,7 +364,7 @@ export default function PinEditModal({
           <h2 style={{
             margin: 0,
             fontSize: '1.25rem',
-            fontWeight: '600',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             display: 'flex',
             alignItems: 'center',
@@ -385,7 +383,7 @@ export default function PinEditModal({
               width: '36px',
               height: '36px',
               borderRadius: '50%',
-              backgroundColor: 'rgba(0, 0, 0, 0.05)',
+              backgroundColor: 'var(--muted)',
               color: 'var(--foreground)',
               border: '1px solid var(--border)',
               cursor: 'pointer',
@@ -396,13 +394,13 @@ export default function PinEditModal({
               zIndex: 1001
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'var(--color-terracotta-subtle)'
+              e.currentTarget.style.backgroundColor = 'var(--accent-subtle)'
               e.currentTarget.style.color = 'var(--accent)'
               e.currentTarget.style.borderColor = 'var(--accent)'
               e.currentTarget.style.transform = 'scale(1.05)'
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.05)'
+              e.currentTarget.style.backgroundColor = 'var(--muted)'
               e.currentTarget.style.color = 'var(--foreground)'
               e.currentTarget.style.borderColor = 'var(--border)'
               e.currentTarget.style.transform = 'scale(1)'
@@ -579,8 +577,8 @@ export default function PinEditModal({
           {error && (
             <div style={{
               padding: '0.75rem',
-              backgroundColor: '#fee2e2',
-              color: '#dc2626',
+              backgroundColor: 'var(--destructive-subtle)',
+              color: 'var(--destructive)',
               borderRadius: 'var(--radius)',
               marginBottom: '1rem',
               fontSize: '0.875rem'
@@ -604,7 +602,7 @@ export default function PinEditModal({
                   style={{
                     padding: '0.75rem 1rem',
                     backgroundColor: 'var(--destructive)',
-                    color: 'white',
+                    color: 'var(--destructive-foreground)',
                     border: 'none',
                     borderRadius: 'var(--radius)',
                     cursor: 'pointer',
@@ -639,7 +637,7 @@ export default function PinEditModal({
                     style={{
                       padding: '0.75rem',
                       backgroundColor: deleteLoading ? 'var(--muted)' : 'var(--destructive)',
-                      color: 'white',
+                      color: 'var(--destructive-foreground)',
                       border: 'none',
                       borderRadius: 'var(--radius)',
                       cursor: deleteLoading ? 'not-allowed' : 'pointer',
@@ -677,7 +675,7 @@ export default function PinEditModal({
                 style={{
                   padding: '0.75rem 1.5rem',
                   backgroundColor: loading ? 'var(--muted)' : 'var(--accent)',
-                  color: 'white',
+                  color: 'var(--accent-foreground)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   cursor: loading ? 'not-allowed' : 'pointer',

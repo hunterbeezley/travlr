@@ -288,16 +288,14 @@ export default function PinCreationModal({
       zIndex: 1000
     }}>
       <div className="modal-content" style={{
-        backgroundColor: 'rgba(39, 39, 42, 0.85)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        backgroundColor: 'var(--background)',
         borderRadius: 'var(--radius-lg)',
         width: '100%',
         maxWidth: 'min(500px, calc(100vw - 2rem))',
         maxHeight: 'calc(100vh - 2rem)',
         overflow: 'auto',
-        boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-        border: '1px solid rgba(255, 255, 255, 0.15)'
+        boxShadow: 'var(--shadow-xl)',
+        border: '1px solid var(--border)'
       }}>
         {/* Header */}
         <div className="modal-header" style={{
@@ -310,7 +308,7 @@ export default function PinCreationModal({
           <h2 style={{
             margin: 0,
             fontSize: '1.25rem',
-            fontWeight: '600',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             display: 'flex',
             alignItems: 'center',
@@ -573,7 +571,7 @@ export default function PinCreationModal({
               width: '100%',
               padding: '0.75rem',
               backgroundColor: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               border: 'none',
               borderRadius: 'var(--radius)',
               fontWeight: '600',

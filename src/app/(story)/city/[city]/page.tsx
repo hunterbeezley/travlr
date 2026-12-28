@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import CityBrowser, { CityStories } from '@/components/story/city/CityBrowser'
 import styles from '@/components/story/city/City.module.css'
@@ -38,6 +39,14 @@ export default async function CityPage({ params }: CityPageProps) {
 
   return (
     <main className={styles.page}>
+      <nav className={styles.nav} aria-label="Travlr">
+        {/* Plain links: the main app has its own root layout */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a className={styles.brand} href="/">Travlr</a>
+        { }
+        <a href="/map">Map</a>
+        <Link href="/write">Write</Link>
+      </nav>
       <header className={styles.header}>
         <h1>{LAUNCH_CITY.name}</h1>
         <p>Places worth your time, picked by people who know the city.</p>

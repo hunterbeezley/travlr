@@ -141,7 +141,7 @@ export default function NotificationBadge({ userId }: NotificationBadgeProps) {
             top: '2px',
             right: '2px',
             background: 'var(--accent)',
-            color: 'white',
+            color: 'var(--accent-foreground)',
             fontSize: '0.625rem',
             fontWeight: '700',
             padding: '0.125rem 0.375rem',
@@ -226,7 +226,7 @@ export default function NotificationBadge({ userId }: NotificationBadgeProps) {
             }}>
               <h2 style={{
                 fontSize: '0.9375rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 margin: 0,
                 fontFamily: 'var(--font-body)',
                 color: 'var(--foreground)'
@@ -305,7 +305,7 @@ export default function NotificationBadge({ userId }: NotificationBadgeProps) {
                     style={{
                       padding: '1rem 1.5rem',
                       borderBottom: '1px solid var(--border)',
-                      background: notification.is_read ? 'transparent' : 'var(--color-terracotta-subtle)',
+                      background: notification.is_read ? 'transparent' : 'var(--accent-subtle)',
                       cursor: 'pointer',
                       transition: 'var(--transition)',
                       display: 'flex',
@@ -314,12 +314,12 @@ export default function NotificationBadge({ userId }: NotificationBadgeProps) {
                     }}
                     onMouseEnter={(e) => {
                       if (!notification.is_read) {
-                        e.currentTarget.style.background = 'var(--color-terracotta-muted)'
+                        e.currentTarget.style.background = 'var(--accent)'
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (!notification.is_read) {
-                        e.currentTarget.style.background = 'var(--color-terracotta-subtle)'
+                        e.currentTarget.style.background = 'var(--accent-subtle)'
                       }
                     }}
                   >

@@ -109,7 +109,7 @@ export default function NotificationSettingsPage() {
   return (
     <>
       <Navbar />
-      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '1rem', paddingTop: '5rem' }}>
+      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '1rem', paddingTop: '2.5rem' }}>
       {/* Header */}
       <div style={{
         marginBottom: '2rem',
@@ -132,7 +132,7 @@ export default function NotificationSettingsPage() {
         </button>
         <h1 style={{
           fontSize: '1.75rem',
-          fontWeight: '700',
+          fontWeight: 500,
           fontFamily: 'var(--font-display)',
           margin: 0
         }}>
@@ -157,7 +157,7 @@ export default function NotificationSettingsPage() {
       }}>
         <h2 style={{
           fontSize: '1.125rem',
-          fontWeight: '700',
+          fontWeight: 500,
           fontFamily: 'var(--font-display)',
           marginBottom: '1rem',
           display: 'flex',
@@ -239,7 +239,7 @@ export default function NotificationSettingsPage() {
                     flex: 1,
                     padding: '0.5rem',
                     background: preferences.digest_frequency === freq ? 'var(--accent)' : 'var(--background)',
-                    color: preferences.digest_frequency === freq ? 'white' : 'var(--foreground)',
+                    color: preferences.digest_frequency === freq ? 'var(--accent-foreground)' : 'var(--foreground)',
                     border: '1px solid var(--border)',
                     borderRadius: 'var(--radius)',
                     cursor: 'pointer',
@@ -266,7 +266,7 @@ export default function NotificationSettingsPage() {
       }}>
         <h2 style={{
           fontSize: '1.125rem',
-          fontWeight: '700',
+          fontWeight: 500,
           fontFamily: 'var(--font-display)',
           marginBottom: '1rem',
           display: 'flex',
@@ -326,7 +326,7 @@ export default function NotificationSettingsPage() {
           width: '100%',
           padding: '0.75rem',
           background: saving ? 'var(--muted)' : 'var(--accent)',
-          color: 'white',
+          color: 'var(--accent-foreground)',
           border: 'none',
           borderRadius: 'var(--radius)',
           cursor: saving ? 'not-allowed' : 'pointer',
@@ -344,7 +344,7 @@ export default function NotificationSettingsPage() {
         <div style={{
           padding: '0.75rem',
           background: message.includes('success') ? 'var(--success)' : 'var(--destructive)',
-          color: 'white',
+          color: 'var(--destructive-foreground)',
           borderRadius: 'var(--radius)',
           textAlign: 'center',
           fontSize: '0.875rem'

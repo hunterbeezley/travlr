@@ -96,7 +96,7 @@ export default function PinImageViewerModal({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+          boxShadow: 'var(--shadow-xl)',
           transition: 'all 0.2s ease',
           backdropFilter: 'blur(4px)'
         }}
@@ -124,7 +124,7 @@ export default function PinImageViewerModal({
         maxWidth: '600px',
         maxHeight: '90vh',
         overflow: 'auto',
-        boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1)',
+        boxShadow: 'var(--shadow-xl)',
         border: '1px solid rgba(255, 255, 255, 0.15)'
       }}>
         {/* Header - Simplified since we have the floating close button */}
@@ -136,7 +136,7 @@ export default function PinImageViewerModal({
           <h2 style={{
             margin: 0,
             fontSize: '1.25rem',
-            fontWeight: '600',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             display: 'flex',
             alignItems: 'center',

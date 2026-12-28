@@ -113,7 +113,7 @@ export default function CityFeedTimeline({ userId }: CityFeedTimelineProps) {
         </div>
         <h1 style={{
           fontSize: '2rem',
-          fontWeight: '700',
+          fontWeight: 500,
           marginBottom: '1rem',
           fontFamily: 'var(--font-display)'
         }}>
@@ -146,7 +146,7 @@ export default function CityFeedTimeline({ userId }: CityFeedTimelineProps) {
       }}>
         <h1 style={{
           fontSize: 'clamp(1.5rem, 5vw, 2.5rem)',
-          fontWeight: '700',
+          fontWeight: 500,
           marginBottom: '0.5rem',
           fontFamily: 'var(--font-display)',
           display: 'flex',
@@ -266,7 +266,7 @@ export default function CityFeedTimeline({ userId }: CityFeedTimelineProps) {
               padding: '0.75rem 1.25rem',
               border: '2px solid var(--border)',
               borderRadius: 'var(--radius)',
-              background: friendsOnly ? 'rgba(99, 102, 241, 0.1)' : 'var(--background)',
+              background: friendsOnly ? 'var(--accent-subtle)' : 'var(--background)',
               cursor: 'pointer',
               fontSize: '0.875rem',
               fontFamily: 'var(--font-body)',
@@ -325,7 +325,7 @@ export default function CityFeedTimeline({ userId }: CityFeedTimelineProps) {
           </div>
           <h3 style={{
             fontSize: '1.5rem',
-            fontWeight: '700',
+            fontWeight: 500,
             marginBottom: '0.5rem',
             fontFamily: 'var(--font-body)'
           }}>
@@ -407,7 +407,7 @@ export default function CityFeedTimeline({ userId }: CityFeedTimelineProps) {
                 {/* Title */}
                 <h3 style={{
                   fontSize: '1.25rem',
-                  fontWeight: '700',
+                  fontWeight: 500,
                   marginBottom: '1rem',
                   fontFamily: 'var(--font-body)',
                   lineHeight: '1.3'
@@ -464,7 +464,7 @@ export default function CityFeedTimeline({ userId }: CityFeedTimelineProps) {
                       justifyContent: 'center',
                       fontSize: '0.875rem',
                       fontWeight: '700',
-                      color: 'white'
+                      color: 'var(--accent-foreground)'
                     }}>
                       {collection.username[0]?.toUpperCase() || 'U'}
                     </div>
@@ -513,7 +513,7 @@ export default function CityFeedTimeline({ userId }: CityFeedTimelineProps) {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '0.5rem',
-                      color: collection.net_score > 0 ? '#22c55e' : '#ef4444'
+                      color: collection.net_score > 0 ? 'var(--success)' : 'var(--destructive)'
                     }}>
                       {collection.net_score > 0 ? <ThumbsUp size={16} /> : <ThumbsDown size={16} />}
                       <span>{collection.net_score > 0 ? '+' : ''}{collection.net_score}</span>

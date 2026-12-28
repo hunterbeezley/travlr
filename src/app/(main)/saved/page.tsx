@@ -219,14 +219,14 @@ export default function SavedCollectionsPage() {
   return (
     <>
       <Navbar />
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1rem', paddingTop: '5rem' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1rem', paddingTop: '2.5rem' }}>
       {/* Header */}
       <div style={{
         marginBottom: '2rem'
       }}>
         <h1 style={{
           fontSize: '1.5rem',
-          fontWeight: '700',
+          fontWeight: 500,
           fontFamily: 'var(--font-display)',
           marginBottom: '1rem'
         }}>
@@ -249,15 +249,13 @@ export default function SavedCollectionsPage() {
                 fontSize: '0.7rem',
                 color: 'var(--muted-foreground)',
                 fontFamily: 'var(--font-body)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
                 marginBottom: '0.25rem'
               }}>
                 Collections
               </div>
               <div style={{
                 fontSize: '1.5rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 fontFamily: 'var(--font-display)',
                 color: 'var(--foreground)'
               }}>
@@ -270,15 +268,13 @@ export default function SavedCollectionsPage() {
                 fontSize: '0.7rem',
                 color: 'var(--muted-foreground)',
                 fontFamily: 'var(--font-body)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
                 marginBottom: '0.25rem'
               }}>
                 Total Pins
               </div>
               <div style={{
                 fontSize: '1.5rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 fontFamily: 'var(--font-display)',
                 color: 'var(--foreground)'
               }}>
@@ -291,15 +287,13 @@ export default function SavedCollectionsPage() {
                 fontSize: '0.7rem',
                 color: 'var(--muted-foreground)',
                 fontFamily: 'var(--font-body)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
                 marginBottom: '0.25rem'
               }}>
                 Cities
               </div>
               <div style={{
                 fontSize: '1.5rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 fontFamily: 'var(--font-display)',
                 color: 'var(--foreground)'
               }}>
@@ -312,15 +306,13 @@ export default function SavedCollectionsPage() {
                 fontSize: '0.7rem',
                 color: 'var(--muted-foreground)',
                 fontFamily: 'var(--font-body)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
                 marginBottom: '0.25rem'
               }}>
                 Creators
               </div>
               <div style={{
                 fontSize: '1.5rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 fontFamily: 'var(--font-display)',
                 color: 'var(--foreground)'
               }}>
@@ -345,10 +337,10 @@ export default function SavedCollectionsPage() {
             onClick={() => setSelectedFolder(folder.folder)}
             style={{
               padding: '0.75rem 1.5rem',
-              background: selectedFolder === folder.folder ? 'var(--accent)' : 'var(--muted)',
-              color: selectedFolder === folder.folder ? 'white' : 'var(--foreground)',
+              background: selectedFolder === folder.folder ? 'var(--foreground)' : 'var(--muted)',
+              color: selectedFolder === folder.folder ? 'var(--background)' : 'var(--foreground)',
               border: '2px solid',
-              borderColor: selectedFolder === folder.folder ? 'var(--accent)' : 'var(--border)',
+              borderColor: selectedFolder === folder.folder ? 'var(--foreground)' : 'var(--border)',
               borderRadius: 'var(--radius)',
               cursor: 'pointer',
               fontSize: '0.875rem',
@@ -466,7 +458,7 @@ export default function SavedCollectionsPage() {
                 >
                   <h3 style={{
                     fontSize: '1rem',
-                    fontWeight: '700',
+                    fontWeight: 500,
                     marginBottom: '0.25rem',
                     fontFamily: 'var(--font-display)',
                     color: 'var(--foreground)'
@@ -533,7 +525,7 @@ export default function SavedCollectionsPage() {
                     style={{
                       padding: '0.5rem',
                       background: 'var(--accent)',
-                      color: 'white',
+                      color: 'var(--accent-foreground)',
                       border: '2px solid var(--accent)',
                       borderRadius: 'var(--radius)',
                       cursor: 'pointer',

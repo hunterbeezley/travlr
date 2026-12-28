@@ -43,7 +43,7 @@ export default function CollectionCard({
         border: '2px solid var(--border)',
         borderRadius: 'var(--radius)',
         backgroundColor: selected ? 'var(--accent)' : 'transparent',
-        color: selected ? 'white' : 'var(--foreground)',
+        color: selected ? 'var(--accent-foreground)' : 'var(--foreground)',
         transition: 'var(--transition)',
         display: 'flex',
         alignItems: 'center',
@@ -121,8 +121,8 @@ export default function CollectionCard({
           <span>{collection.pin_count || 0} pins</span>
           {collection.is_public && (
             <span style={{
-              backgroundColor: selected ? 'rgba(255,255,255,0.2)' : 'rgba(34,197,94,0.1)',
-              color: selected ? 'white' : '#22c55e',
+              backgroundColor: selected ? 'rgba(255,255,255,0.2)' : 'var(--success-subtle)',
+              color: selected ? 'var(--accent-foreground)' : 'var(--success)',
               padding: '0.125rem 0.375rem',
               borderRadius: 'var(--radius)',
               fontSize: '0.625rem'
@@ -132,8 +132,8 @@ export default function CollectionCard({
           )}
           {collection.net_score !== undefined && collection.net_score !== 0 && (
             <span style={{
-              backgroundColor: collection.net_score > 0 ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
-              color: collection.net_score > 0 ? '#22c55e' : '#ef4444',
+              backgroundColor: collection.net_score > 0 ? 'var(--success-subtle)' : 'var(--destructive-subtle)',
+              color: collection.net_score > 0 ? 'var(--success)' : 'var(--destructive)',
               padding: '0.125rem 0.375rem',
               borderRadius: 'var(--radius)',
               fontSize: '0.625rem',
@@ -173,7 +173,7 @@ export default function CollectionCard({
         onMouseEnter={(e) => {
           e.currentTarget.style.borderColor = 'var(--accent)'
           e.currentTarget.style.color = 'var(--accent)'
-          e.currentTarget.style.backgroundColor = 'var(--color-terracotta-subtle)'
+          e.currentTarget.style.backgroundColor = 'var(--accent-subtle)'
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.borderColor = 'var(--border)'

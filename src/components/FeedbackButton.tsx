@@ -101,7 +101,6 @@ export default function FeedbackButton() {
           right: 0,
           bottom: 0,
           background: 'rgba(0, 0, 0, 0.7)',
-          backdropFilter: 'blur(4px)',
           zIndex: Z_INDEX.feedbackModalBackdrop,
           display: 'flex',
           alignItems: 'center',
@@ -122,7 +121,7 @@ export default function FeedbackButton() {
           maxHeight: '100%',
           overflowY: 'auto',
           zIndex: Z_INDEX.feedbackModalContent,
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)'
+          boxShadow: 'var(--shadow-xl)'
         }}
       >
         <div style={{
@@ -133,7 +132,7 @@ export default function FeedbackButton() {
         }}>
           <h2 style={{
             fontSize: '1.375rem',
-            fontWeight: '700',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             margin: 0
           }}>
@@ -183,10 +182,10 @@ export default function FeedbackButton() {
                   style={{
                     flex: 1,
                     padding: '0.75rem',
-                    background: feedbackType === type.value ? 'var(--accent)' : 'var(--muted)',
-                    color: feedbackType === type.value ? 'white' : 'var(--foreground)',
+                    background: feedbackType === type.value ? 'var(--foreground)' : 'var(--muted)',
+                    color: feedbackType === type.value ? 'var(--background)' : 'var(--foreground)',
                     border: '2px solid',
-                    borderColor: feedbackType === type.value ? 'var(--accent)' : 'var(--border)',
+                    borderColor: feedbackType === type.value ? 'var(--foreground)' : 'var(--border)',
                     borderRadius: 'var(--radius)',
                     cursor: 'pointer',
                     fontSize: '0.8125rem',
@@ -261,7 +260,7 @@ export default function FeedbackButton() {
               width: '100%',
               padding: '0.75rem',
               background: isSubmitting || !feedback.trim() ? 'var(--muted)' : 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               border: 'none',
               borderRadius: 'var(--radius)',
               cursor: isSubmitting || !feedback.trim() ? 'not-allowed' : 'pointer',
@@ -278,8 +277,8 @@ export default function FeedbackButton() {
             <div style={{
               marginTop: '1rem',
               padding: '0.75rem',
-              background: 'rgba(239, 68, 68, 0.1)',
-              color: '#ef4444',
+              background: 'var(--destructive-subtle)',
+              color: 'var(--destructive)',
               borderRadius: 'var(--radius)',
               fontSize: '0.75rem',
               textAlign: 'center'
@@ -292,8 +291,8 @@ export default function FeedbackButton() {
             <div style={{
               marginTop: '1rem',
               padding: '0.75rem',
-              background: 'rgba(34, 197, 94, 0.1)',
-              color: '#22c55e',
+              background: 'var(--success-subtle)',
+              color: 'var(--success)',
               borderRadius: 'var(--radius)',
               fontSize: '0.75rem',
               textAlign: 'center'

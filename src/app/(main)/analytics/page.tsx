@@ -78,7 +78,7 @@ export default function AnalyticsPage() {
   return (
     <>
       <Navbar />
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1rem', paddingTop: '5rem' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1rem', paddingTop: '2.5rem' }}>
       {/* Header */}
       <div style={{
         marginBottom: '2rem',
@@ -87,7 +87,7 @@ export default function AnalyticsPage() {
       }}>
         <h1 style={{
           fontSize: '1.75rem',
-          fontWeight: '700',
+          fontWeight: 500,
           fontFamily: 'var(--font-display)',
           marginBottom: '0.5rem'
         }}>
@@ -113,8 +113,8 @@ export default function AnalyticsPage() {
             onClick={() => setTimeRange(days)}
             style={{
               padding: '0.5rem 1rem',
-              background: timeRange === days ? 'var(--accent)' : 'var(--muted)',
-              color: timeRange === days ? 'white' : 'var(--foreground)',
+              background: timeRange === days ? 'var(--foreground)' : 'var(--muted)',
+              color: timeRange === days ? 'var(--background)' : 'var(--foreground)',
               border: '1px solid var(--border)',
               borderRadius: 'var(--radius)',
               cursor: 'pointer',
@@ -167,8 +167,6 @@ export default function AnalyticsPage() {
             <div style={{
               fontSize: '0.75rem',
               color: 'var(--muted-foreground)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em'
             }}>
               {stat.label}
             </div>
@@ -187,7 +185,7 @@ export default function AnalyticsPage() {
         }}>
           <h2 style={{
             fontSize: '1.125rem',
-            fontWeight: '700',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             marginBottom: '1rem',
             display: 'flex',
@@ -251,7 +249,7 @@ export default function AnalyticsPage() {
         }}>
           <h2 style={{
             fontSize: '1.125rem',
-            fontWeight: '700',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             marginBottom: '1rem',
             display: 'flex',
@@ -335,7 +333,7 @@ export default function AnalyticsPage() {
           <BarChart3 size={48} color="var(--muted-foreground)" style={{ marginBottom: '1rem' }} />
           <h3 style={{
             fontSize: '1.375rem',
-            fontWeight: '700',
+            fontWeight: 500,
             marginBottom: '0.5rem',
             fontFamily: 'var(--font-display)'
           }}>
@@ -354,7 +352,7 @@ export default function AnalyticsPage() {
               display: 'inline-block',
               padding: '0.75rem 1.5rem',
               background: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               borderRadius: 'var(--radius)',
               textDecoration: 'none',
               fontWeight: '600',

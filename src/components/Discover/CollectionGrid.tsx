@@ -51,7 +51,7 @@ export default function CollectionGrid({ collections, currentUserId }: Collectio
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-4px)'
-              e.currentTarget.style.borderColor = collection.color || 'var(--color-terracotta-muted)'
+              e.currentTarget.style.borderColor = collection.color || 'var(--accent)'
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'translateY(0)'
@@ -65,8 +65,8 @@ export default function CollectionGrid({ collections, currentUserId }: Collectio
               left: 0,
               width: '24px',
               height: '24px',
-              borderTop: `2px solid ${collection.color || 'var(--color-terracotta-muted)'}`,
-              borderLeft: `2px solid ${collection.color || 'var(--color-terracotta-muted)'}`,
+              borderTop: `2px solid ${collection.color || 'var(--accent)'}`,
+              borderLeft: `2px solid ${collection.color || 'var(--accent)'}`,
               zIndex: 2,
               pointerEvents: 'none'
             }} />
@@ -76,8 +76,8 @@ export default function CollectionGrid({ collections, currentUserId }: Collectio
               right: 0,
               width: '24px',
               height: '24px',
-              borderBottom: `2px solid ${collection.color || 'var(--color-terracotta-muted)'}`,
-              borderRight: `2px solid ${collection.color || 'var(--color-terracotta-muted)'}`,
+              borderBottom: `2px solid ${collection.color || 'var(--accent)'}`,
+              borderRight: `2px solid ${collection.color || 'var(--accent)'}`,
               zIndex: 2,
               pointerEvents: 'none'
             }} />
@@ -135,7 +135,7 @@ export default function CollectionGrid({ collections, currentUserId }: Collectio
                     <span style={{
                       padding: '0.375rem 0.75rem',
                       background: 'rgba(249, 115, 22, 0.15)',
-                      color: '#f97316',
+                      color: 'var(--warning)',
                       borderRadius: 'var(--radius-pill)',
                       fontSize: '0.625rem',
                       fontWeight: '600',
@@ -149,8 +149,8 @@ export default function CollectionGrid({ collections, currentUserId }: Collectio
                   {showPopularBadge && (
                     <span style={{
                       padding: '0.375rem 0.75rem',
-                      background: 'rgba(168, 85, 247, 0.15)',
-                      color: '#a855f7',
+                      background: 'var(--accent-subtle)',
+                      color: 'var(--accent)',
                       borderRadius: 'var(--radius-pill)',
                       fontSize: '0.625rem',
                       fontWeight: '600',
@@ -164,8 +164,8 @@ export default function CollectionGrid({ collections, currentUserId }: Collectio
                   {showNewBadge && (
                     <span style={{
                       padding: '0.375rem 0.75rem',
-                      background: 'rgba(59, 130, 246, 0.15)',
-                      color: '#3b82f6',
+                      background: 'var(--accent-subtle)',
+                      color: 'var(--accent)',
                       borderRadius: 'var(--radius-pill)',
                       fontSize: '0.625rem',
                       fontWeight: '600',
@@ -239,7 +239,7 @@ export default function CollectionGrid({ collections, currentUserId }: Collectio
               >
                 <h3 style={{
                   fontSize: '1rem',
-                  fontWeight: '700',
+                  fontWeight: 500,
                   marginBottom: '0.25rem',
                   fontFamily: 'var(--font-display)',
                   color: 'var(--foreground)'
@@ -280,10 +280,10 @@ export default function CollectionGrid({ collections, currentUserId }: Collectio
 
                 {collection.stats && (
                   <>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#ef4444' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: 'var(--destructive)' }}>
                       <Heart size={13} /> {collection.stats.likes_count || 0}
                     </span>
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: '#3b82f6' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: 'var(--accent)' }}>
                       <Bookmark size={13} /> {collection.stats.saves_count || 0}
                     </span>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>

@@ -32,8 +32,8 @@ export default function FeedFilters({
           onClick={() => onFilterChange(f.value)}
           style={{
             padding: '0.5rem 1rem',
-            background: filter === f.value ? 'var(--accent)' : 'transparent',
-            color: filter === f.value ? 'white' : 'var(--foreground)',
+            background: filter === f.value ? 'var(--foreground)' : 'transparent',
+            color: filter === f.value ? 'var(--background)' : 'var(--foreground)',
             border: 'none',
             borderRadius: 'var(--radius)',
             cursor: 'pointer',

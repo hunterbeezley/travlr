@@ -88,7 +88,6 @@ export default function MapLayersModal({
           bottom: 0,
           background: 'rgba(0, 0, 0, 0.5)',
           zIndex: Z_INDEX.mapLayersModalBackdrop,
-          backdropFilter: 'blur(4px)'
         }}
       />
 
@@ -122,7 +121,7 @@ export default function MapLayersModal({
         }}>
           <h3 style={{
             fontSize: '1rem',
-            fontWeight: '700',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             margin: 0
           }}>
@@ -202,11 +201,11 @@ export default function MapLayersModal({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: currentStyle === layer.value ? 'rgba(255,255,255,0.1)' : 'var(--background)',
+                background: currentStyle === layer.value ? 'var(--muted)' : 'var(--background)',
                 borderRadius: 'var(--radius)',
                 border: '2px solid var(--border)'
               }}>
-                <layer.icon size={24} color={currentStyle === layer.value ? 'white' : 'var(--foreground)'} />
+                <layer.icon size={24} color="var(--foreground)" />
               </div>
 
               {/* Text */}
@@ -216,19 +215,19 @@ export default function MapLayersModal({
                   fontSize: '0.875rem',
                   fontWeight: '700',
                   marginBottom: '0.25rem',
-                  color: currentStyle === layer.value ? 'white' : 'var(--foreground)',
+                  color: currentStyle === layer.value ? 'var(--accent-foreground)' : 'var(--foreground)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.375rem'
                 }}>
                   {layer.name}
                   {currentStyle === layer.value && (
-                    <Check size={14} strokeWidth={3} style={{ color: 'rgba(255,255,255,0.8)' }} />
+                    <Check size={14} strokeWidth={3} style={{ color: 'var(--accent-foreground)' }} />
                   )}
                 </div>
                 <div style={{
                   fontSize: '0.75rem',
-                  color: currentStyle === layer.value ? 'rgba(255,255,255,0.8)' : 'var(--muted-foreground)',
+                  color: currentStyle === layer.value ? 'var(--accent-foreground)' : 'var(--muted-foreground)',
                   lineHeight: '1.4'
                 }}>
                   {layer.description}
@@ -290,11 +289,11 @@ export default function MapLayersModal({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: showPOIs ? 'rgba(255,255,255,0.1)' : 'var(--background)',
+                background: showPOIs ? 'var(--muted)' : 'var(--background)',
                 borderRadius: 'var(--radius)',
                 border: '2px solid var(--border)'
               }}>
-                <MapPin size={24} color={showPOIs ? 'white' : 'var(--foreground)'} />
+                <MapPin size={24} color="var(--foreground)" />
               </div>
 
               {/* Text */}
@@ -304,19 +303,19 @@ export default function MapLayersModal({
                   fontSize: '0.875rem',
                   fontWeight: '700',
                   marginBottom: '0.25rem',
-                  color: showPOIs ? 'white' : 'var(--foreground)',
+                  color: showPOIs ? 'var(--accent-foreground)' : 'var(--foreground)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.375rem'
                 }}>
                   Show POIs
                   {showPOIs && (
-                    <Check size={14} strokeWidth={3} style={{ color: 'rgba(255,255,255,0.8)' }} />
+                    <Check size={14} strokeWidth={3} style={{ color: 'var(--accent-foreground)' }} />
                   )}
                 </div>
                 <div style={{
                   fontSize: '0.75rem',
-                  color: showPOIs ? 'rgba(255,255,255,0.8)' : 'var(--muted-foreground)',
+                  color: showPOIs ? 'var(--accent-foreground)' : 'var(--muted-foreground)',
                   lineHeight: '1.4'
                 }}>
                   {showPOIs ? 'Nearby places visible on map' : 'Discover restaurants, cafes & more'}

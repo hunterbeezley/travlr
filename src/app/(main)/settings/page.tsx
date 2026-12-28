@@ -81,7 +81,7 @@ export default function SettingsPage() {
         padding: '40px',
         boxShadow: 'var(--shadow-xl)'
       }}>
-        <h1 style={{ fontSize: '32px', fontWeight: 'bold', fontFamily: 'var(--font-display)', marginBottom: '10px' }}>
+        <h1 style={{ fontSize: '32px', fontWeight: 500, fontFamily: 'var(--font-display)', marginBottom: '10px' }}>
           Settings & Privacy
         </h1>
         <p style={{ color: 'var(--muted-foreground)', marginBottom: '40px' }}>
@@ -97,7 +97,7 @@ export default function SettingsPage() {
         }}>
           <h2 style={{
             fontSize: '20px',
-            fontWeight: 'bold',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             marginBottom: '10px',
             display: 'flex',
@@ -116,7 +116,7 @@ export default function SettingsPage() {
             disabled={loading}
             style={{
               background: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               padding: '12px 24px',
               borderRadius: 'var(--radius)',
               border: 'none',
@@ -144,7 +144,7 @@ export default function SettingsPage() {
         }}>
           <h2 style={{
             fontSize: '20px',
-            fontWeight: 'bold',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             marginBottom: '10px',
             color: 'var(--destructive)',
@@ -164,7 +164,7 @@ export default function SettingsPage() {
             disabled={loading}
             style={{
               background: 'var(--destructive)',
-              color: 'white',
+              color: 'var(--destructive-foreground)',
               padding: '12px 24px',
               borderRadius: 'var(--radius)',
               border: 'none',
@@ -238,7 +238,7 @@ export default function SettingsPage() {
           }}>
             <h3 style={{
               fontSize: '24px',
-              fontWeight: 'bold',
+              fontWeight: 500,
               fontFamily: 'var(--font-display)',
               marginBottom: '20px',
               color: 'var(--destructive)',
@@ -310,7 +310,7 @@ export default function SettingsPage() {
                   flex: 1,
                   padding: '12px',
                   background: 'var(--destructive)',
-                  color: 'white',
+                  color: 'var(--destructive-foreground)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   fontSize: '16px',

@@ -101,7 +101,7 @@ export default function CollectionDetailsModal({
     title: collection.title,
     description: collection.description || '',
     is_public: collection.is_public,
-    color: collection.color || '#E05C3A'
+    color: collection.color || '#1746d1'
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -300,7 +300,7 @@ export default function CollectionDetailsModal({
       title: collection.title,
       description: collection.description || '',
       is_public: collection.is_public,
-      color: collection.color || '#E05C3A'
+      color: collection.color || '#1746d1'
     })
     setError('')
     setIsEditing(false)
@@ -497,7 +497,6 @@ export default function CollectionDetailsModal({
         right: 0,
         bottom: 0,
         background: 'rgba(0, 0, 0, 0.7)',
-        backdropFilter: 'blur(4px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -547,7 +546,7 @@ export default function CollectionDetailsModal({
           ) : (
             <h2 style={{
               fontSize: '1.5rem',
-              fontWeight: '700',
+              fontWeight: 500,
               margin: 0,
               fontFamily: 'var(--font-display)'
             }}>
@@ -588,7 +587,7 @@ export default function CollectionDetailsModal({
               padding: '0.75rem',
               border: '2px solid var(--border)',
               borderRadius: 'var(--radius)',
-              background: editForm.is_public ? 'rgba(34, 197, 94, 0.1)' : 'var(--muted)'
+              background: editForm.is_public ? 'var(--success-subtle)' : 'var(--muted)'
             }}>
               <div>
                 <div style={{
@@ -632,9 +631,9 @@ export default function CollectionDetailsModal({
                   width: '48px',
                   height: '24px',
                   borderRadius: '12px',
-                  background: editForm.is_public ? '#22c55e' : 'var(--muted)',
+                  background: editForm.is_public ? 'var(--success)' : 'var(--muted)',
                   border: '2px solid',
-                  borderColor: editForm.is_public ? '#22c55e' : 'var(--border)',
+                  borderColor: editForm.is_public ? 'var(--success)' : 'var(--border)',
                   transition: 'all 0.2s ease',
                   position: 'relative'
                 }}>
@@ -658,8 +657,8 @@ export default function CollectionDetailsModal({
               alignItems: 'center',
               gap: '0.5rem',
               padding: '0.5rem 1rem',
-              background: collection.is_public ? 'rgba(34, 197, 94, 0.1)' : 'var(--muted)',
-              color: collection.is_public ? '#22c55e' : 'var(--foreground)',
+              background: collection.is_public ? 'var(--success-subtle)' : 'var(--muted)',
+              color: collection.is_public ? 'var(--success)' : 'var(--foreground)',
               borderRadius: 'var(--radius)',
               fontSize: '0.75rem',
               fontWeight: '700',
@@ -692,10 +691,10 @@ export default function CollectionDetailsModal({
                   alignItems: 'center',
                   gap: '0.5rem',
                   padding: '0.5rem 1rem',
-                  background: userVote === 'up' ? '#22c55e' : 'var(--background)',
-                  color: userVote === 'up' ? 'white' : 'var(--foreground)',
+                  background: userVote === 'up' ? 'var(--success)' : 'var(--background)',
+                  color: userVote === 'up' ? 'var(--accent-foreground)' : 'var(--foreground)',
                   border: '2px solid',
-                  borderColor: userVote === 'up' ? '#22c55e' : 'var(--border)',
+                  borderColor: userVote === 'up' ? 'var(--success)' : 'var(--border)',
                   borderRadius: 'var(--radius)',
                   cursor: votingInProgress ? 'not-allowed' : 'pointer',
                   fontSize: '0.875rem',
@@ -716,7 +715,7 @@ export default function CollectionDetailsModal({
                 fontSize: '1.25rem',
                 fontWeight: '700',
                 fontFamily: 'var(--font-body)',
-                color: voteCounts.net_score > 0 ? '#22c55e' : voteCounts.net_score < 0 ? 'var(--destructive)' : 'var(--muted-foreground)'
+                color: voteCounts.net_score > 0 ? 'var(--success)' : voteCounts.net_score < 0 ? 'var(--destructive)' : 'var(--muted-foreground)'
               }}>
                 {voteCounts.net_score > 0 ? '+' : ''}{voteCounts.net_score}
               </div>
@@ -731,7 +730,7 @@ export default function CollectionDetailsModal({
                   gap: '0.5rem',
                   padding: '0.5rem 1rem',
                   background: userVote === 'down' ? 'var(--destructive)' : 'var(--background)',
-                  color: userVote === 'down' ? 'white' : 'var(--foreground)',
+                  color: userVote === 'down' ? 'var(--destructive-foreground)' : 'var(--foreground)',
                   border: '2px solid',
                   borderColor: userVote === 'down' ? 'var(--destructive)' : 'var(--border)',
                   borderRadius: 'var(--radius)',
@@ -770,8 +769,6 @@ export default function CollectionDetailsModal({
               fontWeight: '700',
               marginBottom: '0.5rem',
               fontFamily: 'var(--font-body)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
               color: 'var(--muted-foreground)'
             }}>
               Pin Color
@@ -798,7 +795,7 @@ export default function CollectionDetailsModal({
                       borderRadius: 'var(--radius)',
                       background: color,
                       border: '3px solid',
-                      borderColor: editForm.color === color ? 'white' : 'var(--border)',
+                      borderColor: editForm.color === color ? 'var(--foreground)' : 'var(--border)',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
                       boxShadow: editForm.color === color ? '0 0 0 2px ' + color : 'none'
@@ -836,7 +833,7 @@ export default function CollectionDetailsModal({
                       setEditForm(prev => ({ ...prev, color: value }))
                     }
                   }}
-                  placeholder="#E63946"
+                  placeholder="var(--destructive)"
                   style={{
                     flex: 1,
                     padding: '0.5rem 0.75rem',
@@ -846,7 +843,6 @@ export default function CollectionDetailsModal({
                     color: 'var(--foreground)',
                     fontSize: '0.875rem',
                     fontFamily: 'var(--font-mono)',
-                    textTransform: 'uppercase'
                   }}
                   maxLength={7}
                 />
@@ -885,8 +881,6 @@ export default function CollectionDetailsModal({
             fontWeight: '700',
             marginBottom: '0.5rem',
             fontFamily: 'var(--font-body)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
             color: 'var(--muted-foreground)'
           }}>
             Description
@@ -931,8 +925,6 @@ export default function CollectionDetailsModal({
               fontWeight: '700',
               marginBottom: '0.5rem',
               fontFamily: 'var(--font-body)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
               color: 'var(--muted-foreground)'
             }}>
               Images ({images.length})
@@ -984,7 +976,7 @@ export default function CollectionDetailsModal({
               display: 'flex',
               alignItems: 'center',
               gap: '0.375rem',
-              color: voteCounts.net_score > 0 ? '#22c55e' : 'var(--destructive)',
+              color: voteCounts.net_score > 0 ? 'var(--success)' : 'var(--destructive)',
               fontWeight: '700'
             }}>
               {voteCounts.net_score > 0 ? <ThumbsUp size={14} /> : <ThumbsDown size={14} />}
@@ -1009,8 +1001,6 @@ export default function CollectionDetailsModal({
             fontWeight: '700',
             marginBottom: '1rem',
             fontFamily: 'var(--font-body)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em',
             color: 'var(--muted-foreground)'
           }}>
             <MessageCircle size={14} /> Comments ({comments.length})
@@ -1054,7 +1044,7 @@ export default function CollectionDetailsModal({
                     style={{
                       padding: '1rem',
                       borderBottom: index < comments.length - 1 ? '1px solid var(--border)' : 'none',
-                      background: comment.user_id === userId ? 'rgba(99, 102, 241, 0.05)' : 'transparent'
+                      background: comment.user_id === userId ? 'var(--accent-subtle)' : 'transparent'
                     }}
                   >
                     {/* Comment Header */}
@@ -1098,7 +1088,7 @@ export default function CollectionDetailsModal({
                             justifyContent: 'center',
                             fontSize: '0.75rem',
                             fontWeight: '700',
-                            color: 'white',
+                            color: 'var(--accent-foreground)',
                             flexShrink: 0
                           }}>
                             {(comment.username || 'U')[0].toUpperCase()}
@@ -1124,11 +1114,9 @@ export default function CollectionDetailsModal({
                             fontSize: '0.625rem',
                             fontWeight: '700',
                             fontFamily: 'var(--font-body)',
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.05em',
                             padding: '0.125rem 0.375rem',
                             background: 'var(--accent)',
-                            color: 'white',
+                            color: 'var(--accent-foreground)',
                             borderRadius: 'var(--radius)',
                             flexShrink: 0
                           }}>
@@ -1285,7 +1273,7 @@ export default function CollectionDetailsModal({
                               background: !editingCommentText.trim() ? 'var(--muted)' : 'var(--accent)',
                               border: '1px solid var(--border)',
                               borderRadius: 'var(--radius)',
-                              color: !editingCommentText.trim() ? 'var(--muted-foreground)' : 'white',
+                              color: !editingCommentText.trim() ? 'var(--muted-foreground)' : 'var(--accent-foreground)',
                               cursor: !editingCommentText.trim() ? 'not-allowed' : 'pointer',
                               fontSize: '0.625rem',
                               fontWeight: '700',
@@ -1390,7 +1378,7 @@ export default function CollectionDetailsModal({
               style={{
                 padding: '0.75rem 1rem',
                 background: !newComment.trim() || postingComment ? 'var(--muted)' : 'var(--accent)',
-                color: !newComment.trim() || postingComment ? 'var(--muted-foreground)' : 'white',
+                color: !newComment.trim() || postingComment ? 'var(--muted-foreground)' : 'var(--accent-foreground)',
                 border: '2px solid',
                 borderColor: !newComment.trim() || postingComment ? 'var(--border)' : 'var(--accent)',
                 borderRadius: 'var(--radius)',
@@ -1473,7 +1461,7 @@ export default function CollectionDetailsModal({
                   style={{
                     padding: '0.75rem 1.5rem',
                     background: 'var(--accent)',
-                    color: 'white',
+                    color: 'var(--accent-foreground)',
                     border: '2px solid var(--accent)',
                     borderRadius: 'var(--radius)',
                     cursor: loading ? 'not-allowed' : 'pointer',
@@ -1493,7 +1481,7 @@ export default function CollectionDetailsModal({
                 style={{
                   padding: '0.75rem 1.5rem',
                   background: 'var(--accent)',
-                  color: 'white',
+                  color: 'var(--accent-foreground)',
                   border: '2px solid var(--accent)',
                   borderRadius: 'var(--radius)',
                   cursor: 'pointer',

@@ -139,7 +139,7 @@ export default function CityDetailPage() {
   return (
     <>
       <Navbar />
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1rem', paddingTop: '5rem' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '1rem', paddingTop: '2.5rem' }}>
         {/* Breadcrumb */}
         <div style={{
           marginBottom: '1rem',
@@ -172,7 +172,7 @@ export default function CityDetailPage() {
             <div>
               <h1 style={{
                 fontSize: '2rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 fontFamily: 'var(--font-display)',
                 margin: 0,
                 marginBottom: '0.5rem'
@@ -237,7 +237,7 @@ export default function CityDetailPage() {
                 style={{
                   padding: '0.5rem 1rem',
                   background: sortBy === option.value ? 'var(--accent)' : 'var(--background)',
-                  color: sortBy === option.value ? 'white' : 'var(--foreground)',
+                  color: sortBy === option.value ? 'var(--accent-foreground)' : 'var(--foreground)',
                   border: '2px solid',
                   borderColor: sortBy === option.value ? 'var(--accent)' : 'var(--border)',
                   borderRadius: 'var(--radius)',
@@ -291,7 +291,7 @@ export default function CityDetailPage() {
             </div>
             <h3 style={{
               fontSize: '1.25rem',
-              fontWeight: '700',
+              fontWeight: 500,
               marginBottom: '0.5rem',
               fontFamily: 'var(--font-display)'
             }}>
@@ -310,7 +310,7 @@ export default function CityDetailPage() {
                 display: 'inline-block',
                 padding: '0.75rem 1.5rem',
                 background: 'var(--accent)',
-                color: 'white',
+                color: 'var(--accent-foreground)',
                 border: '2px solid var(--accent)',
                 borderRadius: 'var(--radius)',
                 fontSize: '0.875rem',

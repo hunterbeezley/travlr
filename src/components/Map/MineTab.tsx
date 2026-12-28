@@ -103,7 +103,7 @@ export default function MineTab<T extends CollectionCardData>({
             style={{
               padding: '0.65rem 0.9rem',
               background: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               border: 'none',
               borderRadius: 'var(--radius)',
               fontSize: '0.7rem',
@@ -155,7 +155,7 @@ export default function MineTab<T extends CollectionCardData>({
             border: '2px solid var(--border)',
             borderRadius: 'var(--radius)',
             backgroundColor: selectedCollectionId === null ? 'var(--accent)' : 'transparent',
-            color: selectedCollectionId === null ? 'white' : 'var(--foreground)',
+            color: selectedCollectionId === null ? 'var(--accent-foreground)' : 'var(--foreground)',
             textAlign: 'left',
             cursor: 'pointer',
             transition: 'var(--transition)',

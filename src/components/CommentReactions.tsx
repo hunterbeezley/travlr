@@ -131,11 +131,11 @@ export default function CommentReactions({
               padding: '0.25rem 0.5rem',
               borderRadius: 'var(--radius-lg)',
               border: hasUserReacted(emoji)
-                ? '1px solid var(--color-terracotta-muted)'
-                : '1px solid rgba(255, 255, 255, 0.1)',
+                ? '1px solid var(--accent)'
+                : '1px solid var(--border)',
               background: hasUserReacted(emoji)
-                ? 'var(--color-terracotta-subtle)'
-                : 'rgba(255, 255, 255, 0.05)',
+                ? 'var(--accent-subtle)'
+                : 'var(--muted)',
               cursor: currentUserId ? 'pointer' : 'not-allowed',
               transition: 'all 0.2s ease',
               fontSize: '0.875rem',
@@ -169,8 +169,8 @@ export default function CommentReactions({
                 width: 32,
                 height: 32,
                 borderRadius: '50%',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                background: 'rgba(255, 255, 255, 0.05)',
+                border: '1px solid var(--border)',
+                background: 'var(--muted)',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
                 fontSize: '1.125rem',
@@ -179,11 +179,11 @@ export default function CommentReactions({
                 justifyContent: 'center'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)'
+                e.currentTarget.style.background = 'var(--muted)'
                 e.currentTarget.style.transform = 'scale(1.05)'
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)'
+                e.currentTarget.style.background = 'var(--muted)'
                 e.currentTarget.style.transform = 'scale(1)'
               }}
               aria-label="Add reaction"
@@ -203,11 +203,9 @@ export default function CommentReactions({
                   gap: '0.25rem',
                   padding: '0.5rem',
                   borderRadius: 'var(--radius-lg)',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                  background: 'rgba(39, 39, 42, 0.95)',
-                  backdropFilter: 'blur(12px)',
-                  WebkitBackdropFilter: 'blur(12px)',
-                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+                  border: '1px solid var(--border)',
+                  background: 'var(--background)',
+                  boxShadow: 'var(--shadow-xl)',
                   zIndex: 10
                 }}
               >
@@ -221,10 +219,10 @@ export default function CommentReactions({
                       height: 40,
                       borderRadius: '50%',
                       border: hasUserReacted(emoji)
-                        ? '2px solid var(--color-terracotta-muted)'
+                        ? '2px solid var(--accent)'
                         : '1px solid transparent',
                       background: hasUserReacted(emoji)
-                        ? 'var(--color-terracotta-subtle)'
+                        ? 'var(--accent-subtle)'
                         : 'transparent',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
@@ -235,12 +233,12 @@ export default function CommentReactions({
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.transform = 'scale(1.2)'
-                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)'
+                      e.currentTarget.style.background = 'var(--muted)'
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.transform = 'scale(1)'
                       e.currentTarget.style.background = hasUserReacted(emoji)
-                        ? 'var(--color-terracotta-subtle)'
+                        ? 'var(--accent-subtle)'
                         : 'transparent'
                     }}
                     aria-label={`React with ${emoji}`}

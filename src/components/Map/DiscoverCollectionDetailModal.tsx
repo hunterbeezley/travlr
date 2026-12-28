@@ -103,13 +103,12 @@ export default function DiscoverCollectionDetailModal({
               height: '32px',
               borderRadius: '50%',
               background: 'rgba(12, 12, 14, 0.7)',
-              backdropFilter: 'blur(4px)',
               border: 'none',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: '#F4F4F5',
+              color: 'var(--foreground)',
             }}
           >
             <X size={18} />
@@ -117,7 +116,7 @@ export default function DiscoverCollectionDetailModal({
         </div>
 
         <div style={{ padding: '1.25rem' }}>
-          <h2 style={{ margin: 0, marginBottom: '0.5rem', fontSize: '1.25rem', fontWeight: 700, fontFamily: 'var(--font-display)' }}>
+          <h2 style={{ margin: 0, marginBottom: '0.5rem', fontSize: '1.25rem', fontWeight: 500, fontFamily: 'var(--font-display)' }}>
             {collection.title}
           </h2>
 
@@ -137,7 +136,7 @@ export default function DiscoverCollectionDetailModal({
               width: '100%',
               padding: '0.625rem',
               marginBottom: '1rem',
-              background: 'rgba(255, 255, 255, 0.05)',
+              background: 'var(--muted)',
               border: '1px solid var(--border)',
               borderRadius: 'var(--radius)',
               cursor: 'pointer',
@@ -224,7 +223,7 @@ export default function DiscoverCollectionDetailModal({
                     style={{
                       padding: '0.4rem 0.75rem',
                       background: 'var(--accent)',
-                      color: 'white',
+                      color: 'var(--accent-foreground)',
                       border: 'none',
                       borderRadius: 'var(--radius)',
                       fontSize: '0.7rem',

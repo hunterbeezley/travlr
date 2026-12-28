@@ -389,7 +389,7 @@ function MapComponent() {
   }
 
   // Create custom marker icon SVG - Classic teardrop/map marker shape
-  const createMarkerIcon = (category: string | null, color: string = '#E05C3A') => {
+  const createMarkerIcon = (category: string | null, color: string = '#1746d1') => {
     const icon = getCategoryIcon(category)
     // Use color as part of filter ID to ensure uniqueness
     const filterId = `shadow-${color.replace('#', '')}`
@@ -729,7 +729,7 @@ function MapComponent() {
       infoWindowContent.style.padding = '12px'
       infoWindowContent.style.minWidth = '200px'
       infoWindowContent.style.fontFamily = 'var(--font-body)'
-      infoWindowContent.style.color = '#F4F4F5'
+      infoWindowContent.style.color = 'var(--foreground)'
 
       const title = document.createElement('div')
       title.textContent = placeDetails.name || result.place_name.split(',')[0]
@@ -737,13 +737,13 @@ function MapComponent() {
       title.style.fontWeight = '700'
       title.style.marginBottom = '8px'
       title.style.fontSize = '14px'
-      title.style.color = '#F4F4F5'
+      title.style.color = 'var(--foreground)'
       infoWindowContent.appendChild(title)
 
       if (placeDetails.rating) {
         const ratingDiv = document.createElement('div')
         ratingDiv.style.fontSize = '12px'
-        ratingDiv.style.color = '#f59e0b'
+        ratingDiv.style.color = 'var(--warning)'
         ratingDiv.style.marginBottom = '8px'
         ratingDiv.style.fontWeight = '600'
         ratingDiv.textContent = `★ ${placeDetails.rating} (${placeDetails.user_ratings_total || 0} reviews)`
@@ -757,10 +757,10 @@ function MapComponent() {
         statusDiv.style.fontWeight = '700'
 
         if (placeDetails.business_status === 'OPERATIONAL') {
-          statusDiv.style.color = '#22c55e'
+          statusDiv.style.color = 'var(--success)'
           statusDiv.textContent = '● Open'
         } else if (placeDetails.business_status === 'CLOSED_TEMPORARILY') {
-          statusDiv.style.color = '#f59e0b'
+          statusDiv.style.color = 'var(--warning)'
           statusDiv.textContent = '● Temporarily closed'
         } else if (placeDetails.business_status === 'CLOSED_PERMANENTLY') {
           statusDiv.style.color = 'var(--destructive)'
@@ -772,10 +772,10 @@ function MapComponent() {
       const address = document.createElement('div')
       address.textContent = placeDetails.formatted_address || result.place_name
       address.style.fontSize = '11px'
-      address.style.color = '#A1A1AA'
+      address.style.color = 'var(--muted-foreground)'
       address.style.marginBottom = '12px'
       address.style.lineHeight = '1.5'
-      address.style.borderTop = '1px solid rgba(255, 255, 255, 0.1)'
+      address.style.borderTop = '1px solid var(--border)'
       address.style.paddingTop = '8px'
       infoWindowContent.appendChild(address)
 
@@ -787,7 +787,7 @@ function MapComponent() {
       button.style.padding = isMobile ? '14px' : '10px'
       button.style.minHeight = isMobile ? '44px' : 'auto'
       button.style.background = 'var(--accent)'
-      button.style.color = 'white'
+      button.style.color = 'var(--accent-foreground)'
       button.style.border = '1px solid var(--accent)'
       button.style.borderRadius = '4px'
       button.style.cursor = 'pointer'
@@ -817,7 +817,7 @@ function MapComponent() {
         icon: {
           path: google.maps.SymbolPath.CIRCLE,
           scale: 10,
-          fillColor: '#E05C3A',
+          fillColor: '#1746d1',
           fillOpacity: 1,
           strokeColor: '#ffffff',
           strokeWeight: 2
@@ -1239,13 +1239,13 @@ function MapComponent() {
     // Create a map of collection ID to color for quick lookup
     const collectionColorMap: Record<string, string> = {}
     collections.forEach(collection => {
-      collectionColorMap[collection.id] = collection.color || '#E05C3A'
+      collectionColorMap[collection.id] = collection.color || '#1746d1'
     })
 
     // Create markers for each pin
     pinsToRender.forEach(pin => {
       // Get the collection color for this pin, default to terracotta if not found
-      const pinColor = collectionColorMap[pin.collection_id] || '#E05C3A'
+      const pinColor = collectionColorMap[pin.collection_id] || '#1746d1'
 
       const marker = new google.maps.Marker({
         position: { lat: pin.latitude, lng: pin.longitude },
@@ -1274,7 +1274,7 @@ function MapComponent() {
         infoWindowContent.style.maxWidth = '280px'
         infoWindowContent.style.fontFamily = 'var(--font-body)'
         infoWindowContent.style.padding = '12px'
-        infoWindowContent.style.color = '#F4F4F5'
+        infoWindowContent.style.color = 'var(--foreground)'
 
         const title = document.createElement('h3')
         title.textContent = pin.title
@@ -1282,7 +1282,7 @@ function MapComponent() {
         title.style.fontSize = '14px'
         title.style.fontWeight = '700'
         title.style.fontFamily = 'var(--font-display)'
-        title.style.color = '#F4F4F5'
+        title.style.color = 'var(--foreground)'
         infoWindowContent.appendChild(title)
 
         if (pin.description) {
@@ -1290,7 +1290,7 @@ function MapComponent() {
           description.textContent = pin.description
           description.style.margin = '0 0 8px 0'
           description.style.fontSize = '12px'
-          description.style.color = '#A1A1AA'
+          description.style.color = 'var(--muted-foreground)'
           description.style.lineHeight = '1.5'
           infoWindowContent.appendChild(description)
         }
@@ -1310,7 +1310,7 @@ function MapComponent() {
           image.style.height = '120px'
           image.style.objectFit = 'cover'
           image.style.margin = '8px 0'
-          image.style.border = '1px solid rgba(255, 255, 255, 0.15)'
+          image.style.border = '1px solid var(--border)'
           image.style.borderRadius = '4px'
           infoWindowContent.appendChild(image)
         }
@@ -1318,8 +1318,8 @@ function MapComponent() {
         const date = document.createElement('div')
         date.textContent = new Date(pin.created_at).toLocaleDateString()
         date.style.fontSize = '10px'
-        date.style.color = '#A1A1AA'
-        date.style.borderTop = '1px solid rgba(255, 255, 255, 0.1)'
+        date.style.color = 'var(--muted-foreground)'
+        date.style.borderTop = '1px solid var(--border)'
         date.style.paddingTop = '8px'
         date.style.marginTop = '8px'
         date.style.fontWeight = '600'
@@ -1336,8 +1336,8 @@ function MapComponent() {
         // Mobile-optimized touch targets
         const isMobile = window.innerWidth < 768
         viewButton.style.background = 'transparent'
-        viewButton.style.color = '#F4F4F5'
-        viewButton.style.border = '1px solid rgba(255, 255, 255, 0.3)'
+        viewButton.style.color = 'var(--foreground)'
+        viewButton.style.border = '1px solid var(--border)'
         viewButton.style.padding = isMobile ? '12px 14px' : '8px 12px'
         viewButton.style.minHeight = isMobile ? '44px' : 'auto'
         viewButton.style.cursor = 'pointer'
@@ -1348,12 +1348,12 @@ function MapComponent() {
         viewButton.style.borderRadius = '4px'
         viewButton.style.transition = 'all 0.15s ease'
         viewButton.onmouseenter = () => {
-          viewButton.style.background = 'rgba(255, 255, 255, 0.1)'
-          viewButton.style.borderColor = '#F4F4F5'
+          viewButton.style.background = 'var(--muted)'
+          viewButton.style.borderColor = 'var(--foreground)'
         }
         viewButton.onmouseleave = () => {
           viewButton.style.background = 'transparent'
-          viewButton.style.borderColor = 'rgba(255, 255, 255, 0.3)'
+          viewButton.style.borderColor = 'var(--border)'
         }
         viewButton.onclick = () => {
           setSelectedPinForImages({ id: pin.id, title: pin.title })
@@ -1369,8 +1369,8 @@ function MapComponent() {
           const collectionButton = document.createElement('button')
           collectionButton.textContent = 'Collection'
           collectionButton.style.background = 'transparent'
-          collectionButton.style.color = '#F4F4F5'
-          collectionButton.style.border = '1px solid rgba(255, 255, 255, 0.3)'
+          collectionButton.style.color = 'var(--foreground)'
+          collectionButton.style.border = '1px solid var(--border)'
           collectionButton.style.padding = isMobile ? '12px 14px' : '8px 12px'
           collectionButton.style.minHeight = isMobile ? '44px' : 'auto'
           collectionButton.style.cursor = 'pointer'
@@ -1381,14 +1381,14 @@ function MapComponent() {
           collectionButton.style.borderRadius = '4px'
           collectionButton.style.transition = 'all 0.15s ease'
           collectionButton.onmouseenter = () => {
-            collectionButton.style.background = 'var(--color-terracotta-subtle)'
+            collectionButton.style.background = 'var(--accent-subtle)'
             collectionButton.style.borderColor = 'var(--accent)'
             collectionButton.style.color = 'var(--accent)'
           }
           collectionButton.onmouseleave = () => {
             collectionButton.style.background = 'transparent'
-            collectionButton.style.borderColor = 'rgba(255, 255, 255, 0.3)'
-            collectionButton.style.color = '#F4F4F5'
+            collectionButton.style.borderColor = 'var(--border)'
+            collectionButton.style.color = 'var(--foreground)'
           }
           collectionButton.onclick = () => {
             router.push(`/collections/${pin.collection_id}`)
@@ -1403,7 +1403,7 @@ function MapComponent() {
           const editButton = document.createElement('button')
           editButton.textContent = 'Edit'
           editButton.style.background = 'var(--accent)'
-          editButton.style.color = 'white'
+          editButton.style.color = 'var(--accent-foreground)'
           editButton.style.border = '1px solid var(--accent)'
           editButton.style.padding = isMobile ? '12px 14px' : '8px 12px'
           editButton.style.minHeight = isMobile ? '44px' : 'auto'
@@ -1532,7 +1532,7 @@ function MapComponent() {
         infoWindowContent.style.maxWidth = '280px'
         infoWindowContent.style.fontFamily = 'var(--font-body)'
         infoWindowContent.style.padding = '12px'
-        infoWindowContent.style.color = '#F4F4F5'
+        infoWindowContent.style.color = 'var(--foreground)'
 
         const title = document.createElement('h3')
         title.textContent = poi.name
@@ -1540,13 +1540,13 @@ function MapComponent() {
         title.style.fontSize = '14px'
         title.style.fontWeight = '700'
         title.style.fontFamily = 'var(--font-display)'
-        title.style.color = '#F4F4F5'
+        title.style.color = 'var(--foreground)'
         infoWindowContent.appendChild(title)
 
         const type = document.createElement('div')
         type.textContent = `[${poi.types[0]?.replace(/_/g, ' ') || 'place'}]`
         type.style.fontSize = '10px'
-        type.style.color = '#78787E'
+        type.style.color = 'var(--muted-foreground)'
         type.style.fontWeight = '700'
         type.style.marginBottom = '8px'
         infoWindowContent.appendChild(type)
@@ -1555,7 +1555,7 @@ function MapComponent() {
           const rating = document.createElement('div')
           rating.textContent = `★ ${poi.rating} ${poi.user_ratings_total ? `(${poi.user_ratings_total})` : ''}`
           rating.style.fontSize = '12px'
-          rating.style.color = '#A1A1AA'
+          rating.style.color = 'var(--muted-foreground)'
           rating.style.marginBottom = '8px'
           infoWindowContent.appendChild(rating)
         }
@@ -1568,7 +1568,7 @@ function MapComponent() {
           addButton.style.padding = '8px'
           addButton.style.marginTop = '8px'
           addButton.style.background = 'var(--accent)'
-          addButton.style.color = 'white'
+          addButton.style.color = 'var(--accent-foreground)'
           addButton.style.border = '1px solid var(--border)'
           addButton.style.borderRadius = 'var(--radius)'
           addButton.style.cursor = 'pointer'
@@ -1812,21 +1812,20 @@ function MapComponent() {
     }
 
     // Add custom geolocate control - the one floating map control we keep,
-    // since "find me" isn't a gesture. Styled to match the app's dark/glass
-    // system rather than Google's raw default white square.
+    // since "find me" isn't a gesture. Styled to match the app
+    // rather than Google's raw default white square.
     const geolocateButton = document.createElement('button')
     geolocateButton.textContent = '⊙'
-    geolocateButton.style.backgroundColor = 'rgba(28, 28, 32, 0.85)'
-    geolocateButton.style.backdropFilter = 'blur(8px)'
-    geolocateButton.style.border = '1px solid rgba(255, 255, 255, 0.15)'
+    geolocateButton.style.backgroundColor = 'var(--background)'
+    geolocateButton.style.border = '1px solid var(--border)'
     geolocateButton.style.borderRadius = '50%'
-    geolocateButton.style.boxShadow = '0 2px 10px rgba(0,0,0,.35)'
+    geolocateButton.style.boxShadow = 'var(--shadow-lg)'
     geolocateButton.style.cursor = 'pointer'
     geolocateButton.style.width = '44px' // Apple HIG minimum touch target
     geolocateButton.style.height = '44px' // Apple HIG minimum touch target
     geolocateButton.style.margin = '16px'
     geolocateButton.style.fontSize = '18px'
-    geolocateButton.style.color = '#F4F4F5'
+    geolocateButton.style.color = 'var(--foreground)'
     geolocateButton.style.lineHeight = '1'
     geolocateButton.title = 'Go to your location'
 
@@ -2062,12 +2061,10 @@ function MapComponent() {
             top: '5rem',
             bottom: '1rem',
             width: '340px',
-            backgroundColor: 'rgba(39, 39, 42, 0.7)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            backgroundColor: 'var(--background)',
+            border: '1px solid var(--border)',
             borderRadius: 'var(--radius-lg)',
             boxShadow: 'var(--shadow-lg)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
             padding: '1rem',
             zIndex: 10,
             display: 'flex',
@@ -2138,7 +2135,7 @@ function MapComponent() {
               {/* Friends Tab Content */}
               <div style={{
                 fontSize: '0.875rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 marginBottom: '1rem',
                 fontFamily: 'var(--font-display)'
               }}>
@@ -2239,8 +2236,8 @@ function MapComponent() {
                       <span>by @{collection.username}</span>
                       {collection.net_score !== undefined && collection.net_score !== 0 && (
                         <span style={{
-                          backgroundColor: collection.net_score > 0 ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
-                          color: collection.net_score > 0 ? '#22c55e' : '#ef4444',
+                          backgroundColor: collection.net_score > 0 ? 'var(--success-subtle)' : 'var(--destructive-subtle)',
+                          color: collection.net_score > 0 ? 'var(--success)' : 'var(--destructive)',
                           padding: '0.125rem 0.375rem',
                           borderRadius: 'var(--radius)',
                           fontSize: '0.625rem',
@@ -2279,7 +2276,7 @@ function MapComponent() {
                     onMouseEnter={(e) => {
                       e.currentTarget.style.borderColor = 'var(--accent)'
                       e.currentTarget.style.color = 'var(--accent)'
-                      e.currentTarget.style.backgroundColor = 'var(--color-terracotta-subtle)'
+                      e.currentTarget.style.backgroundColor = 'var(--accent-subtle)'
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.borderColor = 'var(--border)'
@@ -2335,18 +2332,16 @@ function MapComponent() {
           <div style={{
             display: 'flex',
             alignItems: 'center',
-            background: 'rgba(39, 39, 42, 0.85)',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
-            borderRadius: 'var(--radius-lg)',
-            padding: '0.75rem 1rem',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            gap: '0.75rem'
+            background: 'var(--background)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius-pill)',
+            padding: '0 0.5rem 0 1.125rem',
+            boxShadow: 'var(--shadow-xl)',
+            gap: '0.25rem'
           }}>
             {/* Search Icon */}
             <div style={{
-              color: 'var(--accent)',
+              color: 'var(--muted-foreground)',
               display: 'flex',
               alignItems: 'center',
               flexShrink: 0
@@ -2430,12 +2425,10 @@ function MapComponent() {
               top: 'calc(100% + 0.5rem)',
               left: 0,
               right: 0,
-              background: 'rgba(39, 39, 42, 0.95)',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
+              background: 'var(--background)',
+              border: '1px solid var(--border)',
               borderRadius: 'var(--radius-lg)',
-              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
+              boxShadow: 'var(--shadow-xl)',
               zIndex: 20,
               maxHeight: '400px',
               overflowY: 'auto',
@@ -2461,7 +2454,7 @@ function MapComponent() {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '0.6rem 1rem',
-                        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                        borderBottom: '1px solid var(--border)',
                       }}
                     >
                       <span style={{ fontSize: '0.875rem', color: 'var(--foreground)' }}>
@@ -2473,7 +2466,7 @@ function MapComponent() {
                           style={{
                             padding: '0.3rem 0.6rem',
                             background: 'var(--accent)',
-                            color: 'white',
+                            color: 'var(--accent-foreground)',
                             border: 'none',
                             borderRadius: 'var(--radius)',
                             fontSize: '0.65rem',
@@ -2517,7 +2510,7 @@ function MapComponent() {
                         padding: '0.6rem 1rem',
                         background: 'none',
                         border: 'none',
-                        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                        borderBottom: '1px solid var(--border)',
                         cursor: 'pointer',
                         fontSize: '0.875rem',
                         color: 'var(--foreground)',
@@ -2554,12 +2547,12 @@ function MapComponent() {
                         padding: '0.75rem 1rem',
                         background: 'none',
                         border: 'none',
-                        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                        borderBottom: '1px solid var(--border)',
                         cursor: 'pointer',
                         textAlign: 'left',
                         transition: 'background 0.15s ease'
                       }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-terracotta-subtle)' }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--accent-subtle)' }}
                       onMouseLeave={(e) => { e.currentTarget.style.background = 'none' }}
                     >
                       <MapPin size={18} style={{ flexShrink: 0, color: 'var(--accent)' }} />
@@ -2619,7 +2612,7 @@ function MapComponent() {
                   <div style={{
                     fontFamily: 'var(--font-display)',
                     fontSize: '0.875rem',
-                    fontWeight: '700',
+                    fontWeight: 500,
                     marginBottom: '0.5rem',
                     color: 'var(--foreground)'
                   }}>
@@ -2647,14 +2640,14 @@ function MapComponent() {
                     background: 'transparent',
                     textAlign: 'left',
                     cursor: 'pointer',
-                    borderBottom: index < searchResults.length - 1 ? '1px solid rgba(255, 255, 255, 0.05)' : 'none',
+                    borderBottom: index < searchResults.length - 1 ? '1px solid var(--border)' : 'none',
                     transition: 'all 0.15s ease',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.75rem'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = 'var(--color-terracotta-subtle)'
+                    e.currentTarget.style.background = 'var(--accent-subtle)'
                     e.currentTarget.style.paddingLeft = '1.25rem'
                   }}
                   onMouseLeave={(e) => {
@@ -2738,10 +2731,10 @@ function MapComponent() {
             width: '56px',
             height: '56px',
             borderRadius: '50%',
-            background: 'var(--accent)',
-            color: 'white',
-            border: '2px solid var(--border)',
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+            background: 'var(--background)',
+            color: 'var(--foreground)',
+            border: '1px solid var(--border)',
+            boxShadow: 'var(--shadow-xl)',
             cursor: 'pointer',
             zIndex: Z_INDEX.mapControls,
             alignItems: 'center',
@@ -2775,14 +2768,12 @@ function MapComponent() {
           left: '50%',
           transform: 'translateX(-50%)',
           zIndex: 10,
-          background: 'rgba(39, 39, 42, 0.7)',
+          background: 'var(--background)',
           border: '2px solid var(--accent)',
           padding: '0.75rem 1.5rem',
           fontSize: '0.65rem',
           color: 'var(--foreground)',
           boxShadow: 'var(--shadow-lg)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
           textAlign: 'center',
           fontFamily: 'var(--font-body)',
           fontWeight: '600'
@@ -2886,10 +2877,10 @@ function MapComponent() {
             width: '56px',
             height: '56px',
             borderRadius: '50%',
-            background: 'var(--accent)',
-            color: 'white',
-            border: '2px solid var(--border)',
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+            background: 'var(--background)',
+            color: 'var(--foreground)',
+            border: '1px solid var(--border)',
+            boxShadow: 'var(--shadow-xl)',
             cursor: 'pointer',
             zIndex: Z_INDEX.mapControls,
             alignItems: 'center',
@@ -2961,7 +2952,7 @@ function MapComponent() {
             <>
               <div style={{
                 fontSize: '0.875rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 marginBottom: '1rem',
                 fontFamily: 'var(--font-display)'
               }}>
@@ -2982,7 +2973,7 @@ function MapComponent() {
                       border: '2px solid var(--border)',
                       borderRadius: 'var(--radius)',
                       backgroundColor: selectedCollectionId === collection.id ? 'var(--accent)' : 'transparent',
-                      color: selectedCollectionId === collection.id ? 'white' : 'var(--foreground)',
+                      color: selectedCollectionId === collection.id ? 'var(--accent-foreground)' : 'var(--foreground)',
                       transition: 'var(--transition)',
                       display: 'flex',
                       alignItems: 'center',
@@ -3021,7 +3012,7 @@ function MapComponent() {
                       </div>
                       <div style={{
                         fontSize: '0.625rem',
-                        color: selectedCollectionId === collection.id ? 'rgba(255,255,255,0.8)' : 'var(--muted-foreground)',
+                        color: selectedCollectionId === collection.id ? 'var(--accent-foreground)' : 'var(--muted-foreground)',
                         fontFamily: 'var(--font-body)'
                       }}>
                         by @{collection.username} • {collection.pin_count || 0} pins

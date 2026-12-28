@@ -192,7 +192,7 @@ export default function POISearch({ onPlaceSelect }: POISearchProps) {
             background: 'var(--card)',
             border: '1px solid var(--border)',
             borderRadius: 'var(--radius)',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
+            boxShadow: 'var(--shadow-xl)',
             maxHeight: '400px',
             overflowY: 'auto',
             zIndex: 100

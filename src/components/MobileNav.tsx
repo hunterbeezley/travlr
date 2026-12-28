@@ -1,7 +1,7 @@
 'use client'
 import { useRouter, usePathname } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
-import { Map, PenLine, Users } from 'lucide-react'
+import { BookOpen, Map, PenLine, Users } from 'lucide-react'
 import UserAvatar from './UserAvatar'
 import { Z_INDEX } from '@/lib/mapUiConstants'
 
@@ -18,6 +18,7 @@ export default function MobileNav() {
   }
 
   const navItems = [
+    { path: '/city/portland', label: 'Portland stories' },
     { path: '/map', label: 'Map' },
     { path: '/friends', label: 'Friends' },
     { path: '/write', label: 'Write' },
@@ -27,23 +28,21 @@ export default function MobileNav() {
   const renderIcon = (path: string, active: boolean) => {
     const props = { size: 22, strokeWidth: active ? 2.5 : 2 }
     switch (path) {
+      case '/city/portland': return <BookOpen {...props} />
       case '/map': return <Map {...props} />
       case '/friends': return <Users {...props} />
       case '/write': return <PenLine {...props} />
       case '/profile': return (
         <div style={{
-          width: '24px',
-          height: '24px',
           borderRadius: '50%',
-          overflow: 'hidden',
-          border: active ? '2px solid white' : '2px solid transparent',
+          border: active ? '2px solid var(--accent)' : '2px solid transparent',
           transition: 'all 0.2s ease',
           pointerEvents: 'none'
         }}>
           <UserAvatar
             profileImageUrl={profile?.profile_image}
             email={user?.email || ''}
-            size="small"
+            size="tiny"
           />
         </div>
       )
@@ -60,7 +59,7 @@ export default function MobileNav() {
         left: 0,
         right: 0,
         background: 'var(--card)',
-        boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.3)',
+        borderTop: '1px solid var(--border)',
         display: 'flex',
         justifyContent: 'space-around',
         alignItems: 'center',
@@ -83,12 +82,12 @@ export default function MobileNav() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '0.75rem 1.25rem',
-              background: active ? 'var(--accent)' : 'transparent',
+              padding: '0.75rem',
+              background: 'transparent',
               border: 'none',
               borderRadius: 'var(--radius-pill)',
               cursor: 'pointer',
-              color: active ? 'white' : 'var(--muted-foreground)',
+              color: active ? 'var(--accent)' : 'var(--muted-foreground)',
               transition: 'all 0.2s ease',
               minWidth: '48px',
               minHeight: '48px',

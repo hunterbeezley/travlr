@@ -63,8 +63,7 @@ export default function ConsentBanner() {
       left: 0,
       right: 0,
       background: 'rgba(0, 0, 0, 0.95)',
-      backdropFilter: 'blur(10px)',
-      borderTop: '2px solid rgba(255, 255, 255, 0.1)',
+      borderTop: '2px solid var(--border)',
       padding: '20px',
       paddingBottom: 'calc(20px + env(safe-area-inset-bottom))',
       zIndex: 9999,
@@ -93,18 +92,18 @@ export default function ConsentBanner() {
         flexWrap: 'wrap'
       }}>
         {/* Cookie Icon */}
-        <Cookie size={32} color="white" style={{ flexShrink: 0 }} />
+        <Cookie size={32} color="var(--foreground)" style={{ flexShrink: 0 }} />
 
         {/* Message */}
         <div style={{ flex: 1, minWidth: '300px' }}>
           <p style={{
-            color: 'white',
+            color: 'var(--foreground)',
             fontSize: '14px',
             lineHeight: '1.6',
             margin: 0
           }}>
             We use essential cookies to provide our service. By continuing to use Travlr, you consent to our data collection practices as described in our{' '}
-            <a href="/privacy" style={{ color: '#3b82f6', textDecoration: 'underline' }}>
+            <a href="/privacy" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
               Privacy Policy
             </a>
             .
@@ -123,9 +122,9 @@ export default function ConsentBanner() {
             style={{
               padding: '10px 20px',
               background: 'transparent',
-              border: '2px solid rgba(255, 255, 255, 0.3)',
+              border: '2px solid var(--border)',
               borderRadius: '8px',
-              color: 'white',
+              color: 'var(--foreground)',
               fontSize: '14px',
               fontWeight: '600',
               cursor: loading ? 'not-allowed' : 'pointer',
@@ -135,7 +134,7 @@ export default function ConsentBanner() {
             }}
             onMouseEnter={(e) => {
               if (!loading) {
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)'
+                e.currentTarget.style.background = 'var(--muted)'
               }
             }}
             onMouseLeave={(e) => {
@@ -149,10 +148,10 @@ export default function ConsentBanner() {
             disabled={loading}
             style={{
               padding: '10px 24px',
-              background: '#3b82f6',
+              background: 'var(--accent)',
               border: 'none',
               borderRadius: '8px',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               fontSize: '14px',
               fontWeight: '600',
               cursor: loading ? 'not-allowed' : 'pointer',
@@ -162,11 +161,11 @@ export default function ConsentBanner() {
             }}
             onMouseEnter={(e) => {
               if (!loading) {
-                e.currentTarget.style.background = '#2563eb'
+                e.currentTarget.style.background = 'var(--accent)'
               }
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#3b82f6'
+              e.currentTarget.style.background = 'var(--accent)'
             }}
           >
             {loading ? 'Processing...' : 'Accept'}

@@ -329,7 +329,7 @@ export default function FriendsPage() {
             <UserAvatar
               profileImageUrl={user.profile_image}
               email={user.username || user.full_name || ''}
-              size="large"
+              size="list"
             />
           </div>
 
@@ -341,7 +341,7 @@ export default function FriendsPage() {
             >
               <h3 style={{
                 fontSize: '1rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 marginBottom: '0.25rem',
                 fontFamily: 'var(--font-display)'
               }}>
@@ -418,7 +418,7 @@ export default function FriendsPage() {
               style={{
                 padding: '0.5rem 1rem',
                 background: isFollowing ? 'var(--muted)' : 'var(--accent)',
-                color: isFollowing ? 'var(--muted-foreground)' : 'white',
+                color: isFollowing ? 'var(--muted-foreground)' : 'var(--accent-foreground)',
                 border: isFollowing ? '1px solid var(--border)' : 'none',
                 borderRadius: 'var(--radius)',
                 cursor: isPending ? 'default' : 'pointer',
@@ -477,7 +477,7 @@ export default function FriendsPage() {
                 flex: 1,
                 padding: '0.5rem 1rem',
                 background: isFollowing ? 'var(--muted)' : 'var(--accent)',
-                color: isFollowing ? 'var(--muted-foreground)' : 'white',
+                color: isFollowing ? 'var(--muted-foreground)' : 'var(--accent-foreground)',
                 border: isFollowing ? '1px solid var(--border)' : 'none',
                 borderRadius: 'var(--radius)',
                 cursor: isPending ? 'default' : 'pointer',
@@ -520,7 +520,7 @@ export default function FriendsPage() {
         maxWidth: '800px',
         margin: '0 auto',
         padding: '1rem',
-        paddingTop: '5rem',
+        paddingTop: '2.5rem',
         paddingBottom: 'calc(5rem + env(safe-area-inset-bottom))' // Space for mobile nav
       }}>
         {/* Header */}
@@ -529,7 +529,7 @@ export default function FriendsPage() {
         }}>
           <h1 style={{
             fontSize: '2rem',
-            fontWeight: '700',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             marginBottom: '0.5rem'
           }}>
@@ -550,6 +550,7 @@ export default function FriendsPage() {
         }}>
           <input
             type="text"
+            className="search-input"
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value)
@@ -562,7 +563,7 @@ export default function FriendsPage() {
               width: '100%',
               padding: '1rem',
               paddingLeft: '3.5rem',
-              border: '2px solid var(--border)',
+              border: '1px solid var(--muted-foreground)',
               borderRadius: 'var(--radius-lg)',
               fontSize: '1rem',
               background: 'var(--card)',
@@ -574,7 +575,7 @@ export default function FriendsPage() {
               e.currentTarget.style.borderColor = 'var(--accent)'
             }}
             onBlur={(e) => {
-              e.currentTarget.style.borderColor = 'var(--border)'
+              e.currentTarget.style.borderColor = 'var(--muted-foreground)'
             }}
           />
           <div style={{
@@ -615,8 +616,8 @@ export default function FriendsPage() {
             style={{
               flex: 1,
               padding: '0.75rem',
-              background: activeTab === 'friends' ? 'var(--accent)' : 'transparent',
-              color: activeTab === 'friends' ? 'white' : 'var(--foreground)',
+              background: activeTab === 'friends' ? 'var(--foreground)' : 'transparent',
+              color: activeTab === 'friends' ? 'var(--background)' : 'var(--foreground)',
               border: 'none',
               borderRadius: 'var(--radius)',
               cursor: 'pointer',
@@ -633,8 +634,8 @@ export default function FriendsPage() {
             style={{
               flex: 1,
               padding: '0.75rem',
-              background: activeTab === 'suggestions' ? 'var(--accent)' : 'transparent',
-              color: activeTab === 'suggestions' ? 'white' : 'var(--foreground)',
+              background: activeTab === 'suggestions' ? 'var(--foreground)' : 'transparent',
+              color: activeTab === 'suggestions' ? 'var(--background)' : 'var(--foreground)',
               border: 'none',
               borderRadius: 'var(--radius)',
               cursor: 'pointer',
@@ -651,8 +652,8 @@ export default function FriendsPage() {
             style={{
               flex: 1,
               padding: '0.75rem',
-              background: activeTab === 'search' ? 'var(--accent)' : 'transparent',
-              color: activeTab === 'search' ? 'white' : 'var(--foreground)',
+              background: activeTab === 'search' ? 'var(--foreground)' : 'transparent',
+              color: activeTab === 'search' ? 'var(--background)' : 'var(--foreground)',
               border: 'none',
               borderRadius: 'var(--radius)',
               cursor: 'pointer',
@@ -688,14 +689,14 @@ export default function FriendsPage() {
                 textAlign: 'center',
                 background: 'var(--muted)',
                 borderRadius: 'var(--radius-lg)',
-                border: '2px solid var(--border)'
+                border: '1px solid var(--muted-foreground)'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem', color: 'var(--muted-foreground)' }}>
                   <Search size={48} strokeWidth={1.5} />
                 </div>
                 <h3 style={{
                   fontSize: '1.25rem',
-                  fontWeight: '700',
+                  fontWeight: 500,
                   marginBottom: '0.5rem',
                   fontFamily: 'var(--font-display)'
                 }}>

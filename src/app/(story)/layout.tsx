@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Instrument_Sans, Newsreader } from 'next/font/google'
+import { fontVariables } from '@/styles/fonts'
+import '@/styles/theme.css'
 import './story-base.css'
-
-const sans = Instrument_Sans({ variable: '--font-sans', subsets: ['latin'] })
-const serif = Newsreader({ variable: '--font-serif', subsets: ['latin'], axes: ['opsz'] })
 
 // Preview deployments link to themselves, so shared previews can be checked
 // before release. Production uses its public domain.
@@ -29,7 +27,7 @@ export const viewport: Viewport = {
 
 export default function StoryLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={fontVariables}>
       <body>{children}</body>
     </html>
   )

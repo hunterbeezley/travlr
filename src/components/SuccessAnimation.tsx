@@ -33,7 +33,7 @@ export default function SuccessAnimation({
           width: container,
           height: container,
           borderRadius: '50%',
-          background: 'rgba(34, 197, 94, 0.2)',
+          background: 'var(--success-subtle)',
           marginBottom: description || size === 'large' ? '1rem' : '0.5rem'
         }}
       >
@@ -41,7 +41,7 @@ export default function SuccessAnimation({
           size={icon}
           strokeWidth={2.5}
           style={{
-            color: 'rgb(34, 197, 94)'
+            color: 'var(--success)'
           }}
         />
       </div>
@@ -51,7 +51,7 @@ export default function SuccessAnimation({
         <h3
           style={{
             fontSize: size === 'large' ? '1.125rem' : '1rem',
-            fontWeight: '600',
+            fontWeight: 500,
             fontFamily: 'var(--font-body)',
             marginBottom: description ? '0.5rem' : '0',
             color: 'var(--foreground)'

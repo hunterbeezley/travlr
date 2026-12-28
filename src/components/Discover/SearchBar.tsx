@@ -54,7 +54,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
           style={{
             padding: '0.75rem 1rem',
             background: 'var(--accent)',
-            color: 'white',
+            color: 'var(--accent-foreground)',
             border: 'none',
             borderRadius: 'var(--radius)',
             cursor: 'pointer',

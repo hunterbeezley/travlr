@@ -53,7 +53,7 @@ export default function MapTestPage() {
               <h1 style={{ 
                 margin: 0, 
                 fontSize: '1.5rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 background: 'linear-gradient(135deg, var(--accent), #8b5cf6)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent'
@@ -151,7 +151,7 @@ export default function MapTestPage() {
                   <h2 style={{
                     margin: '0 0 1rem 0',
                     fontSize: '1.25rem',
-                    fontWeight: '600',
+                    fontWeight: 500,
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.5rem'
@@ -204,7 +204,7 @@ export default function MapTestPage() {
                 <h2 style={{
                   margin: '0 0 1rem 0',
                   fontSize: '1.25rem',
-                  fontWeight: '600',
+                  fontWeight: 500,
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem'

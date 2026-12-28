@@ -100,10 +100,8 @@ export default function FollowingSuggestions() {
       }}>
         <h3 style={{
           fontSize: '0.875rem',
-          fontWeight: '700',
+          fontWeight: 500,
           fontFamily: 'var(--font-body)',
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
           marginBottom: '1rem',
           color: 'var(--foreground)'
         }}>
@@ -133,10 +131,8 @@ export default function FollowingSuggestions() {
     }}>
       <h3 style={{
         fontSize: '0.875rem',
-        fontWeight: '700',
+        fontWeight: 500,
         fontFamily: 'var(--font-body)',
-        textTransform: 'uppercase',
-        letterSpacing: '0.05em',
         marginBottom: '1rem',
         color: 'var(--foreground)'
       }}>
@@ -220,7 +216,7 @@ export default function FollowingSuggestions() {
               style={{
                 padding: '0.5rem 1rem',
                 background: following.has(suggestion.user_id) ? 'var(--muted)' : 'var(--accent)',
-                color: following.has(suggestion.user_id) ? 'var(--muted-foreground)' : 'white',
+                color: following.has(suggestion.user_id) ? 'var(--muted-foreground)' : 'var(--accent-foreground)',
                 border: 'none',
                 borderRadius: 'var(--radius)',
                 cursor: following.has(suggestion.user_id) ? 'not-allowed' : 'pointer',

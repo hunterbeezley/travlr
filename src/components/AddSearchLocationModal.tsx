@@ -226,7 +226,6 @@ export default function AddSearchLocationModal({
         right: 0,
         bottom: 0,
         background: 'rgba(0, 0, 0, 0.7)',
-        backdropFilter: 'blur(4px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -259,7 +258,7 @@ export default function AddSearchLocationModal({
           <div>
             <h2 style={{
               fontSize: '1.25rem',
-              fontWeight: '700',
+              fontWeight: 500,
               margin: 0,
               marginBottom: '0.5rem',
               fontFamily: 'var(--font-display)'
@@ -425,7 +424,7 @@ export default function AddSearchLocationModal({
                 padding: '0.75rem',
                 border: '2px solid var(--border)',
                 borderRadius: 'var(--radius)',
-                background: isPublic ? 'rgba(34, 197, 94, 0.1)' : 'var(--muted)'
+                background: isPublic ? 'var(--success-subtle)' : 'var(--muted)'
               }}>
                 <div>
                   <div style={{
@@ -469,9 +468,9 @@ export default function AddSearchLocationModal({
                     width: '48px',
                     height: '24px',
                     borderRadius: '12px',
-                    background: isPublic ? '#22c55e' : 'var(--muted)',
+                    background: isPublic ? 'var(--success)' : 'var(--muted)',
                     border: '2px solid',
-                    borderColor: isPublic ? '#22c55e' : 'var(--border)',
+                    borderColor: isPublic ? 'var(--success)' : 'var(--border)',
                     transition: 'all 0.2s ease',
                     position: 'relative'
                   }}>
@@ -516,10 +515,10 @@ export default function AddSearchLocationModal({
         {error && (
           <div style={{
             padding: '0.75rem',
-            background: 'rgba(239, 68, 68, 0.1)',
-            border: '2px solid #ef4444',
+            background: 'var(--destructive-subtle)',
+            border: '2px solid var(--destructive)',
             borderRadius: 'var(--radius)',
-            color: '#ef4444',
+            color: 'var(--destructive)',
             fontSize: '0.875rem',
             marginBottom: '1rem'
           }}>
@@ -559,7 +558,7 @@ export default function AddSearchLocationModal({
             style={{
               padding: '0.75rem 1.5rem',
               background: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               border: '2px solid var(--accent)',
               borderRadius: 'var(--radius)',
               cursor: loading ? 'not-allowed' : 'pointer',

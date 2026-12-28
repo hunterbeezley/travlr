@@ -85,7 +85,7 @@ export default function DayView({
           <h2
             style={{
               fontSize: '1.5rem',
-              fontWeight: '700',
+              fontWeight: 500,
               fontFamily: 'var(--font-display)',
               marginBottom: '0.25rem'
             }}
@@ -192,9 +192,9 @@ export default function DayView({
                 right: '10px',
                 top: `${topPosition}px`,
                 height: `${height}px`,
-                background: 'linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%)',
+                background: 'var(--accent)',
                 borderRadius: 'var(--radius)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                border: '1px solid var(--border)',
                 padding: '0.5rem 0.75rem',
                 cursor: 'grab',
                 overflow: 'hidden',

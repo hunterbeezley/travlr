@@ -289,7 +289,7 @@ export default function PinPageClient({
               <div style={{
                 width: '100%',
                 paddingTop: '66.67%',
-                background: 'linear-gradient(135deg, var(--muted) 0%, var(--accent) 100%)',
+                background: 'var(--muted)',
                 borderRadius: 'var(--radius)',
                 display: 'flex',
                 alignItems: 'center',
@@ -366,7 +366,7 @@ export default function PinPageClient({
                 <CategoryIcon size={32} color="var(--accent)" />
                 <h1 style={{
                   fontSize: '2rem',
-                  fontWeight: '700',
+                  fontWeight: 500,
                   color: 'var(--foreground)',
                   margin: 0,
                   fontFamily: 'var(--font-display)'
@@ -381,11 +381,9 @@ export default function PinPageClient({
                 <div style={{ marginBottom: '1.5rem' }}>
                   <h3 style={{
                     fontSize: '0.75rem',
-                    fontWeight: '700',
+                    fontWeight: 500,
                     color: 'var(--muted-foreground)',
                     fontFamily: 'var(--font-body)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     marginBottom: '0.5rem'
                   }}>
                     About
@@ -409,11 +407,9 @@ export default function PinPageClient({
                 <div style={{ marginBottom: '1.5rem' }}>
                   <h3 style={{
                     fontSize: '0.75rem',
-                    fontWeight: '700',
+                    fontWeight: 500,
                     color: 'var(--muted-foreground)',
                     fontFamily: 'var(--font-body)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     marginBottom: '0.5rem'
                   }}>
                     Notes
@@ -492,7 +488,7 @@ export default function PinPageClient({
               }}>
                 <h2 style={{
                   fontSize: '1.25rem',
-                  fontWeight: '700',
+                  fontWeight: 500,
                   color: 'var(--foreground)',
                   marginBottom: '1rem',
                   fontFamily: 'var(--font-display)'
@@ -587,7 +583,7 @@ export default function PinPageClient({
             }}>
               <h2 style={{
                 fontSize: '1.25rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 color: 'var(--foreground)',
                 marginBottom: '1rem',
                 fontFamily: 'var(--font-display)'
@@ -686,7 +682,7 @@ export default function PinPageClient({
           <div style={{ marginTop: '3rem' }}>
             <h2 style={{
               fontSize: '1.5rem',
-              fontWeight: '700',
+              fontWeight: 500,
               color: 'var(--foreground)',
               marginBottom: '1.5rem',
               fontFamily: 'var(--font-display)'
@@ -743,7 +739,7 @@ export default function PinPageClient({
                       <div style={{
                         width: '100%',
                         paddingTop: '100%',
-                        background: 'linear-gradient(135deg, var(--muted) 0%, var(--accent) 100%)',
+                        background: 'var(--muted)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -769,7 +765,7 @@ export default function PinPageClient({
                         <RelatedIcon size={16} color="var(--muted-foreground)" />
                         <h3 style={{
                           fontSize: '0.875rem',
-                          fontWeight: '600',
+                          fontWeight: 500,
                           color: 'var(--foreground)',
                           margin: 0,
                           overflow: 'hidden',

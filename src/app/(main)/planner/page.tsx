@@ -223,7 +223,7 @@ export default function PlannerPage() {
           }}>
             <h1 style={{
               fontSize: '2rem',
-              fontWeight: '700',
+              fontWeight: 500,
               fontFamily: 'var(--font-display)'
             }}>
               Trip Planner
@@ -306,7 +306,7 @@ export default function PlannerPage() {
                   <h2
                     style={{
                       fontSize: '1.5rem',
-                      fontWeight: '700',
+                      fontWeight: 500,
                       marginBottom: '0.25rem',
                       fontFamily: 'var(--font-display)'
                     }}
@@ -443,7 +443,7 @@ export default function PlannerPage() {
                     marginTop: '1rem',
                     padding: '1rem',
                     background: 'var(--accent)',
-                    color: 'white',
+                    color: 'var(--accent-foreground)',
                     borderRadius: 'var(--radius)',
                     fontSize: '0.875rem',
                     textAlign: 'center'
@@ -464,7 +464,7 @@ export default function PlannerPage() {
               <Calendar size={48} color="var(--muted-foreground)" style={{ marginBottom: '1rem' }} />
               <h3 style={{
                 fontSize: '1.375rem',
-                fontWeight: '600',
+                fontWeight: 500,
                 fontFamily: 'var(--font-display)',
                 marginBottom: '0.5rem'
               }}>
@@ -608,7 +608,7 @@ function CreateItineraryModal({
         <h2
           style={{
             fontSize: '1.5rem',
-            fontWeight: '700',
+            fontWeight: 500,
             marginBottom: '1.5rem',
             fontFamily: 'var(--font-display)'
           }}

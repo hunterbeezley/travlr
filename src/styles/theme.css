@@ -1,0 +1,16 @@
+/* Colors shared by every page. Both root layouts load this file, so change
+   the look of the app here and not in individual screens. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121314);
+  --ink: light-dark(#111213, #f3f3f1);
+  --soft: light-dark(#5c6064, #a9adb1);
+  --line: light-dark(#dfe1e3, #34373a);
+  --tint: light-dark(#f3f4f5, #1d1f21);
+  --blue: light-dark(#1746d1, #8fabff);
+  --on-blue: light-dark(#ffffff, #0c1433);
+  --red: light-dark(#b3261e, #ffb4ab);
+  --on-red: light-dark(#ffffff, #3b0906);
+  --green: light-dark(#1a7340, #7fd6a0);
+  --amber: light-dark(#8a5a00, #f0c060);
+}

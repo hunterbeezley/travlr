@@ -89,7 +89,7 @@ export default function FollowButton({
       style={{
         ...sizeStyles[size],
         backgroundColor: isFollowing ? 'transparent' : 'var(--accent)',
-        color: isFollowing ? 'var(--foreground)' : 'white',
+        color: isFollowing ? 'var(--foreground)' : 'var(--accent-foreground)',
         border: `2px solid ${isFollowing ? 'var(--border)' : 'var(--accent)'}`,
         borderRadius: 'var(--radius)',
         cursor: loading || checking ? 'not-allowed' : 'pointer',

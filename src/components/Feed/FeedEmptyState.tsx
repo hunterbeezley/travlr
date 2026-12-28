@@ -45,7 +45,7 @@ export default function FeedEmptyState({
           width: '80px',
           height: '80px',
           borderRadius: '50%',
-          background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))',
+          background: 'var(--accent)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -62,7 +62,7 @@ export default function FeedEmptyState({
       {/* Title */}
       <h3 style={{
         fontSize: '1.5rem',
-        fontWeight: '700',
+        fontWeight: 500,
         marginBottom: '0.75rem',
         color: 'var(--foreground)'
       }}>
@@ -99,7 +99,7 @@ export default function FeedEmptyState({
                   width: '100%',
                   padding: '0.875rem 1.75rem',
                   background: isPrimary ? 'var(--accent)' : 'var(--muted)',
-                  color: isPrimary ? 'white' : 'var(--foreground)',
+                  color: isPrimary ? 'var(--accent-foreground)' : 'var(--foreground)',
                   border: isPrimary ? 'none' : '1px solid var(--border)',
                   borderRadius: 'var(--radius-pill)',
                   fontSize: '0.875rem',
@@ -154,8 +154,6 @@ export default function FeedEmptyState({
             fontWeight: '700',
             color: 'var(--accent)',
             marginBottom: '0.75rem',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em'
           }}>
             Quick Tips
           </h4>

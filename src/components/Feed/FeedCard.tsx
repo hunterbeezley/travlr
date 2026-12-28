@@ -65,13 +65,11 @@ export default function FeedCard({ activity, currentUserId }: FeedCardProps) {
             alignItems: 'center',
             gap: '0.25rem',
             padding: '0.25rem 0.5rem',
-            background: 'rgba(168, 85, 247, 0.15)',
+            background: 'var(--accent-subtle)',
             color: '#A855F7',
             borderRadius: 'var(--radius-pill)',
             fontSize: '0.625rem',
             fontWeight: '700',
-            textTransform: 'uppercase',
-            letterSpacing: '0.05em'
           }}>
             <Star size={10} />
             Popular
@@ -96,7 +94,7 @@ export default function FeedCard({ activity, currentUserId }: FeedCardProps) {
 
   if (!target_data) return null
 
-  const accentColor = target_data.color || 'var(--color-terracotta-muted)'
+  const accentColor = target_data.color || 'var(--accent)'
 
   return (
     <div style={{
@@ -210,7 +208,7 @@ export default function FeedCard({ activity, currentUserId }: FeedCardProps) {
         >
           <h3 style={{
             fontSize: '1.25rem',
-            fontWeight: '700',
+            fontWeight: 500,
             fontFamily: 'var(--font-display)',
             color: 'var(--accent)',
             transition: 'var(--transition)',
@@ -309,7 +307,7 @@ export default function FeedCard({ activity, currentUserId }: FeedCardProps) {
           {target_data.stats && (
             <>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>
-                <Heart size={14} color="#EF4444" />
+                <Heart size={14} color="var(--destructive)" />
                 <strong style={{ color: 'var(--foreground)' }}>{target_data.stats.likes_count || 0}</strong>
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.375rem' }}>

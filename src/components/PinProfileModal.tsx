@@ -262,9 +262,8 @@ export default function PinProfileModal({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)',
+          boxShadow: 'var(--shadow-xl)',
           transition: 'all 0.2s ease',
-          backdropFilter: 'blur(4px)'
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 1)'
@@ -281,16 +280,14 @@ export default function PinProfileModal({
 
       {/* Modal Container */}
       <div className="modal-content" style={{
-        backgroundColor: 'rgba(39, 39, 42, 0.85)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        backgroundColor: 'var(--background)',
         borderRadius: 'var(--radius-lg)',
         width: '100%',
         maxWidth: 'min(800px, calc(100vw - 2rem))',
         maxHeight: 'calc(100vh - 2rem)',
         overflow: 'auto',
-        boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1)',
-        border: '1px solid rgba(255, 255, 255, 0.15)'
+        boxShadow: 'var(--shadow-xl)',
+        border: '1px solid var(--border)'
       }}>
         {loading ? (
           <div style={{
@@ -345,7 +342,7 @@ export default function PinProfileModal({
                 margin: 0,
                 marginBottom: '0.75rem',
                 fontSize: '1.5rem',
-                fontWeight: '700',
+                fontWeight: 500,
                 fontFamily: 'var(--font-display)'
               }}>
                 {pinData.title}
@@ -357,13 +354,11 @@ export default function PinProfileModal({
                   gap: '0.5rem',
                   padding: '0.375rem 0.75rem',
                   backgroundColor: 'var(--accent)',
-                  color: 'white',
+                  color: 'var(--accent-foreground)',
                   borderRadius: 'var(--radius)',
                   fontSize: '0.75rem',
                   fontFamily: 'var(--font-body)',
                   fontWeight: '700',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
                 }}>
                   <CategoryIcon size={14} /> {getCategoryLabel(pinData.category)}
                 </div>
@@ -389,7 +384,7 @@ export default function PinProfileModal({
               {/* Creator Card */}
               <div style={{
                 padding: '1rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                backgroundColor: 'var(--muted)',
                 borderRadius: 'var(--radius)',
                 border: '1px solid var(--border)',
                 display: 'flex',
@@ -433,8 +428,6 @@ export default function PinProfileModal({
                       fontSize: '0.75rem',
                       color: 'var(--muted-foreground)',
                       fontFamily: 'var(--font-body)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em',
                       marginBottom: '0.25rem'
                     }}>
                       Created by
@@ -457,7 +450,7 @@ export default function PinProfileModal({
               {/* Location Card */}
               <div style={{
                 padding: '1rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                backgroundColor: 'var(--muted)',
                 borderRadius: 'var(--radius)',
                 border: '1px solid var(--border)'
               }}>
@@ -465,8 +458,6 @@ export default function PinProfileModal({
                   fontSize: '0.75rem',
                   color: 'var(--muted-foreground)',
                   fontFamily: 'var(--font-body)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
                   marginBottom: '0.5rem'
                 }}>
                   Location
@@ -499,7 +490,7 @@ export default function PinProfileModal({
               {/* Collection Card */}
               <div style={{
                 padding: '1rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                backgroundColor: 'var(--muted)',
                 borderRadius: 'var(--radius)',
                 border: '1px solid var(--border)',
                 display: 'flex',
@@ -511,8 +502,6 @@ export default function PinProfileModal({
                     fontSize: '0.75rem',
                     color: 'var(--muted-foreground)',
                     fontFamily: 'var(--font-body)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     marginBottom: '0.5rem'
                   }}>
                     Collection
@@ -526,14 +515,12 @@ export default function PinProfileModal({
                 </div>
                 <div style={{
                   padding: '0.25rem 0.5rem',
-                  backgroundColor: pinData.collection_is_public ? 'rgba(34, 197, 94, 0.2)' : 'rgba(156, 163, 175, 0.2)',
-                  color: pinData.collection_is_public ? '#22c55e' : '#9ca3af',
+                  backgroundColor: pinData.collection_is_public ? 'var(--success-subtle)' : 'var(--muted)',
+                  color: pinData.collection_is_public ? 'var(--success)' : 'var(--muted-foreground)',
                   borderRadius: 'var(--radius)',
                   fontSize: '0.625rem',
                   fontFamily: 'var(--font-body)',
                   fontWeight: '700',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
                 }}>
                   {pinData.collection_is_public ? 'Public' : 'Private'}
                 </div>
@@ -543,7 +530,7 @@ export default function PinProfileModal({
               {(pinData as any).editorial_summary && (
                 <div style={{
                   padding: '1rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  backgroundColor: 'var(--muted)',
                   borderRadius: 'var(--radius)',
                   border: '1px solid var(--border)'
                 }}>
@@ -551,8 +538,6 @@ export default function PinProfileModal({
                     fontSize: '0.75rem',
                     color: 'var(--muted-foreground)',
                     fontFamily: 'var(--font-body)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     marginBottom: '0.5rem'
                   }}>
                     About
@@ -572,7 +557,7 @@ export default function PinProfileModal({
               {pinData.description && (
                 <div style={{
                   padding: '1rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  backgroundColor: 'var(--muted)',
                   borderRadius: 'var(--radius)',
                   border: '1px solid var(--border)'
                 }}>
@@ -580,8 +565,6 @@ export default function PinProfileModal({
                     fontSize: '0.75rem',
                     color: 'var(--muted-foreground)',
                     fontFamily: 'var(--font-body)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     marginBottom: '0.5rem'
                   }}>
                     Notes
@@ -600,7 +583,7 @@ export default function PinProfileModal({
               {(pinData as any).business_status && (
                 <div style={{
                   padding: '1rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  backgroundColor: 'var(--muted)',
                   borderRadius: 'var(--radius)',
                   border: '1px solid var(--border)'
                 }}>
@@ -608,8 +591,6 @@ export default function PinProfileModal({
                     fontSize: '0.75rem',
                     color: 'var(--muted-foreground)',
                     fontFamily: 'var(--font-body)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     marginBottom: '0.5rem'
                   }}>
                     Business Status
@@ -618,8 +599,6 @@ export default function PinProfileModal({
                     fontSize: '0.875rem',
                     fontWeight: '700',
                     color: getBusinessStatusDisplay((pinData as any).business_status).color,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em'
                   }}>
                     ● {getBusinessStatusDisplay((pinData as any).business_status).text}
                   </div>
@@ -630,7 +609,7 @@ export default function PinProfileModal({
               {(pinData as any).rating && (
                 <div style={{
                   padding: '1rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  backgroundColor: 'var(--muted)',
                   borderRadius: 'var(--radius)',
                   border: '1px solid var(--border)'
                 }}>
@@ -638,8 +617,6 @@ export default function PinProfileModal({
                     fontSize: '0.75rem',
                     color: 'var(--muted-foreground)',
                     fontFamily: 'var(--font-body)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     marginBottom: '0.5rem'
                   }}>
                     Rating
@@ -647,7 +624,7 @@ export default function PinProfileModal({
                   <div style={{
                     fontSize: '1.25rem',
                     fontWeight: '700',
-                    color: '#f59e0b',
+                    color: 'var(--warning)',
                     marginBottom: '0.25rem'
                   }}>
                     {formatRating((pinData as any).rating)}
@@ -667,7 +644,7 @@ export default function PinProfileModal({
               {((pinData as any).phone_number || (pinData as any).website) && (
                 <div style={{
                   padding: '1rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  backgroundColor: 'var(--muted)',
                   borderRadius: 'var(--radius)',
                   border: '1px solid var(--border)'
                 }}>
@@ -675,8 +652,6 @@ export default function PinProfileModal({
                     fontSize: '0.75rem',
                     color: 'var(--muted-foreground)',
                     fontFamily: 'var(--font-body)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     marginBottom: '0.75rem'
                   }}>
                     Contact
@@ -694,20 +669,20 @@ export default function PinProfileModal({
                           alignItems: 'center',
                           gap: '0.5rem',
                           padding: '0.75rem',
-                          backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                          border: '2px solid #22c55e',
+                          backgroundColor: 'var(--success-subtle)',
+                          border: '2px solid var(--success)',
                           borderRadius: 'var(--radius)',
-                          color: '#22c55e',
+                          color: 'var(--success)',
                           textDecoration: 'none',
                           fontSize: '0.875rem',
                           fontWeight: '600',
                           transition: 'var(--transition)'
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = 'rgba(34, 197, 94, 0.2)'
+                          e.currentTarget.style.backgroundColor = 'var(--success-subtle)'
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = 'rgba(34, 197, 94, 0.1)'
+                          e.currentTarget.style.backgroundColor = 'var(--success-subtle)'
                         }}
                       >
                         <Phone size={16} /> {(pinData as any).phone_number}
@@ -723,10 +698,10 @@ export default function PinProfileModal({
                           alignItems: 'center',
                           gap: '0.5rem',
                           padding: '0.75rem',
-                          backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                          border: '2px solid #3b82f6',
+                          backgroundColor: 'var(--accent-subtle)',
+                          border: '2px solid var(--accent)',
                           borderRadius: 'var(--radius)',
-                          color: '#3b82f6',
+                          color: 'var(--accent)',
                           textDecoration: 'none',
                           fontSize: '0.875rem',
                           fontWeight: '600',
@@ -736,10 +711,10 @@ export default function PinProfileModal({
                           whiteSpace: 'nowrap'
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = 'rgba(59, 130, 246, 0.2)'
+                          e.currentTarget.style.backgroundColor = 'var(--accent-subtle)'
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = 'rgba(59, 130, 246, 0.1)'
+                          e.currentTarget.style.backgroundColor = 'var(--accent-subtle)'
                         }}
                       >
                         <Globe size={16} /> Visit Website
@@ -753,7 +728,7 @@ export default function PinProfileModal({
               {(pinData as any).price_level !== null && (pinData as any).price_level !== undefined && (
                 <div style={{
                   padding: '1rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                  backgroundColor: 'var(--muted)',
                   borderRadius: 'var(--radius)',
                   border: '1px solid var(--border)'
                 }}>
@@ -761,8 +736,6 @@ export default function PinProfileModal({
                     fontSize: '0.75rem',
                     color: 'var(--muted-foreground)',
                     fontFamily: 'var(--font-body)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
                     marginBottom: '0.5rem'
                   }}>
                     Price Level
@@ -770,7 +743,7 @@ export default function PinProfileModal({
                   <div style={{
                     fontSize: '1.25rem',
                     fontWeight: '700',
-                    color: '#22c55e'
+                    color: 'var(--success)'
                   }}>
                     {formatPriceLevel((pinData as any).price_level)}
                   </div>
@@ -780,7 +753,7 @@ export default function PinProfileModal({
               {/* Metadata Card */}
               <div style={{
                 padding: '1rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                backgroundColor: 'var(--muted)',
                 borderRadius: 'var(--radius)',
                 border: '1px solid var(--border)'
               }}>
@@ -788,8 +761,6 @@ export default function PinProfileModal({
                   fontSize: '0.75rem',
                   color: 'var(--muted-foreground)',
                   fontFamily: 'var(--font-body)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
                 }}>
                   Created: {formatDate(pinData.created_at)}
                 </div>
@@ -806,8 +777,6 @@ export default function PinProfileModal({
                   fontSize: '0.75rem',
                   color: 'var(--muted-foreground)',
                   fontFamily: 'var(--font-body)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em',
                   marginBottom: '0.75rem'
                 }}>
                   All Images ({images.length})
@@ -947,7 +916,7 @@ export default function PinProfileModal({
                     minWidth: '150px',
                     padding: '0.75rem 1.5rem',
                     backgroundColor: 'var(--accent)',
-                    color: 'white',
+                    color: 'var(--accent-foreground)',
                     border: '2px solid var(--accent)',
                     borderRadius: 'var(--radius)',
                     cursor: 'pointer',
@@ -962,7 +931,7 @@ export default function PinProfileModal({
                   }}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-2px)'
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(224, 92, 58, 0.3)'
+                    e.currentTarget.style.boxShadow = '0 4px 12px var(--accent-subtle)'
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.transform = 'translateY(0)'
@@ -986,9 +955,9 @@ export default function PinProfileModal({
           transform: 'translateX(-50%)',
           padding: '1rem 2rem',
           backgroundColor: 'var(--accent)',
-          color: 'white',
+          color: 'var(--accent-foreground)',
           borderRadius: 'var(--radius-lg)',
-          boxShadow: '0 10px 25px rgba(0, 0, 0, 0.3)',
+          boxShadow: 'var(--shadow-xl)',
           fontSize: '0.875rem',
           fontFamily: 'var(--font-body)',
           fontWeight: '700',

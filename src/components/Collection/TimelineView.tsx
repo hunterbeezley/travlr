@@ -97,7 +97,7 @@ export default function TimelineView({
         </div>
         <h3 style={{
           fontSize: '1.25rem',
-          fontWeight: '600',
+          fontWeight: 500,
           color: 'var(--foreground)',
           marginBottom: '0.5rem'
         }}>
@@ -158,7 +158,7 @@ export default function TimelineView({
     <div style={{ width: '100%' }}>
       <h2 style={{
         fontSize: '1.5rem',
-        fontWeight: '700',
+        fontWeight: 500,
         color: 'var(--foreground)',
         marginBottom: '1.5rem',
         fontFamily: 'var(--font-display)'
@@ -316,7 +316,7 @@ export default function TimelineView({
                             <CategoryIcon size={16} color="var(--muted-foreground)" />
                             <h3 style={{
                               fontSize: '0.875rem',
-                              fontWeight: '600',
+                              fontWeight: 500,
                               color: 'var(--foreground)',
                               margin: 0,
                               fontFamily: 'var(--font-display)',
@@ -372,7 +372,7 @@ export default function TimelineView({
         <div style={{ marginTop: '2rem' }}>
           <h3 style={{
             fontSize: '1.25rem',
-            fontWeight: '600',
+            fontWeight: 500,
             color: 'var(--foreground)',
             marginBottom: '1rem',
             fontFamily: 'var(--font-display)'
@@ -440,7 +440,7 @@ export default function TimelineView({
                       <CategoryIcon size={16} color="var(--muted-foreground)" />
                       <h3 style={{
                         fontSize: '0.875rem',
-                        fontWeight: '600',
+                        fontWeight: 500,
                         color: 'var(--foreground)',
                         margin: 0,
                         fontFamily: 'var(--font-display)',

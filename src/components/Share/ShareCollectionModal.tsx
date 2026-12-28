@@ -109,7 +109,7 @@ export default function ShareCollectionModal({
           }}>
             <h2 style={{
               fontSize: '1.25rem',
-              fontWeight: '700',
+              fontWeight: 500,
               margin: 0,
               fontFamily: 'var(--font-display)'
             }}>
@@ -167,8 +167,8 @@ export default function ShareCollectionModal({
                   onClick={handleCopyLink}
                   style={{
                     padding: '0.75rem 1.5rem',
-                    background: copied ? '#10b981' : 'var(--accent)',
-                    color: 'white',
+                    background: copied ? 'var(--success)' : 'var(--accent)',
+                    color: 'var(--accent-foreground)',
                     border: 'none',
                     borderRadius: 'var(--radius)',
                     cursor: 'pointer',

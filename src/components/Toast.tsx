@@ -28,28 +28,28 @@ export default function Toast({
   // Variant configurations
   const variantConfig = {
     success: {
-      background: 'rgba(34, 197, 94, 0.15)',
-      borderColor: 'rgb(34, 197, 94)',
-      icon: <Check size={20} strokeWidth={2.5} style={{ color: 'rgb(34, 197, 94)' }} />,
-      iconBg: 'rgba(34, 197, 94, 0.2)'
+      background: 'var(--success-subtle)',
+      borderColor: 'var(--success)',
+      icon: <Check size={20} strokeWidth={2.5} style={{ color: 'var(--success)' }} />,
+      iconBg: 'var(--success-subtle)'
     },
     error: {
-      background: 'rgba(239, 68, 68, 0.15)',
-      borderColor: 'rgb(239, 68, 68)',
-      icon: <X size={20} strokeWidth={2.5} style={{ color: 'rgb(239, 68, 68)' }} />,
-      iconBg: 'rgba(239, 68, 68, 0.2)'
+      background: 'var(--destructive-subtle)',
+      borderColor: 'var(--destructive)',
+      icon: <X size={20} strokeWidth={2.5} style={{ color: 'var(--destructive)' }} />,
+      iconBg: 'var(--destructive-subtle)'
     },
     warning: {
-      background: 'rgba(251, 191, 36, 0.15)',
-      borderColor: 'rgb(251, 191, 36)',
-      icon: <AlertCircle size={20} strokeWidth={2.5} style={{ color: 'rgb(251, 191, 36)' }} />,
-      iconBg: 'rgba(251, 191, 36, 0.2)'
+      background: 'var(--muted)',
+      borderColor: 'var(--warning)',
+      icon: <AlertCircle size={20} strokeWidth={2.5} style={{ color: 'var(--warning)' }} />,
+      iconBg: 'transparent'
     },
     info: {
-      background: 'rgba(59, 130, 246, 0.15)',
-      borderColor: 'rgb(59, 130, 246)',
-      icon: <Info size={20} strokeWidth={2.5} style={{ color: 'rgb(59, 130, 246)' }} />,
-      iconBg: 'rgba(59, 130, 246, 0.2)'
+      background: 'var(--accent-subtle)',
+      borderColor: 'var(--accent)',
+      icon: <Info size={20} strokeWidth={2.5} style={{ color: 'var(--accent)' }} />,
+      iconBg: 'var(--accent-subtle)'
     },
     default: {
       background: 'var(--accent)',
@@ -72,13 +72,11 @@ export default function Toast({
         left: '50%',
         transform: 'translateX(-50%)',
         background: config.background,
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
         border: `1px solid ${config.borderColor}`,
         color: 'var(--foreground)',
         padding: '1rem 1.5rem',
         borderRadius: 'var(--radius-lg)',
-        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
+        boxShadow: 'var(--shadow-xl)',
         zIndex: 9999,
         animation: 'toastSlideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
         fontFamily: 'var(--font-body)',

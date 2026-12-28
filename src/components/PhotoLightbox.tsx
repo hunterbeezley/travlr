@@ -307,7 +307,7 @@ export default function PhotoLightbox({
             maxHeight: '100%',
             objectFit: 'contain',
             borderRadius: 'var(--radius-lg)',
-            boxShadow: '0 20px 60px rgba(0, 0, 0, 0.5)',
+            boxShadow: 'var(--shadow-xl)',
             opacity: imageLoading ? 0 : 1,
             transition: 'opacity 0.3s ease'
           }}

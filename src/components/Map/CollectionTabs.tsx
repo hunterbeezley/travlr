@@ -39,8 +39,8 @@ export default function CollectionTabs({
           style={{
             flex: 1,
             padding: buttonPadding,
-            background: activeTab === tab ? 'var(--accent)' : 'transparent',
-            color: activeTab === tab ? 'white' : 'var(--foreground)',
+            background: activeTab === tab ? 'var(--foreground)' : 'transparent',
+            color: activeTab === tab ? 'var(--background)' : 'var(--foreground)',
             border: 'none',
             borderRadius: 'var(--radius)',
             cursor: 'pointer',

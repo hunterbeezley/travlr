@@ -97,7 +97,7 @@ export default function ManualAddItemModal({
         <h2
           style={{
             fontSize: '1.5rem',
-            fontWeight: '700',
+            fontWeight: 500,
             marginBottom: '0.5rem',
             fontFamily: 'var(--font-display)'
           }}
@@ -190,7 +190,7 @@ export default function ManualAddItemModal({
                   style={{
                     padding: '0.625rem',
                     background: duration === mins.toString() ? 'var(--accent)' : 'var(--muted)',
-                    color: duration === mins.toString() ? 'white' : 'var(--foreground)',
+                    color: duration === mins.toString() ? 'var(--accent-foreground)' : 'var(--foreground)',
                     border: '1px solid var(--border)',
                     borderRadius: 'var(--radius)',
                     fontSize: '0.75rem',
@@ -266,7 +266,7 @@ export default function ManualAddItemModal({
                 flex: 1,
                 padding: '0.75rem',
                 background: !saving && title.trim() ? 'var(--accent)' : 'var(--muted)',
-                color: !saving && title.trim() ? 'white' : 'var(--muted-foreground)',
+                color: !saving && title.trim() ? 'var(--accent-foreground)' : 'var(--muted-foreground)',
                 border: '1px solid var(--border)',
                 borderRadius: 'var(--radius)',
                 cursor: saving || !title.trim() ? 'not-allowed' : 'pointer',

@@ -66,7 +66,7 @@ export default function CityBrowser({ onSelect, selected }: CityBrowserProps) {
     <div style={{ marginBottom: '2rem' }}>
       <h3 style={{
         fontSize: '1.125rem',
-        fontWeight: '700',
+        fontWeight: 500,
         fontFamily: 'var(--font-display)',
         marginBottom: '1rem',
         color: 'var(--foreground)'
@@ -85,10 +85,10 @@ export default function CityBrowser({ onSelect, selected }: CityBrowserProps) {
             onClick={() => onSelect(city.city)}
             style={{
               padding: '0.5rem 1rem',
-              background: selected === city.city ? 'var(--accent)' : 'var(--muted)',
-              color: selected === city.city ? 'white' : 'var(--foreground)',
+              background: selected === city.city ? 'var(--foreground)' : 'var(--muted)',
+              color: selected === city.city ? 'var(--background)' : 'var(--foreground)',
               border: '2px solid',
-              borderColor: selected === city.city ? 'var(--accent)' : 'var(--border)',
+              borderColor: selected === city.city ? 'var(--foreground)' : 'var(--border)',
               borderRadius: 'var(--radius)',
               cursor: 'pointer',
               fontSize: '0.875rem',

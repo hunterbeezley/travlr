@@ -1,14 +1,6 @@
 /* Base for the story pages. Kept apart from the main app's globals.css,
    whose overflow rules prevent the map from sticking while you scroll. */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#ffffff, #121314);
-  --ink: light-dark(#111213, #f3f3f1);
-  --soft: light-dark(#5c6064, #a9adb1);
-  --line: light-dark(#dfe1e3, #34373a);
-  --tint: light-dark(#f3f4f5, #1d1f21);
-  --blue: light-dark(#1746d1, #8fabff);
-  --on-blue: light-dark(#ffffff, #0c1433);
   --gutter: max(5vw, 20px);
 }
 

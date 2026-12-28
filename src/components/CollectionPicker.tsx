@@ -95,8 +95,8 @@ export default function CollectionPicker({ value, onChange }: CollectionPickerPr
           onClick={() => setCreatingNew(false)}
           style={{
             padding: '0.4rem 0.75rem',
-            background: !creatingNew ? 'var(--accent)' : 'var(--muted)',
-            color: !creatingNew ? 'white' : 'var(--foreground)',
+            background: !creatingNew ? 'var(--foreground)' : 'var(--muted)',
+            color: !creatingNew ? 'var(--background)' : 'var(--foreground)',
             border: 'none',
             borderRadius: 'var(--radius)',
             fontSize: '0.75rem',
@@ -112,8 +112,8 @@ export default function CollectionPicker({ value, onChange }: CollectionPickerPr
           onClick={() => setCreatingNew(true)}
           style={{
             padding: '0.4rem 0.75rem',
-            background: creatingNew ? 'var(--accent)' : 'var(--muted)',
-            color: creatingNew ? 'white' : 'var(--foreground)',
+            background: creatingNew ? 'var(--foreground)' : 'var(--muted)',
+            color: creatingNew ? 'var(--background)' : 'var(--foreground)',
             border: 'none',
             borderRadius: 'var(--radius)',
             fontSize: '0.75rem',
@@ -147,7 +147,7 @@ export default function CollectionPicker({ value, onChange }: CollectionPickerPr
                 borderRadius: 'var(--radius)',
                 border: '1px solid var(--border)',
                 background: value === col.id ? 'var(--accent)' : 'var(--card)',
-                color: value === col.id ? 'white' : 'var(--foreground)',
+                color: value === col.id ? 'var(--accent-foreground)' : 'var(--foreground)',
                 cursor: 'pointer',
               }}
             >
@@ -179,7 +179,7 @@ export default function CollectionPicker({ value, onChange }: CollectionPickerPr
             style={{
               padding: '0.6rem 1rem',
               background: 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               border: 'none',
               borderRadius: 'var(--radius)',
               fontSize: '0.75rem',

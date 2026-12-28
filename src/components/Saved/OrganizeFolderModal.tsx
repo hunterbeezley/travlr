@@ -69,7 +69,7 @@ export default function OrganizeFolderModal({
           }}>
             <h2 style={{
               fontSize: '1.25rem',
-              fontWeight: '700',
+              fontWeight: 500,
               margin: 0,
               fontFamily: 'var(--font-display)'
             }}>
@@ -113,10 +113,10 @@ export default function OrganizeFolderModal({
                       onClick={() => setSelectedFolder('Unsorted')}
                       style={{
                         padding: '0.75rem',
-                        background: selectedFolder === 'Unsorted' ? 'var(--accent)' : 'var(--muted)',
-                        color: selectedFolder === 'Unsorted' ? 'white' : 'var(--foreground)',
+                        background: selectedFolder === 'Unsorted' ? 'var(--foreground)' : 'var(--muted)',
+                        color: selectedFolder === 'Unsorted' ? 'var(--background)' : 'var(--foreground)',
                         border: '2px solid',
-                        borderColor: selectedFolder === 'Unsorted' ? 'var(--accent)' : 'var(--border)',
+                        borderColor: selectedFolder === 'Unsorted' ? 'var(--foreground)' : 'var(--border)',
                         borderRadius: 'var(--radius)',
                         cursor: 'pointer',
                         fontSize: '0.875rem',
@@ -140,10 +140,10 @@ export default function OrganizeFolderModal({
                         onClick={() => setSelectedFolder(folder)}
                         style={{
                           padding: '0.75rem',
-                          background: selectedFolder === folder ? 'var(--accent)' : 'var(--muted)',
-                          color: selectedFolder === folder ? 'white' : 'var(--foreground)',
+                          background: selectedFolder === folder ? 'var(--foreground)' : 'var(--muted)',
+                          color: selectedFolder === folder ? 'var(--background)' : 'var(--foreground)',
                           border: '2px solid',
-                          borderColor: selectedFolder === folder ? 'var(--accent)' : 'var(--border)',
+                          borderColor: selectedFolder === folder ? 'var(--foreground)' : 'var(--border)',
                           borderRadius: 'var(--radius)',
                           cursor: 'pointer',
                           fontSize: '0.875rem',
@@ -281,7 +281,7 @@ export default function OrganizeFolderModal({
                   background: (creatingNew && !newFolderName.trim()) ? 'var(--muted)' : 'var(--accent)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
-                  color: 'white',
+                  color: 'var(--accent-foreground)',
                   fontSize: '0.875rem',
                   fontWeight: '600',
                   cursor: (creatingNew && !newFolderName.trim()) ? 'not-allowed' : 'pointer',

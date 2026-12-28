@@ -96,7 +96,7 @@ export default function ForkPinModal({
       >
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-          <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>
+          <h2 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 500 }}>
             Add "{pinTitle}" to your collection
           </h2>
           <button
@@ -118,10 +118,10 @@ export default function ForkPinModal({
           <div
             style={{
               padding: '0.75rem',
-              background: 'rgba(239, 68, 68, 0.1)',
-              border: '1px solid #ef4444',
+              background: 'var(--destructive-subtle)',
+              border: '1px solid var(--destructive)',
               borderRadius: 'var(--radius)',
-              color: '#ef4444',
+              color: 'var(--destructive)',
               marginBottom: '1rem',
               fontSize: '0.875rem',
             }}
@@ -158,7 +158,7 @@ export default function ForkPinModal({
               flex: 1,
               padding: '0.75rem',
               background: loading || !selectedCollectionId ? 'var(--muted)' : 'var(--accent)',
-              color: 'white',
+              color: 'var(--accent-foreground)',
               border: 'none',
               borderRadius: 'var(--radius)',
               cursor: loading || !selectedCollectionId ? 'not-allowed' : 'pointer',

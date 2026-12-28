@@ -200,7 +200,7 @@ export default function SingleImageUpload({
                 disabled={disabled}
                 style={{
                   backgroundColor: 'var(--accent)',
-                  color: 'white',
+                  color: 'var(--accent-foreground)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   padding: '0.5rem',
@@ -229,7 +229,7 @@ export default function SingleImageUpload({
                 disabled={disabled}
                 style={{
                   backgroundColor: 'var(--destructive)',
-                  color: 'white',
+                  color: 'var(--destructive-foreground)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   padding: '0.5rem',
@@ -262,7 +262,7 @@ export default function SingleImageUpload({
           marginTop: '0.5rem',
           padding: '0.5rem',
           backgroundColor: '#fee2e2',
-          color: '#dc2626',
+          color: 'var(--destructive)',
           borderRadius: 'var(--radius)',
           fontSize: '0.875rem'
         }}>

@@ -96,7 +96,7 @@ export default function ProfilePageClient({ profile, collections, stats }: Profi
           )}
 
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h1 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 700, fontFamily: 'var(--font-display)' }}>
+            <h1 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 500, fontFamily: 'var(--font-display)' }}>
               {getDisplayName(profile)}
             </h1>
             {profile.full_name && profile.username && (
@@ -140,7 +140,7 @@ export default function ProfilePageClient({ profile, collections, stats }: Profi
             ['Following', stats.following_count]
           ].map(([label, value]) => (
             <div key={label as string}>
-              <div style={{ fontSize: '1.125rem', fontWeight: 700, fontFamily: 'var(--font-display)' }}>{value}</div>
+              <div style={{ fontSize: '1.125rem', fontWeight: 500, fontFamily: 'var(--font-display)' }}>{value}</div>
               <div style={{ fontSize: '0.75rem', color: 'var(--muted-foreground)' }}>{label}</div>
             </div>
           ))}

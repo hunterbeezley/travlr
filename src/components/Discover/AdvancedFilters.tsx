@@ -79,8 +79,8 @@ export default function AdvancedFilters({ onApplyFilters, onClearFilters }: Adva
         onClick={() => setShowFilters(!showFilters)}
         style={{
           padding: '0.75rem 1rem',
-          background: showFilters ? 'var(--accent)' : 'var(--muted)',
-          color: showFilters ? 'white' : 'var(--foreground)',
+          background: showFilters ? 'var(--foreground)' : 'var(--muted)',
+          color: showFilters ? 'var(--background)' : 'var(--foreground)',
           border: '1px solid var(--border)',
           borderRadius: 'var(--radius)',
           cursor: 'pointer',
@@ -139,7 +139,7 @@ export default function AdvancedFilters({ onApplyFilters, onClearFilters }: Adva
           }}>
             <h2 style={{
               fontSize: '1.25rem',
-              fontWeight: '700',
+              fontWeight: 500,
               fontFamily: 'var(--font-display)',
               marginBottom: '1.5rem'
             }}>
@@ -394,7 +394,7 @@ export default function AdvancedFilters({ onApplyFilters, onClearFilters }: Adva
                   flex: 1,
                   padding: '0.75rem',
                   background: 'var(--accent)',
-                  color: 'white',
+                  color: 'var(--accent-foreground)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
                   cursor: 'pointer',

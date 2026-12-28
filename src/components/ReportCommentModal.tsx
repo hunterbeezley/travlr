@@ -95,7 +95,7 @@ export default function ReportCommentModal({
           }}>
             <h2 style={{
               fontSize: '1.25rem',
-              fontWeight: '700',
+              fontWeight: 500,
               margin: 0,
               fontFamily: 'var(--font-display)'
             }}>
@@ -205,10 +205,10 @@ export default function ReportCommentModal({
             {error && (
               <div style={{
                 padding: '0.75rem',
-                background: 'rgba(239, 68, 68, 0.1)',
-                border: '1px solid #ef4444',
+                background: 'var(--destructive-subtle)',
+                border: '1px solid var(--destructive)',
                 borderRadius: 'var(--radius)',
-                color: '#ef4444',
+                color: 'var(--destructive)',
                 fontSize: '0.875rem',
                 marginBottom: '1rem'
               }}>
@@ -249,7 +249,7 @@ export default function ReportCommentModal({
                   background: submitting ? 'var(--muted)' : 'var(--destructive)',
                   border: 'none',
                   borderRadius: 'var(--radius)',
-                  color: 'white',
+                  color: 'var(--destructive-foreground)',
                   fontSize: '0.875rem',
                   fontWeight: '600',
                   cursor: submitting ? 'not-allowed' : 'pointer',

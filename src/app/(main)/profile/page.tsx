@@ -407,7 +407,7 @@ export default function ProfilePage() {
 
       {/* Main Profile Content */}
       <main style={{
-        paddingTop: '5rem',
+        paddingTop: '2.5rem',
         minHeight: '100vh',
         background: 'var(--background)'
       }}>
@@ -525,7 +525,7 @@ export default function ProfilePage() {
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <h1 style={{
                       fontSize: '2rem',
-                      fontWeight: '700',
+                      fontWeight: 500,
                       margin: 0,
                       marginBottom: '0.5rem',
                       wordBreak: 'break-word',
@@ -551,7 +551,7 @@ export default function ProfilePage() {
                       style={{
                         padding: '0.625rem 1.25rem',
                         background: 'var(--accent)',
-                        color: 'white',
+                        color: 'var(--accent-foreground)',
                         border: 'none',
                         borderRadius: 'var(--radius-pill)',
                         cursor: 'pointer',
@@ -590,7 +590,7 @@ export default function ProfilePage() {
                       }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.background = 'var(--destructive)'
-                        e.currentTarget.style.color = 'white'
+                        e.currentTarget.style.color = 'var(--destructive-foreground)'
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.background = 'var(--muted)'
@@ -659,7 +659,7 @@ export default function ProfilePage() {
                       <div style={{
                         padding: '0.75rem',
                         background: 'var(--destructive)',
-                        color: 'white',
+                        color: 'var(--destructive-foreground)',
                         borderRadius: 'var(--radius)',
                         marginBottom: '1rem',
                         fontSize: '0.875rem'
@@ -833,7 +833,7 @@ export default function ProfilePage() {
                         style={{
                           padding: '0.75rem 1.5rem',
                           background: updateLoading ? 'var(--muted)' : 'var(--accent)',
-                          color: 'white',
+                          color: 'var(--accent-foreground)',
                           border: 'none',
                           borderRadius: 'var(--radius)',
                           cursor: updateLoading ? 'not-allowed' : 'pointer',
@@ -998,7 +998,7 @@ export default function ProfilePage() {
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                   <Folder size={22} strokeWidth={2} color="var(--accent)" />
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: '600', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 500, margin: 0 }}>
                     My Collections
                   </h3>
                   <span style={{
@@ -1018,7 +1018,7 @@ export default function ProfilePage() {
                   style={{
                     padding: '0.625rem 1rem',
                     background: 'var(--accent)',
-                    color: 'white',
+                    color: 'var(--accent-foreground)',
                     border: 'none',
                     borderRadius: 'var(--radius-pill)',
                     cursor: 'pointer',
@@ -1142,8 +1142,8 @@ export default function ProfilePage() {
                             {collection.is_public && (
                               <span style={{
                                 fontSize: '0.75rem',
-                                background: 'rgba(34, 197, 94, 0.1)',
-                                color: '#22c55e',
+                                background: 'var(--success-subtle)',
+                                color: 'var(--success)',
                                 padding: '0.125rem 0.375rem',
                                 borderRadius: 'var(--radius)',
                                 fontWeight: '500'
@@ -1181,7 +1181,7 @@ export default function ProfilePage() {
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '0.25rem',
-                                color: collection.net_score > 0 ? '#22c55e' : '#ef4444',
+                                color: collection.net_score > 0 ? 'var(--success)' : 'var(--destructive)',
                                 fontWeight: '600'
                               }}>
                                 {collection.net_score > 0 ? <ThumbsUp size={12} strokeWidth={2} /> : <ThumbsDown size={12} strokeWidth={2} />} {collection.net_score > 0 ? '+' : ''}{collection.net_score}
@@ -1215,7 +1215,7 @@ export default function ProfilePage() {
                 marginBottom: '1.5rem'
               }}>
                 <MapPin size={22} strokeWidth={2} color="var(--accent)" />
-                <h3 style={{ fontSize: '1.25rem', fontWeight: '600', margin: 0 }}>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 500, margin: 0 }}>
                   My Pins
                 </h3>
                 <span style={{
@@ -1262,7 +1262,7 @@ export default function ProfilePage() {
                     style={{
                       padding: '0.75rem 1.5rem',
                       background: 'var(--accent)',
-                      color: 'white',
+                      color: 'var(--accent-foreground)',
                       border: 'none',
                       borderRadius: 'var(--radius)',
                       cursor: 'pointer',
@@ -1411,7 +1411,6 @@ export default function ProfilePage() {
           right: 0,
           bottom: 0,
           background: 'rgba(0, 0, 0, 0.6)',
-          backdropFilter: 'blur(4px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -1428,7 +1427,7 @@ export default function ProfilePage() {
           }}>
             <h3 style={{
               fontSize: '1.25rem',
-              fontWeight: '700',
+              fontWeight: 500,
               marginBottom: '1.5rem'
             }}>
               Create New Collection

@@ -53,7 +53,7 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
         border: '1px solid var(--border)'
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = collection.color || 'var(--color-terracotta-muted)'
+        e.currentTarget.style.borderColor = collection.color || 'var(--accent)'
         e.currentTarget.style.transform = 'translateY(-2px)'
       }}
       onMouseLeave={(e) => {
@@ -100,7 +100,7 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
             style={{
               width: '100%',
               height: '100%',
-              background: 'var(--color-terracotta-subtle)',
+              background: 'var(--accent-subtle)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -117,8 +117,8 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
             left: 0,
             width: '30px',
             height: '30px',
-            borderTop: '2px solid var(--color-terracotta-muted)',
-            borderLeft: '2px solid var(--color-terracotta-muted)',
+            borderTop: '2px solid var(--accent)',
+            borderLeft: '2px solid var(--accent)',
             zIndex: 10
           }}
         />
@@ -129,8 +129,8 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
             right: 0,
             width: '30px',
             height: '30px',
-            borderBottom: '2px solid var(--color-terracotta-muted)',
-            borderRight: '2px solid var(--color-terracotta-muted)',
+            borderBottom: '2px solid var(--accent)',
+            borderRight: '2px solid var(--accent)',
             zIndex: 10
           }}
         />
@@ -201,7 +201,7 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
           <h3
             style={{
               fontSize: '0.9375rem',
-              fontWeight: '600',
+              fontWeight: 500,
               color: 'var(--foreground)',
               margin: 0,
               fontFamily: 'var(--font-display)',
@@ -228,7 +228,7 @@ export default function BentoFeedCard({ activity, currentUserId }: BentoFeedCard
           }}
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <Heart size={12} color="#EF4444" fill="#EF4444" />
+            <Heart size={12} color="var(--destructive)" fill="var(--destructive)" />
             <strong style={{ color: 'var(--foreground)', fontWeight: 600 }}>
               {collection.stats?.likes_count || 0}
             </strong>

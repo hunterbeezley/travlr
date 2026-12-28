@@ -112,7 +112,7 @@ export default function CityFeed({ userId }: CityFeedProps) {
         </div>
         <h3 style={{
           fontSize: '1.25rem',
-          fontWeight: '700',
+          fontWeight: 500,
           marginBottom: '0.5rem',
           fontFamily: 'var(--font-body)'
         }}>
@@ -146,7 +146,7 @@ export default function CityFeed({ userId }: CityFeedProps) {
         {/* Title */}
         <h2 style={{
           fontSize: '1.25rem',
-          fontWeight: '700',
+          fontWeight: 500,
           marginBottom: '1rem',
           fontFamily: 'var(--font-body)',
           display: 'flex',
@@ -229,7 +229,7 @@ export default function CityFeed({ userId }: CityFeedProps) {
             padding: '0.5rem 0.75rem',
             border: '2px solid var(--border)',
             borderRadius: 'var(--radius)',
-            background: friendsOnly ? 'rgba(99, 102, 241, 0.1)' : 'var(--background)',
+            background: friendsOnly ? 'var(--accent-subtle)' : 'var(--background)',
             cursor: 'pointer',
             fontSize: '0.75rem',
             fontFamily: 'var(--font-body)',
@@ -283,7 +283,7 @@ export default function CityFeed({ userId }: CityFeedProps) {
             </div>
             <h3 style={{
               fontSize: '1rem',
-              fontWeight: '700',
+              fontWeight: 500,
               marginBottom: '0.5rem',
               fontFamily: 'var(--font-body)'
             }}>
@@ -362,7 +362,7 @@ export default function CityFeed({ userId }: CityFeedProps) {
                   {/* Title */}
                   <h3 style={{
                     fontSize: '0.875rem',
-                    fontWeight: '700',
+                    fontWeight: 500,
                     marginBottom: '0.5rem',
                     fontFamily: 'var(--font-body)',
                     overflow: 'hidden',
@@ -403,7 +403,7 @@ export default function CityFeed({ userId }: CityFeedProps) {
                         justifyContent: 'center',
                         fontSize: '0.625rem',
                         fontWeight: '700',
-                        color: 'white'
+                        color: 'var(--accent-foreground)'
                       }}>
                         {collection.username[0]?.toUpperCase() || 'U'}
                       </div>
@@ -435,7 +435,7 @@ export default function CityFeed({ userId }: CityFeedProps) {
                     </div>
                     {collection.net_score !== 0 && (
                       <div style={{
-                        color: collection.net_score > 0 ? '#22c55e' : '#ef4444',
+                        color: collection.net_score > 0 ? 'var(--success)' : 'var(--destructive)',
                         fontWeight: '700'
                       }}>
                         {collection.net_score > 0 ? '+' : ''}{collection.net_score}
