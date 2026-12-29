@@ -7,9 +7,11 @@ import styles from './City.module.css'
 interface StoryTileProps {
   story: CityStory
   isLead: boolean
+  /** Off on the author's own page */
+  showAuthor?: boolean
 }
 
-export default function StoryTile({ story, isLead }: StoryTileProps) {
+export default function StoryTile({ story, isLead, showAuthor = true }: StoryTileProps) {
   const places = story.places.map(place => place.name).join(', ')
 
   return (
@@ -31,7 +33,7 @@ export default function StoryTile({ story, isLead }: StoryTileProps) {
       <div className={styles.tileText}>
         <h2>{story.title}</h2>
         {story.intro && <p className={styles.intro}>{story.intro}</p>}
-        <p className={styles.soft}>By {story.authorName}</p>
+        {showAuthor && <p className={styles.soft}>By {story.authorName}</p>}
         {places && <p className={styles.places}>{places}</p>}
       </div>
     </Link>

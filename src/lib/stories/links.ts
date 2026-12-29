@@ -21,8 +21,13 @@ export function getMapsUrl(target: MapsTarget, city: string): string | null {
   return `https://www.google.com/maps/search/?${params.toString()}`
 }
 
+/** A writer's page, with all their published stories */
+export function getCreatorPath(username: string): string {
+  return `/s/${encodeURIComponent(username)}`
+}
+
 export function getStoryPath(username: string, slug: string): string {
-  return `/s/${encodeURIComponent(username)}/${slug}`
+  return `${getCreatorPath(username)}/${slug}`
 }
 
 /** Link to one place within a story */

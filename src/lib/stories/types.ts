@@ -25,6 +25,7 @@ export interface StoryAuthor {
   username: string
   name: string
   bio: string | null
+  avatarUrl: string | null
 }
 
 export interface StoryCredit {

@@ -29,7 +29,6 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
 
   const path = getStoryPath(story.author.username, story.slug)
   const description = story.intro || `${story.author.name}'s places in ${story.city}`
-  const images = story.cover ? [{ url: story.cover.src, alt: story.cover.alt }] : ['/og-image.png']
 
   return {
     title: `${story.title} | Travlr`,
@@ -42,9 +41,8 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
       title: story.title,
       description,
       url: path,
-      images,
     },
-    twitter: { card: 'summary_large_image', title: story.title, description, images },
+    twitter: { card: 'summary_large_image', title: story.title, description },
   }
 }
 

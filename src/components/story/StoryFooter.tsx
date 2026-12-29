@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { getCityPath } from '@/lib/stories/links'
+import { getCityPath, getCreatorPath } from '@/lib/stories/links'
 import type { Story } from '@/lib/stories/types'
 import SaveButton from './saved/SaveButton'
 import styles from './Story.module.css'
@@ -14,6 +14,11 @@ export default function StoryFooter({ story }: { story: Story }) {
       <div className={styles.actions}>
         {!story.sample && <SaveButton storyId={story.id} title={story.title} />}
         {cityPath && <Link className={styles.button} href={cityPath}>More {story.city} stories</Link>}
+        {!story.sample && (
+          <Link className={styles.button} href={getCreatorPath(story.author.username)}>
+            More by {story.author.name}
+          </Link>
+        )}
         <Link className={styles.button} href="/write">Write your own</Link>
       </div>
       {story.sample && (

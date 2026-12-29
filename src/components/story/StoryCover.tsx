@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { getCityPath } from '@/lib/stories/links'
+import { getCityPath, getCreatorPath } from '@/lib/stories/links'
 import type { Story } from '@/lib/stories/types'
 import SaveButton from './saved/SaveButton'
 import ShareButton from './ShareButton'
@@ -21,11 +21,19 @@ export default function StoryCover({ story }: { story: Story }) {
         <h1>{story.title}</h1>
         {story.intro && <p className={styles.reading}>{story.intro}</p>}
         <div className={styles.byline}>
-          <span className={styles.avatar} aria-hidden="true">
-            {author.name.charAt(0).toUpperCase()}
-          </span>
+          {author.avatarUrl ? (
+            <Image className={styles.avatar} src={author.avatarUrl} alt="" width={42} height={42} />
+          ) : (
+            <span className={styles.avatar} aria-hidden="true">
+              {author.name.charAt(0).toUpperCase()}
+            </span>
+          )}
           <div>
-            <strong>{author.name}</strong>
+            {story.sample ? (
+              <strong>{author.name}</strong>
+            ) : (
+              <Link className={styles.author} href={getCreatorPath(author.username)}>{author.name}</Link>
+            )}
             {author.bio && <p className={styles.small}>{author.bio}</p>}
           </div>
         </div>

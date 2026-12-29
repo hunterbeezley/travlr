@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/lib/siteUrl";
 import { fontVariables } from "@/styles/fonts";
 import "@/styles/theme.css";
 import "./globals.css";
@@ -7,6 +8,7 @@ import PWARegister from "@/components/PWARegister";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 
 export const metadata: Metadata = {
+  metadataBase: SITE_URL,
   title: "Travlr - Places from locals",
   description: "Find places through stories by people who know the city.",
   applicationName: "Travlr",
@@ -44,24 +46,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://travlr.app",
     siteName: "Travlr",
     title: "Travlr - Places from locals",
     description: "Find places through stories by people who know the city.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Travlr",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Travlr - Places from locals",
     description: "Find places through stories by people who know the city.",
-    images: ["/og-image.png"],
   },
 };
 

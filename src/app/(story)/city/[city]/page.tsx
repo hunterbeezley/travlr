@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     title: `${title} | Travlr`,
     description,
     alternates: { canonical: path },
-    openGraph: { type: 'website', siteName: 'Travlr', title, description, url: path, images: ['/og-image.png'] },
-    twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
+    openGraph: { type: 'website', siteName: 'Travlr', title, description, url: path },
+    twitter: { card: 'summary_large_image', title, description },
   }
 }
 

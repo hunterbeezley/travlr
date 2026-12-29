@@ -1,17 +1,11 @@
 import type { Metadata, Viewport } from 'next'
+import { SITE_URL } from '@/lib/siteUrl'
 import { fontVariables } from '@/styles/fonts'
 import '@/styles/theme.css'
 import './story-base.css'
 
-// Preview deployments link to themselves, so shared previews can be checked
-// before release. Production uses its public domain.
-const host =
-  process.env.VERCEL_ENV === 'production'
-    ? process.env.VERCEL_PROJECT_PRODUCTION_URL
-    : process.env.VERCEL_URL
-
 export const metadata: Metadata = {
-  metadataBase: new URL(host ? `https://${host}` : 'http://localhost:3000'),
+  metadataBase: SITE_URL,
   applicationName: 'Travlr',
   icons: { icon: '/icons/icon-192.png', apple: '/icons/icon-192.png' },
 }

@@ -1,14 +1,14 @@
 import 'server-only'
 import { cache } from 'react'
 import { getPlaceCoordinates } from './coordinates'
-import { toImage } from './images'
+import { getAvatarUrl, toImage } from './images'
 import { createPublicClient } from './publicClient'
 import { SAMPLE_STORY } from './sample'
 import type { Story, StoryChapter } from './types'
 
 const STORY_COLUMNS = `
   id, slug, title, intro, city, cover_image_path, cover_image_alt,
-  author:users!stories_user_id_fkey!inner(username, full_name, bio),
+  author:users!stories_user_id_fkey!inner(username, full_name, bio, profile_image),
   chapters:story_chapters(
     id, sort_order, place_name, neighborhood, body, what_to_get, best_time,
     google_place_id, latitude, longitude,
@@ -45,7 +45,7 @@ interface StoryRow {
   city: string
   cover_image_path: string | null
   cover_image_alt: string
-  author: { username: string; full_name: string | null; bio: string | null }
+  author: { username: string; full_name: string | null; bio: string | null; profile_image: string | null }
   chapters: ChapterRow[]
 }
 
@@ -114,6 +114,7 @@ export const getPublishedStory = cache(
         username: data.author.username,
         name: data.author.full_name || data.author.username,
         bio: data.author.bio,
+        avatarUrl: getAvatarUrl(data.author.profile_image),
       },
       chapters: await Promise.all([...data.chapters].sort(bySortOrder).map(toChapter)),
     }
