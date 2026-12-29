@@ -22,3 +22,18 @@ export async function getCityStories(
   if (error) throw new Error(`Failed to load city stories: ${error.message}`)
   return data.map(toCityStory)
 }
+
+/** One published story, with the photo and places its share card needs */
+export async function getStoryCard(username: string, slug: string) {
+  const { data, error } = await createPublicClient()
+    .from('stories')
+    .select(`city, ${CITY_STORY_COLUMNS}`)
+    .eq('status', 'published')
+    .eq('slug', slug)
+    .eq('author.username', username)
+    .limit(1)
+    .maybeSingle<CityStoryRow & { city: string }>()
+
+  if (error) throw new Error(`Failed to load story card: ${error.message}`)
+  return data && { ...toCityStory(data), city: data.city }
+}

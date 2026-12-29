@@ -50,6 +50,30 @@
   font-size: 18px;
 }
 
+/* A writer's page */
+.creator {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-block: 16px;
+}
+
+.creator img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.creator h1 {
+  font-size: clamp(40px, 10vw, 72px);
+  overflow-wrap: anywhere;
+}
+
+.creator p {
+  max-width: 50ch;
+  color: var(--soft);
+  font-size: 18px;
+}
+
 /* Stays in reach while scrolling a long list */
 .search {
   position: sticky;

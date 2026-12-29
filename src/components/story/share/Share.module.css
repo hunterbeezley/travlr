@@ -1,0 +1,160 @@
+.dialog {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.content {
+  display: grid;
+  gap: 18px;
+  padding: 18px 20px 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h2 {
+  font-size: 28px;
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 15px/1.4 var(--font-sans), system-ui, sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.picture {
+  display: grid;
+  gap: 12px;
+}
+
+.picture p {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.picture .status {
+  color: var(--ink);
+}
+
+.status:empty {
+  display: none;
+}
+
+.shapes {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shapes legend {
+  float: left;
+  margin-right: auto;
+  padding: 0;
+  font-weight: 600;
+}
+
+.shapes label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shapes label:has(:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.shapes label:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.shapes input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  height: min(44dvh, 420px);
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--tint);
+}
+
+.preview img {
+  display: block;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.primary,
+.secondary {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid var(--blue);
+  border-radius: 99px;
+  background: var(--blue);
+  color: var(--on-blue);
+  font: 600 16px/1.4 var(--font-sans), system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.secondary {
+  min-height: 44px;
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+}

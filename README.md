@@ -16,6 +16,7 @@ Locals write stories about the places they love. Visitors use them to find their
 - **Places come from Google:** authors search for a place, or tap one on the map. Only the Google place ID is stored.
 - **Map:** your own places in blue, and places from a few recommended stories in black. Any place can be added to a story.
 - **City page:** every Portland story, with search across titles, places and notes.
+- **Writers:** each has a public page with all their stories. Shared links show a preview card, and Share makes pictures for Instagram stories and posts.
 - **Saving:** keep a story for later, with or without an account.
 - **People:** follow others and read the stories on their profile.
 - **Your data:** export or delete everything from settings.

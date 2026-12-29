@@ -63,7 +63,14 @@
   font: 500 20px var(--font-serif), Georgia, serif;
 }
 
-.share,
+.author {
+  font-weight: 600;
+}
+
+img.avatar {
+  object-fit: cover;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { logger } from '@/lib/logger'
-import { getStoryPath } from '@/lib/stories/links'
+import { getCreatorPath, getStoryPath } from '@/lib/stories/links'
 import { supabase } from '@/lib/supabase'
 
 interface ProfileStory {
@@ -60,6 +60,11 @@ export default function ProfileStories({ userId, username, isOwner = false }: Pr
           </div>
         )}
       </div>
+      {isOwner && username && (
+        <p className="text-muted">
+          Share <a href={getCreatorPath(username)}>your public page</a> to show all your published stories.
+        </p>
+      )}
       {hasError && <p role="alert">Stories didn&apos;t load. Refresh to try again.</p>}
       {!stories && !hasError && <p className="text-muted">Loading stories…</p>}
       {stories?.length === 0 && (
