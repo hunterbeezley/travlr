@@ -6,3 +6,6 @@ const host =
     : process.env.VERCEL_URL
 
 export const SITE_URL = new URL(host ? `https://${host}` : 'http://localhost:3000')
+
+/** The address to print on pictures: always the public one */
+export const SITE_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL || SITE_URL.host

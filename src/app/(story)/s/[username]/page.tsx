@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import ShareButton from '@/components/story/ShareButton'
+import ShareButton from '@/components/story/share/ShareButton'
 import StoryNav from '@/components/story/StoryNav'
 import styles from '@/components/story/city/City.module.css'
 import StoryTile from '@/components/story/city/StoryTile'
@@ -52,7 +52,7 @@ export default async function CreatorPage({ params }: CreatorPageProps) {
         {avatarUrl && <Image src={avatarUrl} alt="" width={88} height={88} preload />}
         <h1>{name}</h1>
         {bio && <p>{bio}</p>}
-        <ShareButton title={`Stories by ${name}`} />
+        <ShareButton title={`Stories by ${name}`} path={getCreatorPath(creator.username)} />
       </header>
       {stories.length === 0 ? (
         <p className={styles.soft}>{name} hasn&apos;t published a story yet.</p>

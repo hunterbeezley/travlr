@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
-import { CARD_SIZE, CARD_TYPE, countOf, createShareCard } from '@/components/story/share/shareCard'
+import { countOf } from '@/components/story/share/drawing'
+import { CARD_SIZE, CARD_TYPE, createShareCard } from '@/components/story/share/shareCard'
 import { getCreator } from '@/lib/stories/creator'
 
 export const alt = 'A writer on Travlr'

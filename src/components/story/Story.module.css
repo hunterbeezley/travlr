@@ -71,7 +71,6 @@ img.avatar {
   object-fit: cover;
 }
 
-.share,
 .actions {
   display: flex;
   flex-wrap: wrap;

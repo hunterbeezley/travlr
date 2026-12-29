@@ -1,9 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { getCityPath, getCreatorPath } from '@/lib/stories/links'
+import { getCityPath, getCreatorPath, getStoryPath } from '@/lib/stories/links'
 import type { Story } from '@/lib/stories/types'
 import SaveButton from './saved/SaveButton'
-import ShareButton from './ShareButton'
+import ShareButton from './share/ShareButton'
 import styles from './Story.module.css'
 
 export default function StoryCover({ story }: { story: Story }) {
@@ -39,7 +39,7 @@ export default function StoryCover({ story }: { story: Story }) {
         </div>
         <div className={styles.actions}>
           {!story.sample && <SaveButton storyId={story.id} title={story.title} />}
-          <ShareButton title={story.title} />
+          <ShareButton title={story.title} path={getStoryPath(author.username, story.slug)} />
           {cityPath && <Link href={cityPath}>More {story.city} stories</Link>}
         </div>
       </div>
