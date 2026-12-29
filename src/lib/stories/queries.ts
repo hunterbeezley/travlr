@@ -8,7 +8,7 @@ import type { Story, StoryChapter } from './types'
 
 const STORY_COLUMNS = `
   id, slug, title, intro, city, cover_image_path, cover_image_alt,
-  author:users!inner(username, full_name, bio),
+  author:users!stories_user_id_fkey!inner(username, full_name, bio),
   chapters:story_chapters(
     id, sort_order, place_name, neighborhood, body, what_to_get, best_time,
     google_place_id, latitude, longitude,

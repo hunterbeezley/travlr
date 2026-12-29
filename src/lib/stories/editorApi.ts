@@ -86,7 +86,7 @@ export async function loadDraft(storyId: string, userId: string): Promise<StoryD
     .from('stories')
     .select(`
       id, slug, title, intro, city, cover_image_path, cover_image_alt, status, published_at,
-      author:users!inner(username),
+      author:users!stories_user_id_fkey!inner(username),
       chapters:story_chapters(
         id, sort_order, place_name, neighborhood, body, what_to_get, best_time,
         google_place_id, latitude, longitude,
