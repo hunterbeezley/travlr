@@ -8,11 +8,12 @@ import { LIMITS } from '@/lib/stories/draft'
 import { createStory, listStories, type StorySummary } from '@/lib/stories/editorApi'
 import StoryNav from '../StoryNav'
 import SignInPrompt from './SignInPrompt'
+import UsernameStep from './UsernameStep'
 import styles from './Editor.module.css'
 
 export default function StoryList() {
   const router = useRouter()
-  const { user, loading } = useAuth()
+  const { user, profile, loading, refreshProfile } = useAuth()
   const userId = user?.id
   const [stories, setStories] = useState<StorySummary[] | null>(null)
   const [title, setTitle] = useState('')
@@ -47,20 +48,28 @@ export default function StoryList() {
       <StoryNav />
       <main className={styles.page}>
         <h1>Your stories</h1>
-        <form className={`${styles.card} ${styles.start}`} onSubmit={handleCreate}>
-          <label className={styles.field}>
-            <span>What&apos;s your next story about?</span>
-            <input
-              value={title}
-              onChange={event => setTitle(event.target.value)}
-              maxLength={LIMITS.title}
-              placeholder="Top five hot dogs in Portland"
-            />
-          </label>
-          <button className={styles.primary} disabled={isCreating || !title.trim()}>
-            {isCreating ? 'Starting…' : 'Start writing'}
-          </button>
-        </form>
+        {profile && !profile.username ? (
+          <UsernameStep
+            userId={userId}
+            heading="First, pick a username"
+            onDone={() => void refreshProfile()}
+          />
+        ) : (
+          <form className={`${styles.card} ${styles.start}`} onSubmit={handleCreate}>
+            <label className={styles.field}>
+              <span>What&apos;s your next story about?</span>
+              <input
+                value={title}
+                onChange={event => setTitle(event.target.value)}
+                maxLength={LIMITS.title}
+                placeholder="Top five hot dogs in Portland"
+              />
+            </label>
+            <button className={styles.primary} disabled={isCreating || !title.trim()}>
+              {isCreating ? 'Starting…' : 'Start writing'}
+            </button>
+          </form>
+        )}
         {error && <p role="alert" className={styles.error}>{error}</p>}
         {!stories && !error && <p>Loading your stories…</p>}
         {stories && stories.length > 0 && (

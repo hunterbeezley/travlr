@@ -1,0 +1,113 @@
+'use client'
+
+import { useState } from 'react'
+import UserAvatar from '@/components/UserAvatar'
+import { useAuth } from '@/hooks/useAuth'
+import { logger } from '@/lib/logger'
+import { getPhotoProblem, uploadProfilePhoto } from '@/lib/profileImage'
+import { supabase } from '@/lib/supabase'
+import styles from './Account.module.css'
+
+const NAME_LIMIT = 60
+const BIO_LIMIT = 200
+
+/** Name, bio and photo: the parts of a profile readers see on your page */
+export default function ProfileEditor() {
+  const { user, profile, refreshProfile } = useAuth()
+  const [name, setName] = useState(profile?.full_name ?? '')
+  const [bio, setBio] = useState(profile?.bio ?? '')
+  const [status, setStatus] = useState('')
+  const [error, setError] = useState('')
+  const [isBusy, setIsBusy] = useState(false)
+
+  if (!user || !profile) return null
+
+  const saveFields = async (fields: Record<string, string | null>, done: string) => {
+    setIsBusy(true)
+    setError('')
+    setStatus('')
+    const { error: saveError } = await supabase
+      .from('users')
+      .update({ ...fields, updated_at: new Date().toISOString() })
+      .eq('id', user.id)
+    setIsBusy(false)
+    if (saveError) {
+      logger.error('Failed to save profile:', saveError.message)
+      setError("That didn't save. Check your connection and try again.")
+      return
+    }
+    await refreshProfile()
+    setStatus(done)
+  }
+
+  const handlePhoto = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    const problem = getPhotoProblem(file)
+    if (problem) return setError(problem)
+    setIsBusy(true)
+    setError('')
+    try {
+      const url = await uploadProfilePhoto(file, user.id)
+      await saveFields({ profile_image: url }, 'Photo updated. Your page shows it within a minute.')
+    } catch {
+      setIsBusy(false)
+      setError("Your photo didn't upload. Check your connection and try again.")
+    }
+  }
+
+  const isChanged = name.trim() !== (profile.full_name ?? '') || bio.trim() !== (profile.bio ?? '')
+
+  return (
+    <form
+      className={styles.profile}
+      onSubmit={event => {
+        event.preventDefault()
+        saveFields(
+          { full_name: name.trim() || null, bio: bio.trim() || null },
+          'Saved. Your page shows it within a minute.'
+        )
+      }}
+    >
+      <div className={styles.photoRow}>
+        <UserAvatar profileImageUrl={profile.profile_image} email={user.email || ''} size="large" />
+        <label className={styles.photoButton}>
+          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePhoto} disabled={isBusy} />
+          <span>{profile.profile_image ? 'Change photo' : 'Add a photo'}</span>
+        </label>
+        {profile.profile_image && (
+          <button
+            type="button"
+            className={styles.quiet}
+            disabled={isBusy}
+            onClick={() => saveFields({ profile_image: null }, 'Photo removed.')}
+          >
+            Remove
+          </button>
+        )}
+      </div>
+
+      <label className={styles.field}>
+        <span>Name</span>
+        <input value={name} maxLength={NAME_LIMIT} onChange={event => setName(event.target.value)} placeholder={profile.username ?? ''} />
+        <small>Shown on your stories. Leave it empty to use your username.</small>
+      </label>
+      <label className={styles.field}>
+        <span>About you <small>optional</small></span>
+        <textarea
+          value={bio}
+          rows={3}
+          maxLength={BIO_LIMIT}
+          onChange={event => setBio(event.target.value)}
+          placeholder="What kind of places do you pick?"
+        />
+        <small>{BIO_LIMIT - bio.length} characters left</small>
+      </label>
+
+      {error && <p role="alert" className={styles.error}>{error}</p>}
+      <p role="status" className={styles.hint}>{isBusy ? 'Saving…' : status}</p>
+      <button className={styles.primary} disabled={isBusy || !isChanged}>Save profile</button>
+    </form>
+  )
+}

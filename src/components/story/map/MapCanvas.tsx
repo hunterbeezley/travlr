@@ -4,13 +4,12 @@ import { useEffect, useRef } from 'react'
 import { Status, Wrapper } from '@googlemaps/react-wrapper'
 import { LAUNCH_CITY } from '@/lib/stories/draft'
 import type { MapPlace } from '@/lib/stories/mapPlaces'
-import { getMapTheme, SQUARE_PATH, type MapTheme } from '@/lib/stories/mapTheme'
+import { drawRoute, getMapTheme, SQUARE_PATH, type MapTheme } from '@/lib/stories/mapTheme'
 import type { Coordinates } from '@/lib/stories/types'
 
 const CITY_ZOOM = 12
 const PLACE_ZOOM = 15
 const EDGE_PADDING = 72
-
 
 interface MapCanvasProps {
   places: MapPlace[]
@@ -108,6 +107,25 @@ function Canvas(props: Omit<MapCanvasProps, 'onError'>) {
     })
     return () => markers.forEach(marker => marker.setMap(null))
   }, [places, selectedId, onSelect])
+
+  // A selected place shows the route of each story it's in
+  useEffect(() => {
+    const map = mapRef.current
+    const selected = places.find(place => place.googlePlaceId === selectedId)
+    if (!map || !selected) return
+    const located = new Map(places.map(place => [place.googlePlaceId, place.location]))
+    const routes = selected.mentions.map(({ story }) =>
+      drawRoute(
+        map,
+        story.places.flatMap(place => {
+          const location = place.googlePlaceId ? located.get(place.googlePlaceId) : undefined
+          return location ? [location] : []
+        }),
+        themeRef.current
+      )
+    )
+    return () => routes.forEach(route => route?.setMap(null))
+  }, [places, selectedId])
 
   // Start with the reader's own places in view, or everyone's if they have none
   useEffect(() => {

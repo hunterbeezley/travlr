@@ -15,7 +15,7 @@
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  touch-action: pan-x pan-y;
+  touch-action: manipulation;
   overscroll-behavior: none;
   /* Defensive: nothing in this app is meant to scroll horizontally. A
      descendant with unshrinkable content (long text, a grid item ignoring
@@ -27,7 +27,7 @@ html {
 body {
   line-height: 1.6;
   -webkit-text-size-adjust: 100%;
-  touch-action: pan-x pan-y;
+  touch-action: manipulation;
   overscroll-behavior: none;
   overflow-x: hidden;
 }

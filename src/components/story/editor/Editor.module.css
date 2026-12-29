@@ -58,7 +58,7 @@
 
 /* Written in the same type readers will see it in */
 .field textarea.reading {
-  font: 400 19px/1.5 var(--font-serif), Georgia, serif;
+  font: 400 20px/1.5 var(--font-serif), Georgia, serif;
 }
 
 .field input::placeholder,
@@ -102,6 +102,11 @@
 .start {
   gap: 14px;
   padding: 18px;
+}
+
+.startHeading {
+  margin: 0;
+  font: 500 22px/1.25 var(--font-serif), Georgia, serif;
 }
 
 .card[data-open] {
@@ -246,7 +251,7 @@
   gap: 10px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: color-mix(in oklab, var(--stop) 9%, var(--bg));
+  background: var(--tint);
 }
 
 .nudgeActions {
@@ -444,7 +449,7 @@
   justify-content: space-between;
   padding: 10px var(--gutter);
   border-bottom: 1px solid var(--line);
-  background: color-mix(in oklab, var(--stop) 9%, var(--bg));
+  background: var(--tint);
 }
 
 .previewBar p:focus {

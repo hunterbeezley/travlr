@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { DatabaseService } from '@/lib/database'
 import { Download, Trash2, AlertTriangle } from 'lucide-react'
+import Navbar from '@/components/Navbar'
 
 export default function SettingsPage() {
   const router = useRouter()
@@ -11,10 +12,12 @@ export default function SettingsPage() {
   const [deleteConfirmation, setDeleteConfirmation] = useState('')
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
 
   const handleExportData = async () => {
     setLoading(true)
     setError('')
+    setNotice('')
 
     try {
       const data = await DatabaseService.exportUserData()
@@ -30,10 +33,10 @@ export default function SettingsPage() {
       document.body.removeChild(link)
       URL.revokeObjectURL(url)
 
-      alert('Your data has been exported successfully!')
-    } catch (err: any) {
+      setNotice('Your data downloaded as a JSON file.')
+    } catch (err) {
       logger.error('Export error:', err)
-      setError(err.message || 'Failed to export data')
+      setError("Your data didn't download. Check your connection and try again.")
     } finally {
       setLoading(false)
     }
@@ -52,14 +55,13 @@ export default function SettingsPage() {
       const result = await DatabaseService.deleteUserAccount()
 
       if (result.success) {
-        alert('Your account has been deleted successfully. You will be redirected to the home page.')
         router.push('/')
       } else {
         setError(result.error || 'Failed to delete account')
       }
-    } catch (err: any) {
+    } catch (err) {
       logger.error('Delete account error:', err)
-      setError(err.message || 'Failed to delete account')
+      setError("Your account wasn't deleted. Check your connection and try again.")
     } finally {
       setLoading(false)
       setShowDeleteModal(false)
@@ -67,6 +69,8 @@ export default function SettingsPage() {
   }
 
   return (
+    <>
+    <Navbar />
     <div style={{
       minHeight: '100vh',
       background: 'var(--background)',
@@ -183,8 +187,10 @@ export default function SettingsPage() {
           </p>
         </div>
 
+        <p role="status" style={{ marginTop: '20px', color: 'var(--success)' }}>{notice}</p>
+
         {error && (
-          <div style={{
+          <div role="alert" style={{
             marginTop: '20px',
             padding: '15px',
             background: 'var(--color-red-subtle)',
@@ -327,5 +333,6 @@ export default function SettingsPage() {
         </div>
       )}
     </div>
+    </>
   )
 }

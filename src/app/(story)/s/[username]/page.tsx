@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import OwnerTools from '@/components/account/OwnerTools'
 import FollowButton from '@/components/FollowButton'
 import ShareButton from '@/components/story/share/ShareButton'
 import StoryNav from '@/components/story/StoryNav'
@@ -57,6 +58,7 @@ export default async function CreatorPage({ params }: CreatorPageProps) {
           <div className={styles.creatorActions}>
             {creator.id && <FollowButton userId={creator.id} name={name} />}
             <ShareButton title={`Stories by ${name}`} path={getCreatorPath(creator.username)} />
+            {creator.id && <OwnerTools ownerId={creator.id} />}
           </div>
         </header>
         {stories.length === 0 ? (

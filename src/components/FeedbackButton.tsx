@@ -1,307 +1,142 @@
 'use client'
-import { logger } from '@/lib/logger'
-import { useState } from 'react'
-import { createPortal } from 'react-dom'
-import { useAuth } from '@/hooks/useAuth'
+
+import { useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { MessageCircle, X } from 'lucide-react'
-import { Z_INDEX } from '@/lib/mapUiConstants'
+import { MessageCircle } from 'lucide-react'
+import { useAuth } from '@/hooks/useAuth'
+import { logger } from '@/lib/logger'
+import styles from './FeedbackButton.module.css'
 
+type FeedbackType = 'bug' | 'feature' | 'other'
+type Status = 'idle' | 'sending' | 'sent' | 'failed'
+
+const TYPES: { value: FeedbackType; label: string; placeholder: string }[] = [
+  { value: 'bug', label: 'Something broke', placeholder: 'What happened, and what did you expect?' },
+  { value: 'feature', label: 'An idea', placeholder: 'What would you like Travlr to do?' },
+  { value: 'other', label: 'Something else', placeholder: 'Tell us anything.' },
+]
+
+/**
+ * A native dialog: it traps focus, closes on Escape and puts focus back on
+ * the button that opened it. Opened with showModal, it sits in the top layer,
+ * so the nav's backdrop-filter can't clip it.
+ */
 export default function FeedbackButton({ className = 'navbar-feedback-trigger' }: { className?: string }) {
-  const { user, profile } = useAuth()
+  const { profile } = useAuth()
   const pathname = usePathname()
-  const [isOpen, setIsOpen] = useState(false)
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const [feedback, setFeedback] = useState('')
-  const [feedbackType, setFeedbackType] = useState<'bug' | 'feature' | 'other'>('bug')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [type, setType] = useState<FeedbackType>('bug')
+  const [status, setStatus] = useState<Status>('idle')
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const close = () => dialogRef.current?.close()
 
-    if (!feedback.trim()) {
-      return
-    }
-
-    setIsSubmitting(true)
-    setSubmitStatus('idle')
-
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault()
+    if (!feedback.trim()) return
+    setStatus('sending')
     try {
       const response = await fetch('/api/feedback', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           feedback: feedback.trim(),
-          type: feedbackType,
+          type,
           username: profile?.username || 'Anonymous',
           currentPage: pathname,
-          userAgent: navigator.userAgent
-        })
+          userAgent: navigator.userAgent,
+        }),
       })
-
-      if (!response.ok) {
-        throw new Error('Failed to submit feedback')
-      }
-
-      setSubmitStatus('success')
+      if (!response.ok) throw new Error(`Feedback returned ${response.status}`)
+      setStatus('sent')
       setFeedback('')
-      setTimeout(() => {
-        setIsOpen(false)
-        setSubmitStatus('idle')
-      }, 2000)
     } catch (error) {
       logger.error('Error submitting feedback:', error)
-      setSubmitStatus('error')
-    } finally {
-      setIsSubmitting(false)
+      setStatus('failed')
     }
   }
 
-  if (!isOpen) {
-    // Rendered inline inside Navbar's actions row - not fixed/floating.
-    // A floating position was tried and reliably collided with page content
-    // (map search bar, first dashboard card, etc.) on real mobile devices,
-    // since there's no screen region that's guaranteed empty on every page.
-    return (
-      <button
-        onClick={() => setIsOpen(true)}
-        className={className}
-        type="button"
-        title="Send feedback"
-        aria-label="Send feedback"
-      >
-        <MessageCircle size={17} strokeWidth={2} />
-      </button>
-    )
-  }
+  const placeholder = TYPES.find(item => item.value === type)?.placeholder
 
-  // Portaled to document.body: the trigger lives inside Navbar, and .navbar
-  // has backdrop-filter set - which (like transform/filter/will-change)
-  // creates a containing block for position:fixed descendants. Without the
-  // portal, this modal would fix-position relative to the navbar's own tiny
-  // box instead of the viewport, clipping it to a sliver above the page.
-  return createPortal(
+  return (
     <>
-      {/* Backdrop - also owns centering the modal via flex, so the modal's
-          own height never has to be guessed (a fixed top:50%/translate
-          centering trick clips top AND bottom equally off-screen when
-          content is taller than the visible viewport, which is common on
-          mobile Safari once its own chrome eats into viewport height - that
-          previously made the close button unreachable). */}
-      <div
-        onClick={() => setIsOpen(false)}
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'rgba(0, 0, 0, 0.7)',
-          zIndex: Z_INDEX.feedbackModalBackdrop,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '1rem'
+      <button
+        type="button"
+        className={className}
+        aria-haspopup="dialog"
+        aria-label="Send feedback"
+        title="Send feedback"
+        onClick={() => {
+          setStatus('idle')
+          dialogRef.current?.showModal()
         }}
       >
-      {/* Modal */}
-      <div
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          background: 'var(--card)',
-          border: '2px solid var(--border)',
-          borderRadius: 'var(--radius-lg)',
-          padding: '2rem',
-          maxWidth: '500px',
-          width: '100%',
-          maxHeight: '100%',
-          overflowY: 'auto',
-          zIndex: Z_INDEX.feedbackModalContent,
-          boxShadow: 'var(--shadow-xl)'
+        <MessageCircle size={17} strokeWidth={2} aria-hidden="true" />
+      </button>
+
+      <dialog
+        ref={dialogRef}
+        className={styles.dialog}
+        aria-labelledby="feedback-heading"
+        onClick={event => {
+          // The dialog itself is only hit outside its contents
+          if (event.target === event.currentTarget) close()
         }}
       >
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '1.5rem'
-        }}>
-          <h2 style={{
-            fontSize: '1.375rem',
-            fontWeight: 500,
-            fontFamily: 'var(--font-display)',
-            margin: 0
-          }}>
-            Send Feedback
-          </h2>
-          <button
-            onClick={() => setIsOpen(false)}
-            aria-label="Close"
-            style={{
-              background: 'none',
-              border: 'none',
-              color: 'var(--muted-foreground)',
-              cursor: 'pointer',
-              padding: '0.25rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-          >
-            <X size={20} />
-          </button>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-          {/* Feedback Type */}
-          <div style={{ marginBottom: '1rem' }}>
-            <label style={{
-              display: 'block',
-              fontSize: '0.8125rem',
-              fontWeight: '600',
-              marginBottom: '0.5rem',
-              fontFamily: 'var(--font-body)',
-              color: 'var(--muted-foreground)'
-            }}>
-              Type
-            </label>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              {[
-                { value: 'bug', label: '🐛 Bug' },
-                { value: 'feature', label: '✨ Feature' },
-                { value: 'other', label: '💭 Other' }
-              ].map((type) => (
-                <button
-                  key={type.value}
-                  type="button"
-                  onClick={() => setFeedbackType(type.value as typeof feedbackType)}
-                  style={{
-                    flex: 1,
-                    padding: '0.75rem',
-                    background: feedbackType === type.value ? 'var(--foreground)' : 'var(--muted)',
-                    color: feedbackType === type.value ? 'var(--background)' : 'var(--foreground)',
-                    border: '2px solid',
-                    borderColor: feedbackType === type.value ? 'var(--foreground)' : 'var(--border)',
-                    borderRadius: 'var(--radius)',
-                    cursor: 'pointer',
-                    fontSize: '0.8125rem',
-                    fontWeight: '600',
-                    fontFamily: 'var(--font-body)',
-                    transition: 'var(--transition)'
-                  }}
-                >
-                  {type.label}
-                </button>
-              ))}
-            </div>
+        <form className={styles.content} onSubmit={handleSubmit}>
+          <div className={styles.header}>
+            <h2 id="feedback-heading">Send feedback</h2>
+            <button type="button" className={styles.quiet} onClick={close}>Close</button>
           </div>
 
-          {/* Feedback Text */}
-          <div style={{ marginBottom: '1.5rem' }}>
-            <label style={{
-              display: 'block',
-              fontSize: '0.8125rem',
-              fontWeight: '600',
-              marginBottom: '0.5rem',
-              fontFamily: 'var(--font-body)',
-              color: 'var(--muted-foreground)'
-            }}>
-              Your Feedback
-            </label>
-            <textarea
-              value={feedback}
-              onChange={(e) => setFeedback(e.target.value)}
-              placeholder={
-                feedbackType === 'bug'
-                  ? 'Describe the bug you encountered...'
-                  : feedbackType === 'feature'
-                  ? 'Describe the feature you\'d like to see...'
-                  : 'Share your thoughts...'
-              }
-              required
-              style={{
-                width: '100%',
-                minHeight: '150px',
-                padding: '0.75rem',
-                background: 'var(--background)',
-                border: '2px solid var(--border)',
-                borderRadius: 'var(--radius)',
-                color: 'var(--foreground)',
-                fontFamily: 'var(--font-body)',
-                fontSize: '0.875rem',
-                resize: 'vertical'
-              }}
-            />
-          </div>
+          {status === 'sent' ? (
+            <>
+              <p role="status">Thanks. We read every message.</p>
+              <button type="button" className={styles.primary} onClick={close}>Done</button>
+            </>
+          ) : (
+            <>
+              <fieldset className={styles.types}>
+                <legend>What is it about?</legend>
+                {TYPES.map(item => (
+                  <label key={item.value}>
+                    <input
+                      type="radio"
+                      name="feedback-type"
+                      value={item.value}
+                      checked={type === item.value}
+                      onChange={() => setType(item.value)}
+                    />
+                    <span>{item.label}</span>
+                  </label>
+                ))}
+              </fieldset>
 
-          {/* User Info */}
-          <div style={{
-            fontSize: '0.8125rem',
-            color: 'var(--muted-foreground)',
-            marginBottom: '1rem',
-            padding: '0.75rem',
-            background: 'var(--muted)',
-            borderRadius: 'var(--radius)',
-            fontFamily: 'var(--font-body)'
-          }}>
-            <div>{profile?.username || user?.email || 'Anonymous'}</div>
-            <div>Page: {pathname}</div>
-          </div>
+              <label className={styles.field}>
+                <span>Your message</span>
+                <textarea
+                  value={feedback}
+                  onChange={event => setFeedback(event.target.value)}
+                  placeholder={placeholder}
+                  rows={5}
+                  required
+                />
+                <small>We&apos;ll see your username and that you were on {pathname}.</small>
+              </label>
 
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={isSubmitting || !feedback.trim()}
-            style={{
-              width: '100%',
-              padding: '0.75rem',
-              background: isSubmitting || !feedback.trim() ? 'var(--muted)' : 'var(--accent)',
-              color: 'var(--accent-foreground)',
-              border: 'none',
-              borderRadius: 'var(--radius)',
-              cursor: isSubmitting || !feedback.trim() ? 'not-allowed' : 'pointer',
-              fontWeight: '600',
-              fontFamily: 'var(--font-body)',
-              fontSize: '0.9375rem',
-              transition: 'var(--transition)'
-            }}
-          >
-            {isSubmitting ? 'Sending...' : submitStatus === 'success' ? 'Sent!' : 'Send Feedback'}
-          </button>
+              {status === 'failed' && (
+                <p role="alert" className={styles.error}>
+                  That didn&apos;t send. Your message is still here. Check your connection and try again.
+                </p>
+              )}
 
-          {submitStatus === 'error' && (
-            <div style={{
-              marginTop: '1rem',
-              padding: '0.75rem',
-              background: 'var(--destructive-subtle)',
-              color: 'var(--destructive)',
-              borderRadius: 'var(--radius)',
-              fontSize: '0.75rem',
-              textAlign: 'center'
-            }}>
-              Failed to send feedback. Please try again.
-            </div>
-          )}
-
-          {submitStatus === 'success' && (
-            <div style={{
-              marginTop: '1rem',
-              padding: '0.75rem',
-              background: 'var(--success-subtle)',
-              color: 'var(--success)',
-              borderRadius: 'var(--radius)',
-              fontSize: '0.75rem',
-              textAlign: 'center'
-            }}>
-              Thanks! Your feedback has been submitted.
-            </div>
+              <button className={styles.primary} disabled={status === 'sending' || !feedback.trim()}>
+                {status === 'sending' ? 'Sending…' : 'Send'}
+              </button>
+            </>
           )}
         </form>
-      </div>
-      </div>
-    </>,
-    document.body
+      </dialog>
+    </>
   )
 }

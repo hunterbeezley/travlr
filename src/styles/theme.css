@@ -58,7 +58,7 @@
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--stop) 28%, var(--bg));
+  background: color-mix(in oklab, var(--blue) 22%, var(--bg));
   color: var(--ink);
 }
 

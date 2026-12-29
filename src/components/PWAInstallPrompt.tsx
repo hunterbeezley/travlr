@@ -3,8 +3,14 @@ import { logger } from '@/lib/logger'
 import { useState, useEffect } from 'react'
 import { X, Smartphone } from 'lucide-react'
 
+/** Chrome's install event; not in TypeScript's DOM types */
+interface InstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
+
 export default function PWAInstallPrompt() {
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
+  const [deferredPrompt, setDeferredPrompt] = useState<InstallPromptEvent | null>(null)
   const [showPrompt, setShowPrompt] = useState(false)
   const [isInstalled, setIsInstalled] = useState(false)
 
@@ -32,7 +38,7 @@ export default function PWAInstallPrompt() {
       // Prevent the mini-infobar from appearing on mobile
       e.preventDefault()
       // Stash the event so it can be triggered later
-      setDeferredPrompt(e)
+      setDeferredPrompt(e as InstallPromptEvent)
       // Show the install prompt after a delay
       setTimeout(() => {
         setShowPrompt(true)
@@ -93,7 +99,7 @@ export default function PWAInstallPrompt() {
         position: 'fixed',
         // Clear the mobile bottom nav bar (~70px + safe area) instead of
         // sitting underneath/behind it.
-        bottom: 'calc(5.5rem + env(safe-area-inset-bottom))',
+        bottom: 'calc(var(--tabs-h, env(safe-area-inset-bottom)) + 1rem)',
         left: '1rem',
         right: '1rem',
         maxWidth: '500px',

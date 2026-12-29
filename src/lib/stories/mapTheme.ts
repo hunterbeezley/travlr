@@ -62,3 +62,30 @@ export function getMapTheme(): MapTheme {
 
 /** A rounded square, so your own places differ by shape and not color alone */
 export const SQUARE_PATH = 'M -7 -4 Q -7 -7 -4 -7 L 4 -7 Q 7 -7 7 -4 L 7 4 Q 7 7 4 7 L -4 7 Q -7 7 -7 4 Z'
+
+/**
+ * The dashed route between a story's stops, in order: the same line that
+ * joins the numbers in the story itself. Returns null for a single stop.
+ */
+export function drawRoute(
+  map: google.maps.Map,
+  stops: google.maps.LatLngLiteral[],
+  theme: MapTheme
+): google.maps.Polyline | null {
+  if (stops.length < 2) return null
+  return new google.maps.Polyline({
+    map,
+    path: stops,
+    clickable: false,
+    strokeOpacity: 0,
+    zIndex: 0,
+    // Google has no dashed stroke; a repeated short line draws one
+    icons: [
+      {
+        icon: { path: 'M 0,-1 0,1', strokeColor: theme.stop, strokeOpacity: 0.85, strokeWeight: 3, scale: 3 },
+        offset: '0',
+        repeat: '14px',
+      },
+    ],
+  })
+}
