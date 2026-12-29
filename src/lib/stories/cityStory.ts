@@ -3,7 +3,7 @@ import type { CityStory } from './search'
 
 export const CITY_STORY_COLUMNS = `
   id, slug, title, intro, cover_image_path, cover_image_alt,
-  author:users!inner(username, full_name),
+  author:users!stories_user_id_fkey!inner(username, full_name),
   chapters:story_chapters(
     id, sort_order, place_name, neighborhood, body, what_to_get, google_place_id,
     media:story_media(sort_order, kind, path, alt)

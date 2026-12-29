@@ -30,7 +30,7 @@ export async function loadMyStories(userId: string): Promise<MapStory[]> {
     .from('stories')
     .select(`
       id, slug, title, intro, status,
-      author:users!inner(username, full_name),
+      author:users!stories_user_id_fkey!inner(username, full_name),
       chapters:story_chapters(
         id, sort_order, place_name, neighborhood, body, what_to_get, google_place_id
       )
