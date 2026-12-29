@@ -1,125 +1,89 @@
 'use client'
-import { logger } from '@/lib/logger'
-import { useState, useEffect } from 'react'
-import { DatabaseService } from '@/lib/database'
+
+import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
+import { DatabaseService } from '@/lib/database'
+import { logger } from '@/lib/logger'
+import styles from './FollowButton.module.css'
 
 interface FollowButtonProps {
   userId: string
-  username: string | null
-  size?: 'small' | 'medium' | 'large'
+  /** Named in the button's label, so screen readers know who */
+  name: string
   onFollowChange?: (isFollowing: boolean) => void
 }
 
-export default function FollowButton({
-  userId,
-  username,
-  size = 'medium',
-  onFollowChange
-}: FollowButtonProps) {
-  const { user } = useAuth()
+/**
+ * Shared by the story pages and the main app. People who aren't signed in
+ * still see it, as a way to sign in and come straight back.
+ */
+export default function FollowButton({ userId, name, onFollowChange }: FollowButtonProps) {
+  const { user, loading: authLoading } = useAuth()
+  const pathname = usePathname() ?? '/'
   const [isFollowing, setIsFollowing] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [checking, setChecking] = useState(true)
+  const [isChecking, setIsChecking] = useState(true)
+  const [isBusy, setIsBusy] = useState(false)
+  const [error, setError] = useState('')
+  const viewerId = user?.id
 
-  // Check if already following on mount
   useEffect(() => {
-    const checkFollowStatus = async () => {
-      if (!user || user.id === userId) {
-        setChecking(false)
-        return
-      }
-
-      setChecking(true)
-      const status = await DatabaseService.isFollowing(user.id, userId)
+    if (!viewerId || viewerId === userId) {
+      setIsChecking(false)
+      return
+    }
+    let isCurrent = true
+    setIsChecking(true)
+    DatabaseService.isFollowing(viewerId, userId).then(status => {
+      if (!isCurrent) return
       setIsFollowing(status)
-      setChecking(false)
+      setIsChecking(false)
+    })
+    return () => {
+      isCurrent = false
     }
+  }, [viewerId, userId])
 
-    checkFollowStatus()
-  }, [user, userId])
+  if (authLoading || viewerId === userId) return null
 
-  const handleClick = async () => {
-    if (!user || loading) return
-
-    setLoading(true)
-    try {
-      if (isFollowing) {
-        const success = await DatabaseService.unfollowUser(userId)
-        if (success) {
-          setIsFollowing(false)
-          onFollowChange?.(false)
-        }
-      } else {
-        const success = await DatabaseService.followUser(userId)
-        if (success) {
-          setIsFollowing(true)
-          onFollowChange?.(true)
-        }
-      }
-    } catch (error) {
-      logger.error('Error toggling follow:', error)
-    } finally {
-      setLoading(false)
-    }
+  if (!viewerId) {
+    return (
+      <a className={styles.follow} href={`/login?next=${encodeURIComponent(pathname)}`}>
+        Follow
+      </a>
+    )
   }
 
-  // Don't show button for own profile
-  if (!user || user.id === userId) return null
-
-  const sizeStyles = {
-    small: {
-      padding: '0.375rem 0.75rem',
-      fontSize: '0.625rem'
-    },
-    medium: {
-      padding: '0.5rem 1rem',
-      fontSize: '0.75rem'
-    },
-    large: {
-      padding: '0.75rem 1.5rem',
-      fontSize: '0.875rem'
+  const handleClick = async () => {
+    setIsBusy(true)
+    setError('')
+    try {
+      const next = !isFollowing
+      const ok = next ? await DatabaseService.followUser(userId) : await DatabaseService.unfollowUser(userId)
+      if (!ok) throw new Error('Follow change was refused')
+      setIsFollowing(next)
+      onFollowChange?.(next)
+    } catch (caught) {
+      logger.error('Error changing follow:', caught)
+      setError("That didn't go through. Try again.")
+    } finally {
+      setIsBusy(false)
     }
   }
 
   return (
-    <button
-      onClick={handleClick}
-      disabled={loading || checking}
-      style={{
-        ...sizeStyles[size],
-        backgroundColor: isFollowing ? 'transparent' : 'var(--accent)',
-        color: isFollowing ? 'var(--foreground)' : 'var(--accent-foreground)',
-        border: `2px solid ${isFollowing ? 'var(--border)' : 'var(--accent)'}`,
-        borderRadius: 'var(--radius)',
-        cursor: loading || checking ? 'not-allowed' : 'pointer',
-        fontFamily: 'var(--font-body)',
-        fontWeight: '700',
-        transition: 'var(--transition)',
-        opacity: loading || checking ? 0.6 : 1
-      }}
-      onMouseEnter={(e) => {
-        if (!loading && !checking) {
-          if (isFollowing) {
-            e.currentTarget.style.borderColor = 'var(--accent)'
-            e.currentTarget.style.color = 'var(--accent)'
-          } else {
-            e.currentTarget.style.transform = 'translateY(-2px)'
-          }
-        }
-      }}
-      onMouseLeave={(e) => {
-        if (!loading && !checking) {
-          if (isFollowing) {
-            e.currentTarget.style.borderColor = 'var(--border)'
-            e.currentTarget.style.color = 'var(--foreground)'
-          } else {
-            e.currentTarget.style.transform = 'translateY(0)'
-          }
-        }
-      }}
-    >
-      {checking ? '...' : loading ? (isFollowing ? 'Unfollowing...' : 'Following...') : (isFollowing ? 'Following' : 'Follow')}
-    </button>
+    <span className={styles.wrap}>
+      <button
+        type="button"
+        className={styles.follow}
+        aria-pressed={isFollowing}
+        aria-label={`Follow ${name}`}
+        disabled={isChecking || isBusy}
+        onClick={handleClick}
+      >
+        {isFollowing ? 'Following' : 'Follow'}
+      </button>
+      {error && <span role="alert" className={styles.error}>{error}</span>}
+    </span>
   )
 }

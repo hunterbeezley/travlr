@@ -58,7 +58,7 @@ export default function ShareDialog({ dialogRef, isOpen, title, path, onClose }:
               Close
             </button>
           </div>
-          <SharePicture path={path} />
+          {/* The quick way first; the picture for Instagram takes a moment to make */}
           <div className={styles.links}>
             {typeof navigator.share === 'function' && (
               <button type="button" className={styles.secondary} onClick={sendLink}>Send link</button>
@@ -66,6 +66,7 @@ export default function ShareDialog({ dialogRef, isOpen, title, path, onClose }:
             <button type="button" className={styles.secondary} onClick={copyLink}>Copy link</button>
             <span role="status">{message}</span>
           </div>
+          <SharePicture path={path} />
         </div>
       )}
     </dialog>

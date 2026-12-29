@@ -1,10 +1,6 @@
-import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import StoryNav from '@/components/story/StoryNav'
-import CityBrowser, { CityStories } from '@/components/story/city/CityBrowser'
-import styles from '@/components/story/city/City.module.css'
-import { getCityStories } from '@/lib/stories/city'
+import CityPage from '@/components/story/city/CityPage'
 import { LAUNCH_CITY } from '@/lib/stories/draft'
 
 interface CityPageProps {
@@ -33,21 +29,7 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   }
 }
 
-export default async function CityPage({ params }: CityPageProps) {
+export default async function CityRoute({ params }: CityPageProps) {
   if ((await params).city !== LAUNCH_CITY.slug) notFound()
-  const stories = await getCityStories(LAUNCH_CITY.name)
-
-  return (
-    <main className={styles.page}>
-      <StoryNav />
-      <header className={styles.header}>
-        <h1>{LAUNCH_CITY.name}</h1>
-        <p>Places worth your time, picked by people who know the city.</p>
-      </header>
-      {/* The search comes from the address, which only the browser knows */}
-      <Suspense fallback={<CityStories stories={stories} />}>
-        <CityBrowser stories={stories} city={LAUNCH_CITY.name} />
-      </Suspense>
-    </main>
-  )
+  return <CityPage />
 }

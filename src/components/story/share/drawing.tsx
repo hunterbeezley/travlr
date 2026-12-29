@@ -9,6 +9,19 @@ import { logger } from '@/lib/logger'
 export const INK = '#111213'
 export const SOFT = '#5c6064'
 export const LINE = '#dfe1e3'
+/** The signature stop color, as in theme.css */
+export const STOP = '#d4431c'
+
+/** The wordmark with its stop, as drawn in the nav */
+export function Wordmark({ size }: { size: number }) {
+  const dot = Math.round(size * 0.26)
+  return (
+    <div style={{ display: 'flex', alignItems: 'baseline', fontFamily: 'Newsreader', fontSize: size, letterSpacing: '-0.02em' }}>
+      Travlr
+      <div style={{ width: dot, height: dot, marginLeft: Math.round(dot * 0.4), borderRadius: dot, background: STOP }} />
+    </div>
+  )
+}
 
 const PHOTO_TIMEOUT_MS = 6000
 

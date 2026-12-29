@@ -2,7 +2,7 @@ import 'server-only'
 import { ImageResponse } from 'next/og'
 import { SITE_HOST } from '@/lib/siteUrl'
 import { getCreatorPath } from '@/lib/stories/links'
-import { INK, LINE, loadFonts, loadPhoto, SOFT, toJpeg, withoutEmoji } from './drawing'
+import { INK, LINE, loadFonts, loadPhoto, SOFT, STOP, toJpeg, withoutEmoji, Wordmark } from './drawing'
 import type { PictureShape } from './shapes'
 
 const WIDTH = 1080
@@ -23,6 +23,8 @@ interface InstagramPictureProps {
   byline: string
   /** Places in a story, or a writer's stories */
   items: string[]
+  /** Places are drawn as numbered stops on a route, like the story itself */
+  numbered?: boolean
   photoUrl?: string | null
   username: string
 }
@@ -35,8 +37,40 @@ function getTitleSize(title: string, hasPhoto: boolean): number {
 
 const oneLine = { display: 'block', lineClamp: 1 } as const
 
+/** A numbered stop, and the dashed leg of the route down to the next one */
+function Stop({ number, size, isLast }: { number: number; size: number; isLast: boolean }) {
+  const circle = Math.round(size * 1.25)
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: circle }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: circle,
+          height: circle,
+          borderRadius: circle,
+          background: STOP,
+          color: '#ffffff',
+          fontFamily: 'Newsreader',
+          fontSize: Math.round(size * 0.72),
+        }}
+      >
+        {String(number)}
+      </div>
+      {!isLast && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 5, paddingTop: 6 }}>
+          {[0, 1].map(dash => (
+            <div key={dash} style={{ width: 3, height: Math.round(size * 0.22), background: STOP }} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export async function createInstagramPicture(props: InstagramPictureProps) {
-  const { shape, byline, username } = props
+  const { shape, byline, username, numbered = false } = props
   const layout = LAYOUTS[shape]
   const [fonts, photo] = await Promise.all([
     loadFonts(),
@@ -98,22 +132,33 @@ export async function createInstagramPicture(props: InstagramPictureProps) {
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: photo ? 8 : 18,
+                  gap: numbered ? 0 : photo ? 8 : 18,
                   marginTop: photo ? 26 : 44,
                   paddingTop: photo ? 24 : 40,
                   borderTop: `2px solid ${LINE}`,
                   fontSize: itemSize,
                 }}
               >
-                {shown.map((name, index) => (
-                  <div key={index} style={oneLine}>{name}</div>
-                ))}
-                {hiddenCount > 0 && <div style={{ color: SOFT }}>{`and ${hiddenCount} more`}</div>}
+                {shown.map((name, index) =>
+                  numbered ? (
+                    <div key={index} style={{ display: 'flex', gap: 24 }}>
+                      <Stop number={index + 1} size={itemSize} isLast={index === shown.length - 1 && hiddenCount === 0} />
+                      <div style={{ ...oneLine, paddingTop: Math.round(itemSize * 0.08) }}>{name}</div>
+                    </div>
+                  ) : (
+                    <div key={index} style={oneLine}>{name}</div>
+                  )
+                )}
+                {hiddenCount > 0 && (
+                  <div style={{ color: numbered ? STOP : SOFT, paddingLeft: numbered ? Math.round(itemSize * 1.25) + 24 : 0 }}>
+                    {`and ${hiddenCount} more`}
+                  </div>
+                )}
               </div>
             )}
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-            <div style={{ fontFamily: 'Newsreader', fontSize: 48, letterSpacing: '-0.02em' }}>Travlr</div>
+            <Wordmark size={48} />
             <div style={{ color: SOFT, fontSize: 28 }}>
               {`${SITE_HOST}${decodeURIComponent(getCreatorPath(username))}`}
             </div>

@@ -7,12 +7,14 @@ export const metadata: Metadata = { title: 'Saved stories | Travlr', robots: { i
 
 export default function SavedPage() {
   return (
-    <main className={styles.page}>
+    <>
       <StoryNav />
-      <header className={styles.header}>
-        <h1>Saved</h1>
-      </header>
-      <SavedList />
-    </main>
+      <main className={styles.page}>
+        <header className={styles.header}>
+          <h1>Saved</h1>
+        </header>
+        <SavedList />
+      </main>
+    </>
   )
 }

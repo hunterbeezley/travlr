@@ -4,15 +4,13 @@ import { useEffect, useRef } from 'react'
 import { Status, Wrapper } from '@googlemaps/react-wrapper'
 import { LAUNCH_CITY } from '@/lib/stories/draft'
 import type { MapPlace } from '@/lib/stories/mapPlaces'
+import { getMapTheme, SQUARE_PATH, type MapTheme } from '@/lib/stories/mapTheme'
 import type { Coordinates } from '@/lib/stories/types'
 
 const CITY_ZOOM = 12
 const PLACE_ZOOM = 15
 const EDGE_PADDING = 72
 
-// Marker colors can't be CSS variables: Google draws them itself
-const BLUE = '#1746d1'
-const INK = '#111213'
 
 interface MapCanvasProps {
   places: MapPlace[]
@@ -25,13 +23,19 @@ interface MapCanvasProps {
   onError: () => void
 }
 
-function getMarkerIcon(isMine: boolean, isSelected: boolean): google.maps.Symbol {
+/**
+ * Places in other people's stories are stop-colored circles. Your own are
+ * ink squares, so the two differ by shape as well as color.
+ */
+function getMarkerIcon(theme: MapTheme, isMine: boolean, isSelected: boolean): google.maps.Symbol {
+  const scale = isSelected ? 13 : 9
   return {
-    path: google.maps.SymbolPath.CIRCLE,
-    scale: isSelected ? 13 : 9,
-    fillColor: isMine ? BLUE : INK,
+    path: isMine ? SQUARE_PATH : google.maps.SymbolPath.CIRCLE,
+    // The square path is drawn 14 units across; the circle's radius is the scale
+    scale: isMine ? scale / 7 : scale,
+    fillColor: isMine ? theme.ink : theme.stop,
     fillOpacity: 1,
-    strokeColor: '#ffffff',
+    strokeColor: theme.ring,
     strokeWeight: isSelected ? 4 : 2.5,
   }
 }
@@ -45,6 +49,7 @@ function Canvas(props: Omit<MapCanvasProps, 'onError'>) {
   const { places, selectedId, selectedLocation, viewer, onSelect, onDismiss } = props
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<google.maps.Map | null>(null)
+  const themeRef = useRef<MapTheme>(getMapTheme())
   // Stop choosing the view once the reader has started moving around
   const hasMovedRef = useRef(false)
 
@@ -55,7 +60,8 @@ function Canvas(props: Omit<MapCanvasProps, 'onError'>) {
       disableDefaultUI: true,
       zoomControl: window.matchMedia('(min-width: 768px)').matches,
       gestureHandling: 'greedy',
-      styles: [{ featureType: 'transit', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] }],
+      styles: themeRef.current.styles.filter(style => style.featureType !== 'poi.business'),
+      backgroundColor: themeRef.current.isDark ? '#1d1f21' : undefined,
     })
     map.addListener('dragstart', () => {
       hasMovedRef.current = true
@@ -91,7 +97,7 @@ function Canvas(props: Omit<MapCanvasProps, 'onError'>) {
         map,
         position: place.location,
         title: place.name,
-        icon: getMarkerIcon(place.isMine, isSelected),
+        icon: getMarkerIcon(themeRef.current, place.isMine, isSelected),
         zIndex: isSelected ? 3 : place.isMine ? 2 : 1,
       })
       marker.addListener('click', () => {
@@ -143,7 +149,16 @@ function Canvas(props: Omit<MapCanvasProps, 'onError'>) {
       position: viewer,
       title: 'You are here',
       clickable: false,
-      icon: { ...getMarkerIcon(true, false), scale: 7, fillColor: '#1a73e8' },
+      // A blue dot with a wide halo: the usual way maps say "you"
+      icon: {
+        path: google.maps.SymbolPath.CIRCLE,
+        scale: 7,
+        fillColor: themeRef.current.blue,
+        fillOpacity: 1,
+        strokeColor: themeRef.current.blue,
+        strokeOpacity: 0.25,
+        strokeWeight: 14,
+      },
     })
     return () => marker.setMap(null)
   }, [viewer])

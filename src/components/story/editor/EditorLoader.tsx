@@ -36,7 +36,7 @@ export default function EditorLoader({ storyId }: { storyId: string }) {
   if (state.status === 'ready' && userId) {
     return <StoryEditor initialDraft={state.draft} userId={userId} />
   }
-  if (!loading && !userId) return <SignInPrompt />
+  if (!loading && !userId) return <SignInPrompt next={`/write/${storyId}`} />
 
   return (
     <main className={styles.page}>

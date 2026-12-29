@@ -2,9 +2,8 @@
 import { useAuth } from '@/hooks/useAuth'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import UserAvatar from '@/components/UserAvatar'
+import Link from 'next/link'
 import ProfileCompletion from '@/components/ProfileCompletion'
-import Auth from '@/components/Auth'
 import ProfilePictureUpload from '@/components/ProfilePictureUpload'
 import Navbar from '@/components/Navbar'
 import ProfileStories from '@/components/Profile/ProfileStories'
@@ -50,6 +49,7 @@ export default function ProfilePage() {
     website: ''
   })
   const [updateLoading, setUpdateLoading] = useState(false)
+  const [photoError, setPhotoError] = useState('')
   const [updateError, setUpdateError] = useState('')
 
   const handleSignOut = async () => {
@@ -140,9 +140,9 @@ export default function ProfilePage() {
       await refreshProfile()
       logger.log('Profile refreshed, closing edit mode')
       setIsEditing(false)
-    } catch (error: any) {
+    } catch (error) {
       logger.error('Error updating profile:', error)
-      setUpdateError(error.message || 'Failed to update profile')
+      setUpdateError(error instanceof Error && error.message ? error.message : 'Failed to update profile')
     } finally {
       setUpdateLoading(false)
     }
@@ -269,22 +269,23 @@ export default function ProfilePage() {
                     if (error) {
                       logger.error('Error updating profile image:', error)
                       logger.error('Error details:', JSON.stringify(error, null, 2))
-                      alert(`Failed to update profile: ${error.message || 'Unknown error'}`)
+                      setPhotoError("Your new photo didn't save. Try again in a moment.")
                       return
                     }
 
                     if (!data || data.length === 0) {
                       logger.error('Update returned 0 rows - RLS or user ID mismatch?')
-                      alert('Failed to update profile: No rows updated. Check console for details.')
+                      setPhotoError("Your new photo didn't save. Sign out and back in, then try again.")
                       return
                     }
 
+                    setPhotoError('')
                     logger.log('Avatar updated successfully, refreshing profile...')
                     await refreshProfile()
                     logger.log('Profile refreshed')
                   } catch (error) {
                     logger.error('Error updating profile image:', error)
-                    alert('Failed to update profile')
+                    setPhotoError("Your new photo didn't save. Check your connection and try again.")
                   }
                 }}
                 onImageDeleted={async () => {
@@ -306,21 +307,27 @@ export default function ProfilePage() {
                     if (error) {
                       logger.error('Error deleting profile image:', error)
                       logger.error('Error details:', JSON.stringify(error, null, 2))
-                      alert(`Failed to delete profile: ${error.message || 'Unknown error'}`)
+                      setPhotoError("Your photo wasn't removed. Try again in a moment.")
                       return
                     }
 
+                    setPhotoError('')
                     logger.log('Avatar deleted successfully, refreshing profile...')
                     await refreshProfile()
                     logger.log('Profile refreshed')
                   } catch (error) {
                     logger.error('Error deleting profile image:', error)
-                    alert('Failed to delete profile')
+                    setPhotoError("Your photo wasn't removed. Check your connection and try again.")
                   }
                 }}
                 userId={user.id}
                 userInitials={user.email?.split('@')[0].slice(0, 2).toUpperCase() || 'US'}
               />
+              {photoError && (
+                <p role="alert" style={{ color: 'var(--destructive)', fontSize: '0.9375rem', margin: 0 }}>
+                  {photoError}
+                </p>
+              )}
 
               {/* Profile Info */}
               <div style={{ flex: 1, minWidth: 0 }}>
@@ -381,6 +388,14 @@ export default function ProfilePage() {
                       {isEditing ? 'Cancel' : 'Edit Profile'}
                     </button>
 
+                    {/* Friends left the main nav; it lives with your account now */}
+                    <Link
+                      href="/friends"
+                      style={{ alignSelf: 'center', padding: '0.625rem 0.5rem', fontSize: '0.875rem', fontWeight: 600 }}
+                    >
+                      Friends
+                    </Link>
+
                     <button
                       onClick={handleSignOut}
                       className="profile-logout-btn"
@@ -405,9 +420,8 @@ export default function ProfilePage() {
                         e.currentTarget.style.background = 'var(--muted)'
                         e.currentTarget.style.color = 'var(--muted-foreground)'
                       }}
-                      title="Sign out of your account"
                     >
-                      Logout
+                      Sign out
                     </button>
                   </div>
                 </div>

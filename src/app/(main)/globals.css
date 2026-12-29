@@ -85,30 +85,8 @@ select {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Names the main app's components use for the shared theme */
+/* The older color names live in theme.css, shared with the story pages */
 :root {
-  --background: var(--bg);
-  --foreground: var(--ink);
-  --card: var(--bg);
-  --card-foreground: var(--ink);
-  --card-elevated: var(--bg);
-  --card-hover: var(--tint);
-  --surface-subtle: var(--tint);
-  --border: var(--line);
-  --muted: var(--tint);
-  --muted-foreground: var(--soft);
-  --accent: var(--blue);
-  --accent-foreground: var(--on-blue);
-  --accent-hover: color-mix(in oklab, var(--blue) 86%, var(--ink));
-  --accent-subtle: color-mix(in oklab, var(--blue) 12%, var(--bg));
-  --destructive: var(--red);
-  --destructive-foreground: var(--on-red);
-  --destructive-hover: color-mix(in oklab, var(--red) 86%, var(--ink));
-  --destructive-subtle: color-mix(in oklab, var(--red) 10%, var(--bg));
-  --success: var(--green);
-  --success-subtle: color-mix(in oklab, var(--green) 12%, var(--bg));
-  --warning: var(--amber);
-
   /* Only for things that float above the page */
   --shadow-sm: none;
   --shadow: none;
@@ -474,7 +452,8 @@ h3 {
   background: var(--card-elevated);
   color: var(--foreground);
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  /* 16px or larger, or iPhones zoom the page when a field is tapped */
+  font-size: 1rem;
   transition: all 0.2s ease;
   border-radius: var(--radius);
 }
@@ -482,7 +461,7 @@ h3 {
 .form-input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 .form-input::placeholder {
@@ -522,7 +501,7 @@ h3 {
 
 .input-glass:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 /* Textarea Styling */
@@ -533,7 +512,8 @@ textarea {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  /* 16px or larger, or iPhones zoom the page when a field is tapped */
+  font-size: 1rem;
   transition: all 0.2s ease;
   border-radius: var(--radius);
   resize: vertical;
@@ -543,7 +523,7 @@ textarea {
 textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 textarea::placeholder {
@@ -559,7 +539,8 @@ select {
   background: var(--background);
   color: var(--foreground) !important;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  /* 16px or larger, or iPhones zoom the page when a field is tapped */
+  font-size: 1rem;
   transition: all 0.2s ease;
   border-radius: var(--radius);
   cursor: pointer;
@@ -568,7 +549,7 @@ select {
 select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
 }
 
 select option {
@@ -1484,11 +1465,6 @@ a:focus-visible {
     display: none !important;
   }
 
-  /* Add padding to body/main to account for bottom nav */
-  main,
-  .main-content {
-    padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important;
-  }
 
   /* Adjust navbar for mobile (smaller, logo-only) */
   .navbar {

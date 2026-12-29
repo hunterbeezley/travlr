@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
+import FollowButton from '@/components/FollowButton'
 import ShareButton from '@/components/story/share/ShareButton'
 import StoryNav from '@/components/story/StoryNav'
 import styles from '@/components/story/city/City.module.css'
@@ -46,28 +47,33 @@ export default async function CreatorPage({ params }: CreatorPageProps) {
   const { name, bio, avatarUrl, stories } = creator
 
   return (
-    <main className={styles.page}>
+    <>
       <StoryNav />
-      <header className={styles.creator}>
-        {avatarUrl && <Image src={avatarUrl} alt="" width={88} height={88} preload />}
-        <h1>{name}</h1>
-        {bio && <p>{bio}</p>}
-        <ShareButton title={`Stories by ${name}`} path={getCreatorPath(creator.username)} />
-      </header>
-      {stories.length === 0 ? (
-        <p className={styles.soft}>{name} hasn&apos;t published a story yet.</p>
-      ) : (
-        <div className={styles.grid}>
-          {stories.map((story, index) => (
-            <StoryTile
-              key={story.id}
-              story={story}
-              isLead={index === 0 && story.image !== null}
-              showAuthor={false}
-            />
-          ))}
-        </div>
-      )}
-    </main>
+      <main className={styles.page}>
+        <header className={styles.creator}>
+          {avatarUrl && <Image src={avatarUrl} alt="" width={88} height={88} preload />}
+          <h1>{name}</h1>
+          {bio && <p>{bio}</p>}
+          <div className={styles.creatorActions}>
+            {creator.id && <FollowButton userId={creator.id} name={name} />}
+            <ShareButton title={`Stories by ${name}`} path={getCreatorPath(creator.username)} />
+          </div>
+        </header>
+        {stories.length === 0 ? (
+          <p className={styles.soft}>{name} hasn&apos;t published a story yet.</p>
+        ) : (
+          <div className={styles.grid}>
+            {stories.map((story, index) => (
+              <StoryTile
+                key={story.id}
+                story={story}
+                isLead={index === 0 && story.image !== null}
+                showAuthor={false}
+              />
+            ))}
+          </div>
+        )}
+      </main>
+    </>
   )
 }

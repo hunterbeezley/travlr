@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react'
 import { PICTURE_SHAPES, type PictureShape } from './shapes'
 import styles from './Share.module.css'
 
-const LABELS = { story: 'Story', post: 'Post' }
+// Instagram's own names, with the shape, since "story" means something else here
+const LABELS = { story: 'Story 9:16', post: 'Post 4:5' }
 const HINTS = {
   story: "Choose Instagram, then Story. We'll copy your link so you can paste it into a Link sticker.",
   post: "Choose Instagram, then Post. Links in captions can't be tapped, so the picture shows where to find you.",
@@ -61,7 +62,7 @@ export default function SharePicture({ path }: { path: string }) {
   return (
     <div className={styles.picture}>
       <fieldset className={styles.shapes}>
-        <legend>For Instagram</legend>
+        <legend>Picture for Instagram</legend>
         {PICTURE_SHAPES.map(option => (
           <label key={option}>
             <input

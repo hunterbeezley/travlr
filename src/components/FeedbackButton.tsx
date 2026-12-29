@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 import { MessageCircle, X } from 'lucide-react'
 import { Z_INDEX } from '@/lib/mapUiConstants'
 
-export default function FeedbackButton() {
+export default function FeedbackButton({ className = 'navbar-feedback-trigger' }: { className?: string }) {
   const { user, profile } = useAuth()
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
@@ -20,7 +20,6 @@ export default function FeedbackButton() {
     e.preventDefault()
 
     if (!feedback.trim()) {
-      alert('Please enter your feedback')
       return
     }
 
@@ -46,8 +45,6 @@ export default function FeedbackButton() {
         throw new Error('Failed to submit feedback')
       }
 
-      const data = await response.json()
-
       setSubmitStatus('success')
       setFeedback('')
       setTimeout(() => {
@@ -70,9 +67,10 @@ export default function FeedbackButton() {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="navbar-feedback-trigger"
-        title="Send Feedback"
-        aria-label="Send Feedback"
+        className={className}
+        type="button"
+        title="Send feedback"
+        aria-label="Send feedback"
       >
         <MessageCircle size={17} strokeWidth={2} />
       </button>
@@ -178,7 +176,7 @@ export default function FeedbackButton() {
                 <button
                   key={type.value}
                   type="button"
-                  onClick={() => setFeedbackType(type.value as any)}
+                  onClick={() => setFeedbackType(type.value as typeof feedbackType)}
                   style={{
                     flex: 1,
                     padding: '0.75rem',

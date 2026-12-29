@@ -40,9 +40,9 @@ export default function PlaceCard(props: PlaceCardProps) {
   const mapsUrl = getMapsUrl({ placeName: place.name, googlePlaceId: place.id }, city)
 
   return (
-    <section className={styles.card} aria-label={place.name || 'Place'}>
+    <section className={styles.card} aria-label={place.name || 'Place'} aria-busy={!place.name}>
       <div className={styles.cardHeader}>
-        <h2>{place.name || 'Loading…'}</h2>
+        {place.name ? <h2>{place.name}</h2> : <p className={styles.soft}>Finding this place…</p>}
         <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
           <X size={20} aria-hidden />
         </button>

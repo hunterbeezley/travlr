@@ -111,7 +111,7 @@ export default function ProfilePageClient({ profile, stats }: ProfilePageClientP
         )}
 
         <div style={{ marginBottom: '1.5rem' }}>
-          <FollowButton userId={profile.id} username={profile.username} size="large" />
+          <FollowButton userId={profile.id} name={profile.full_name || profile.username || 'this person'} />
         </div>
 
         {/* Stats */}
