@@ -5,12 +5,64 @@
   --bg: light-dark(#ffffff, #121314);
   --ink: light-dark(#111213, #f3f3f1);
   --soft: light-dark(#5c6064, #a9adb1);
+  /* Dividers only. Anything you can press uses --edge, which is visible */
   --line: light-dark(#dfe1e3, #34373a);
+  --edge: light-dark(#8a8f94, #6b7075);
   --tint: light-dark(#f3f4f5, #1d1f21);
+  /* Blue is for things you can press, and for "you are here" */
   --blue: light-dark(#1746d1, #8fabff);
   --on-blue: light-dark(#ffffff, #0c1433);
+  /* The stop color marks places in a story: numbered stops and the route
+     between them. It's Travlr's signature, so keep it off buttons. */
+  --stop: light-dark(#d4431c, #ff8a65);
+  --on-stop: light-dark(#ffffff, #1b0a04);
   --red: light-dark(#b3261e, #ffb4ab);
   --on-red: light-dark(#ffffff, #3b0906);
   --green: light-dark(#1a7340, #7fd6a0);
   --amber: light-dark(#8a5a00, #f0c060);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: max(5vw, 20px);
+
+  /* Older names, still used by components shared with the main app */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--bg);
+  --card-foreground: var(--ink);
+  --card-elevated: var(--bg);
+  --card-hover: var(--tint);
+  --surface-subtle: var(--tint);
+  --border: var(--line);
+  --muted: var(--tint);
+  --muted-foreground: var(--soft);
+  --accent: var(--blue);
+  --accent-foreground: var(--on-blue);
+  --accent-hover: color-mix(in oklab, var(--blue) 86%, var(--ink));
+  --accent-subtle: color-mix(in oklab, var(--blue) 12%, var(--bg));
+  --destructive: var(--red);
+  --destructive-foreground: var(--on-red);
+  --destructive-hover: color-mix(in oklab, var(--red) 86%, var(--ink));
+  --destructive-subtle: color-mix(in oklab, var(--red) 10%, var(--bg));
+  --success: var(--green);
+  --success-subtle: color-mix(in oklab, var(--green) 12%, var(--bg));
+  --warning: var(--amber);
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-pill: 9999px;
+  --font-display: var(--font-serif), Georgia, serif;
+  --font-body: var(--font-sans), system-ui, sans-serif;
+  --transition: all 0.15s ease;
+  --transition-fast: all 0.1s ease;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--stop) 28%, var(--bg));
+  color: var(--ink);
+}
+
+html {
+  caret-color: var(--blue);
+  accent-color: var(--blue);
 }

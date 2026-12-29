@@ -28,7 +28,7 @@
 
 .coverText {
   display: grid;
-  gap: 16px;
+  gap: 18px;
   align-content: end;
   padding: 24px var(--gutter) 34px;
 }
@@ -45,10 +45,24 @@
   font-size: 14px;
 }
 
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .byline {
   display: flex;
-  gap: 11px;
+  flex-wrap: wrap;
+  gap: 12px;
   align-items: center;
+}
+
+.bylineText {
+  flex: 1 1 14ch;
 }
 
 .avatar {
@@ -65,6 +79,7 @@
 
 .author {
   font-weight: 600;
+  text-underline-offset: 3px;
 }
 
 img.avatar {
@@ -74,16 +89,13 @@ img.avatar {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-
-.actions {
   gap: 12px 20px;
+  align-items: center;
 }
 
 .actions > a:not(.button) {
   padding-block: 10px;
+  text-underline-offset: 3px;
 }
 
 .button {
@@ -92,17 +104,22 @@ img.avatar {
   justify-self: start;
   min-height: 44px;
   padding: 9px 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: 99px;
   background: var(--bg);
   color: var(--ink);
   font: 600 15px/1.4 var(--font-sans), system-ui, sans-serif;
   text-decoration: none;
   cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s var(--ease-out);
 }
 
 .button:hover {
   border-color: var(--ink);
+}
+
+.button:active {
+  transform: scale(0.97);
 }
 
 .body,
@@ -114,9 +131,13 @@ img.avatar {
   max-width: 900px;
 }
 
+/* One place. Phones: the stop sits beside the name, everything else full width */
 .chapter {
+  position: relative;
   display: grid;
-  gap: 16px;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px 14px;
+  align-items: start;
   padding: 34px var(--gutter) 40px;
   border-top: 1px solid var(--line);
 }
@@ -125,9 +146,30 @@ img.avatar {
   border-top: 0;
 }
 
+.chapter > :not(.stop, .chapterHead) {
+  grid-column: 1 / -1;
+}
+
 .chapter h2,
 .footer h2 {
   font-size: clamp(28px, 6.5vw, 40px);
+}
+
+.chapterHead {
+  padding-top: 2px;
+}
+
+/* The numbered stop. Same number, same color as its pin on the map */
+.stop {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--stop);
+  color: var(--on-stop);
+  font: 500 21px/1 var(--font-serif), Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .neighborhood {
@@ -135,10 +177,33 @@ img.avatar {
   color: var(--soft);
 }
 
+.chapterImages {
+  display: grid;
+  gap: 10px;
+}
+
 .chapterImage {
   position: relative;
   aspect-ratio: 4 / 3;
   background: var(--tint);
+}
+
+/* Phones: several photos become a row you swipe, not screens of scrolling */
+@media (max-width: 899px) {
+  .chapterImages:not([data-count='1']) {
+    grid-auto-columns: 86%;
+    grid-auto-flow: column;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .chapterImages:not([data-count='1']) .chapterImage {
+    scroll-snap-align: start;
+  }
 }
 
 .facts {
@@ -158,33 +223,77 @@ img.avatar {
   font-weight: 500;
 }
 
-/* Phones: a strip pinned to the bottom while the chapters scroll past */
+/* Phones: a strip pinned above the tab bar while the chapters scroll past */
 .map {
   position: sticky;
-  bottom: 0;
+  bottom: var(--tabs-h, 0px);
   z-index: 5;
   display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 16px;
+  grid-template-columns: 132px minmax(0, 1fr);
   align-items: center;
-  padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
 
 .mapCanvas {
-  height: 112px;
+  height: 104px;
   background: var(--tint);
 }
 
-.mapLabel {
-  display: grid;
-  padding-right: 16px;
+.map[data-expanded] {
+  grid-template-columns: 1fr;
 }
 
+.map[data-expanded] .mapCanvas {
+  height: 52svh;
+}
+
+.mapLabel {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px 10px 14px;
+}
+
+.mapLabel > div {
+  display: grid;
+  flex: 1;
+}
+
+.mapLabel .stop {
+  display: none;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+}
+
+/* Phones: two lines at most beside the little map */
 .mapLabel strong {
-  font: 500 19px/1.2 var(--font-serif), Georgia, serif;
+  display: -webkit-box;
+  overflow: hidden;
+  font: 500 18px/1.2 var(--font-serif), Georgia, serif;
   overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mapToggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.map[data-expanded] .mapLabel .stop {
+  display: grid;
 }
 
 .footer {
@@ -193,6 +302,15 @@ img.avatar {
   padding: 44px var(--gutter) 56px;
   border-top: 1px solid var(--line);
   background: var(--tint);
+}
+
+.footerAuthor {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding-bottom: 28px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
 }
 
 .footer summary {
@@ -216,7 +334,7 @@ img.avatar {
 @media (min-width: 900px) {
   .cover {
     grid-template-columns: 1fr 1fr;
-    min-height: min(100svh, 900px);
+    min-height: min(calc(100svh - 60px), 900px);
   }
 
   .coverImage {
@@ -233,6 +351,39 @@ img.avatar {
   .body {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
+  }
+
+  /* Desktop: the stops run down a rail, joined by the dashed route */
+  .chapter {
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 22px;
+  }
+
+  .chapter > :not(.stop, .chapterHead) {
+    grid-column: 2;
+  }
+
+  .chapter > .stop {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+
+  .chapter:not(:last-child)::before {
+    position: absolute;
+    top: calc(34px + 48px + 8px);
+    bottom: -26px;
+    left: calc(var(--gutter) + 23px);
+    border-left: 2px dashed color-mix(in oklab, var(--stop) 70%, var(--bg));
+    content: '';
+  }
+
+  .chapterImages:not([data-count='1']) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chapterImages:not([data-count='1']) .chapterImage:first-child {
+    grid-column: 1 / -1;
   }
 
   .map {
@@ -253,6 +404,24 @@ img.avatar {
   }
 
   .mapLabel {
-    padding: 20px 28px;
+    padding: 18px 28px;
+  }
+
+  .mapLabel .stop {
+    display: grid;
+  }
+
+  .mapLabel strong {
+    display: block;
+  }
+
+  .mapToggle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
   }
 }

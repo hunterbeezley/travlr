@@ -22,6 +22,8 @@ export interface StoryChapter {
 }
 
 export interface StoryAuthor {
+  /** Null for the sample story, which has no account behind it */
+  id: string | null
   username: string
   name: string
   bio: string | null

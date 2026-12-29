@@ -16,8 +16,9 @@ export async function GET(_request: Request, { params }: RouteContext) {
   return createInstagramPicture({
     shape,
     title: story.title,
-    byline: `By ${story.authorName}${count > 0 ? `, ${countOf(count, 'place', 'places')} in ${story.city}` : ''}`,
+    byline: `By ${story.authorName}${count > 0 ? `, ${countOf(count, 'stop', 'stops')} in ${story.city}` : ''}`,
     items: story.places.map(place => place.name),
+    numbered: true,
     photoUrl: story.image?.src,
     username: story.username,
   })

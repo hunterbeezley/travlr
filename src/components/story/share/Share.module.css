@@ -80,7 +80,7 @@
   place-items: center;
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: 99px;
   font-size: 15px;
   font-weight: 600;
@@ -147,8 +147,8 @@
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
 }
 
 .secondary {

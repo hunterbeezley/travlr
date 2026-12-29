@@ -1,6 +1,6 @@
 import 'server-only'
 import { ImageResponse } from 'next/og'
-import { INK, LINE, loadFonts, loadPhoto, SOFT, toJpeg, withoutEmoji } from './drawing'
+import { INK, LINE, loadFonts, loadPhoto, SOFT, toJpeg, withoutEmoji, Wordmark } from './drawing'
 
 export const CARD_SIZE = { width: 1200, height: 630 }
 export const CARD_TYPE = 'image/jpeg'
@@ -42,9 +42,7 @@ export async function createShareCard({ title, byline, places = [], photoUrl }: 
             padding: '52px 56px',
           }}
         >
-          <div style={{ display: 'flex', fontFamily: 'Newsreader', fontSize: 44, letterSpacing: '-0.02em' }}>
-            Travlr
-          </div>
+          <Wordmark size={44} />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <div
               style={{

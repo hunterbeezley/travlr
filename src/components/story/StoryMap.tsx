@@ -2,17 +2,10 @@
 
 import { useEffect, useRef } from 'react'
 import { Status, Wrapper } from '@googlemaps/react-wrapper'
+import { getMapTheme, type MapTheme } from '@/lib/stories/mapTheme'
 import type { StoryPlace } from './StoryBody'
 
 const PLACE_ZOOM = 14
-const INK = '#111213'
-const BLUE = '#1746d1'
-
-// The story's own places should be the only ones competing for attention
-const MAP_STYLES: google.maps.MapTypeStyle[] = [
-  { featureType: 'poi.business', stylers: [{ visibility: 'off' }] },
-  { featureType: 'transit', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
-]
 
 interface StoryMapProps {
   places: StoryPlace[]
@@ -20,16 +13,22 @@ interface StoryMapProps {
   onError: () => void
 }
 
-function getMarkerOptions(index: number, isActive: boolean): google.maps.MarkerOptions {
+/** Numbered stops, like the ones beside each place in the story */
+function getMarkerOptions(theme: MapTheme, index: number, isActive: boolean): google.maps.MarkerOptions {
   return {
-    label: { text: String(index + 1), color: '#ffffff', fontWeight: '600', fontSize: '13px' },
+    label: {
+      text: String(index + 1),
+      color: isActive ? theme.onStop : theme.onInk,
+      fontWeight: '600',
+      fontSize: isActive ? '15px' : '13px',
+    },
     icon: {
       path: google.maps.SymbolPath.CIRCLE,
       scale: isActive ? 17 : 12,
-      fillColor: isActive ? BLUE : INK,
+      fillColor: isActive ? theme.stop : theme.ink,
       fillOpacity: 1,
-      strokeColor: '#ffffff',
-      strokeWeight: 2,
+      strokeColor: theme.ring,
+      strokeWeight: 2.5,
     },
     zIndex: isActive ? 2 : 1,
   }
@@ -39,18 +38,22 @@ function MapCanvas({ places, activeIndex }: Omit<StoryMapProps, 'onError'>) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<google.maps.Map | null>(null)
   const markersRef = useRef<Map<number, google.maps.Marker>>(new Map())
+  const themeRef = useRef<MapTheme | null>(null)
 
   useEffect(() => {
     if (!containerRef.current) return
 
     const markers = markersRef.current
+    const theme = getMapTheme()
+    themeRef.current = theme
     const map = new google.maps.Map(containerRef.current, {
       center: places.find(place => place.location)?.location,
       zoom: PLACE_ZOOM,
       disableDefaultUI: true,
       gestureHandling: 'cooperative',
       keyboardShortcuts: false,
-      styles: MAP_STYLES,
+      styles: theme.styles,
+      backgroundColor: theme.isDark ? '#1d1f21' : undefined,
     })
     mapRef.current = map
 
@@ -62,7 +65,7 @@ function MapCanvas({ places, activeIndex }: Omit<StoryMapProps, 'onError'>) {
           map,
           position: place.location,
           title: place.placeName,
-          ...getMarkerOptions(index, false),
+          ...getMarkerOptions(theme, index, false),
         })
       )
     })
@@ -75,9 +78,12 @@ function MapCanvas({ places, activeIndex }: Omit<StoryMapProps, 'onError'>) {
   }, [places])
 
   useEffect(() => {
-    markersRef.current.forEach((marker, index) => {
-      marker.setOptions(getMarkerOptions(index, index === activeIndex))
-    })
+    const theme = themeRef.current
+    if (theme) {
+      markersRef.current.forEach((marker, index) => {
+        marker.setOptions(getMarkerOptions(theme, index, index === activeIndex))
+      })
+    }
 
     const location = places[activeIndex]?.location
     if (!mapRef.current || !location) return

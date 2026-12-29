@@ -9,23 +9,19 @@ interface StoryShelfProps {
   cityPath: string
 }
 
-/** A few stories by other people. Their places are the black pins. */
+/** A few stories by other people. Their places are the stop-colored circles. */
 export default function StoryShelf({ stories, hasOwnPlaces, cityPath }: StoryShelfProps) {
   return (
     <section className={styles.shelf} aria-label="Stories to read">
       <div className={styles.shelfHeader}>
         <h2>Stories to read</h2>
-        <div className={styles.shelfLinks}>
-          <a href="/saved">Saved</a>
-          <a href={cityPath}>See all</a>
-        </div>
+        <a href={cityPath}>See all</a>
       </div>
-      {hasOwnPlaces && (
-        <p className={styles.key}>
-          <span data-mine>Your places</span>
-          <span>Other people&apos;s</span>
-        </p>
-      )}
+      {/* A key for the pins, which differ by shape as well as color */}
+      <p className={styles.key}>
+        <span>Places in stories</span>
+        {hasOwnPlaces && <span data-mine>Your places</span>}
+      </p>
       {stories.length === 0 && <p className={styles.soft}>No stories from other people yet.</p>}
       <ul>
         {stories.map(story => (

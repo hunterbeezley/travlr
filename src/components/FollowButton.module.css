@@ -1,0 +1,50 @@
+/* Shared by both root layouts, so it relies on theme.css alone */
+.wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+}
+
+.follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 14px/1 var(--font-sans), system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s var(--ease-out);
+}
+
+.follow[aria-pressed='true'] {
+  border-color: var(--edge);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.follow:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.follow:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.error {
+  color: var(--red);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .follow {
+    transition: none;
+  }
+}

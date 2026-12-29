@@ -1,7 +1,8 @@
+/* The body already leaves room for the tab bar on phones */
 .page {
   display: flex;
   flex-direction: column;
-  height: 100svh;
+  height: calc(100svh - var(--tabs-h, 0px));
 }
 
 .map {
@@ -71,7 +72,7 @@
   align-items: center;
   padding-inline: 16px 8px;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: 999px;
   box-shadow: 0 2px 10px rgb(0 0 0 / 0.14);
   color: var(--soft);
@@ -112,7 +113,8 @@
   top: calc(100% + 8px);
   right: 0;
   left: 0;
-  max-height: 60svh;
+  /* Stays within the map, clear of the nav above and the tab bar below */
+  max-height: min(60svh, calc(100svh - var(--tabs-h, 0px) - 160px));
   overflow-y: auto;
   background: var(--bg);
   border: 1px solid var(--line);
@@ -197,11 +199,6 @@
   padding-inline: 16px;
 }
 
-.shelfLinks {
-  display: flex;
-  gap: 16px;
-}
-
 .shelf > p {
   padding: 4px 16px 0;
 }
@@ -215,17 +212,18 @@
 
 .key span::before {
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   margin-right: 6px;
-  background: #111213;
-  border: 1px solid #ffffff;
+  vertical-align: -1px;
+  background: var(--stop);
   border-radius: 50%;
   content: '';
 }
 
 .key [data-mine]::before {
-  background: #1746d1;
+  background: var(--ink);
+  border-radius: 3px;
 }
 
 .map .shelf ul {
@@ -378,19 +376,12 @@
   font: inherit;
 }
 
-@media (max-width: 767px) {
-  /* Room for the tab bar, which only signed-in people have */
-  .page[data-tabs] {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
-  }
-}
-
 @media (min-width: 768px) {
   .top {
     right: auto;
     left: 20px;
     top: 20px;
-    width: 420px;
+    width: 380px;
   }
 
   .panel {
@@ -398,7 +389,7 @@
     right: auto;
     bottom: auto;
     left: 20px;
-    width: 362px;
+    width: 380px;
     max-height: calc(100% - 110px);
     border: 1px solid var(--line);
     border-radius: 16px;

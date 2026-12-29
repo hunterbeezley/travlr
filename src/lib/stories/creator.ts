@@ -43,6 +43,7 @@ export const getCreator = cache(async (username: string): Promise<Creator | null
   if (storiesError) throw new Error(`Failed to load creator stories: ${storiesError.message}`)
 
   return {
+    id: person.id,
     username: person.username,
     name: person.full_name || person.username,
     bio: person.bio,

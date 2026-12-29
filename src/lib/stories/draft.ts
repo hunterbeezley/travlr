@@ -77,9 +77,19 @@ export function createChapter(placeId: string, placeName: string): DraftChapter 
 /** Returns what's stopping a save, or null when it can go ahead */
 export function getSaveProblem(draft: StoryDraft): string | null {
   if (!draft.title.trim()) return 'Give your story a title first.'
+  // A published story with no places would be a cover and nothing else
+  if (draft.isPublished && draft.chapters.length === 0) {
+    return 'A published story needs at least one place. Add one, or unpublish first.'
+  }
   const unnamed = draft.chapters.findIndex(chapter => !chapter.placeName.trim())
   if (unnamed >= 0) return `Add a name for place ${unnamed + 1}.`
   return null
+}
+
+/** Photos still waiting for a description, for people who can't see them */
+export function countMissingAlt(draft: StoryDraft): number {
+  const cover = draft.coverPath && !draft.coverAlt.trim() ? 1 : 0
+  return cover + draft.chapters.flatMap(chapter => chapter.photos).filter(photo => !photo.alt.trim()).length
 }
 
 export function getPublishProblem(draft: StoryDraft): string | null {

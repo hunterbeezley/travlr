@@ -1,43 +1,15 @@
 .page {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   max-width: 1280px;
   margin-inline: auto;
   padding: 0 var(--gutter) 64px;
 }
 
-/* Lines up with the main app's bar: same height, rule and wordmark */
-.nav {
-  display: flex;
-  gap: 22px;
-  align-items: center;
-  min-height: 56px;
-  margin-inline: calc(var(--gutter) * -1);
-  padding-inline: var(--gutter);
-  border-bottom: 1px solid var(--line);
-}
-
-.nav a {
-  padding-block: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.nav a:hover {
-  text-decoration: underline;
-}
-
-.nav .brand {
-  margin-right: auto;
-  font: 500 26px/1 var(--font-serif), Georgia, serif;
-  letter-spacing: -0.02em;
-}
-
 .header {
   display: grid;
-  gap: 8px;
-  padding-top: 12px;
+  gap: 10px;
+  padding-top: clamp(20px, 4vw, 44px);
 }
 
 .header h1 {
@@ -74,6 +46,13 @@
   font-size: 18px;
 }
 
+.creatorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 /* Stays in reach while scrolling a long list */
 .search {
   position: sticky;
@@ -88,7 +67,7 @@
   width: 100%;
   min-height: 52px;
   padding: 13px 20px;
-  border: 1px solid var(--soft);
+  border: 1px solid var(--edge);
   border-radius: 99px;
   background: var(--bg);
   color: var(--ink);
@@ -152,6 +131,11 @@
 .places {
   color: var(--soft);
   font-size: 15px;
+}
+
+.tilePlaces {
+  display: grid;
+  gap: 6px;
 }
 
 .soft {
@@ -222,13 +206,17 @@
   align-items: center;
   min-height: 44px;
   padding: 9px 18px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: 99px;
   background: var(--bg);
   color: var(--ink);
   font: 600 15px/1.4 var(--font-sans), system-ui, sans-serif;
   text-decoration: none;
   cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--ink);
 }
 
 .visuallyHidden {
@@ -247,8 +235,8 @@
   .lead {
     grid-column: 1 / -1;
     grid-template-columns: 1.5fr 1fr;
-    gap: 32px;
-    align-items: end;
+    gap: 40px;
+    align-items: center;
   }
 
   .lead .tileImage {

@@ -19,7 +19,7 @@ export default async function StoryCard({ params }: StoryCardProps) {
   const count = story.places.length
   return createShareCard({
     title: story.title,
-    byline: `By ${story.authorName}${count > 0 ? `, ${countOf(count, 'place', 'places')} in ${story.city}` : ''}`,
+    byline: `By ${story.authorName}${count > 0 ? `, ${countOf(count, 'stop', 'stops')} in ${story.city}` : ''}`,
     places: story.places.map(place => place.name),
     photoUrl: story.image?.src,
   })

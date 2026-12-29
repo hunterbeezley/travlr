@@ -1,0 +1,185 @@
+/* Shared by both root layouts, so it relies on theme.css alone */
+
+.bar {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  min-height: 60px;
+  /* Lines the wordmark up with the 1280px content column on wide screens */
+  padding-inline: max(var(--gutter), env(safe-area-inset-left), calc((100% - 1280px) / 2 + var(--gutter)));
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.brand {
+  margin-right: auto;
+  padding-block: 8px;
+  color: var(--ink);
+  font: 500 27px/1 var(--font-serif), Georgia, serif;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+/* The signature stop, standing in for the dot over nothing */
+.brand::after {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--stop);
+  content: '';
+}
+
+.links {
+  display: none;
+  gap: 4px;
+}
+
+.links a,
+.account,
+.signIn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 99px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.links a:hover,
+.account:hover {
+  color: var(--ink);
+  background: var(--tint);
+}
+
+.links a[aria-current='page'],
+.account[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--stop);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.signIn {
+  border: 1px solid var(--edge);
+  color: var(--ink);
+}
+
+.signIn:hover {
+  border-color: var(--ink);
+}
+
+.end {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.accountWide {
+  display: none;
+}
+
+.feedback {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.feedback:hover {
+  color: var(--ink);
+  background: var(--tint);
+}
+
+/* Phones: a labelled tab bar within reach of a thumb */
+.tabs {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1100;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 4px max(4px, env(safe-area-inset-left)) env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.tabs a {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  align-content: center;
+  min-height: 56px;
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabs a[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.tabs a[aria-current='page'] span {
+  text-decoration: underline;
+  text-decoration-color: var(--stop);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.tabs a:active svg {
+  transform: scale(0.9);
+}
+
+.tabs svg {
+  transition: transform 0.15s var(--ease-out);
+}
+
+/* Pages read --tabs-h to keep sticky bars and content clear of the tab bar */
+@media (max-width: 767px) {
+  :global(:root):has(.tabs) {
+    --tabs-h: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  :global(body):has(.tabs) {
+    padding-bottom: var(--tabs-h);
+  }
+}
+
+@media (min-width: 768px) {
+  .links,
+  .accountWide {
+    display: flex;
+  }
+
+  .tabs {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs svg,
+  .links a {
+    transition: none;
+  }
+}

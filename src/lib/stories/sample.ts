@@ -15,7 +15,7 @@ export const SAMPLE_STORY: Story = {
     src: '/samples/hot-dogs/cover.jpg',
     alt: 'Bratwurst in a crusty roll with fried onions, beside a spoon of mustard',
   },
-  author: { username: 'sample', name: 'Juno', bio: 'Nine years in Portland, most of them hungry.', avatarUrl: null },
+  author: { id: null, username: 'sample', name: 'Juno', bio: 'Nine years in Portland, most of them hungry.', avatarUrl: null },
   chapters: [
     {
       id: 'sample-1',

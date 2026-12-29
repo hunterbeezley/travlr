@@ -1,9 +1,5 @@
 /* Base for the story pages. Kept apart from the main app's globals.css,
    whose overflow rules prevent the map from sticking while you scroll. */
-:root {
-  --gutter: max(5vw, 20px);
-}
-
 *,
 *::before,
 *::after {

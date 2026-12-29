@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/app/(main)/globals.css"
+        ],
+        "createdAt": "2026-12-29T03:07:35.703Z",
+        "reason": "Claude triage: .spinner (globals.css ~L204) is a 60px circular loading spinner using the standard border-top technique, not an accent border on a card; flagged as a false positive in the 2026-12-28 critique"
+      }
+    ]
+  }
+}

@@ -99,7 +99,7 @@ export default function StoriesMap({ publicStories, publicLocations }: StoriesMa
   }
 
   return (
-    <div className={styles.page} data-tabs={user ? '' : undefined}>
+    <div className={styles.page}>
       {!loading && user && profile && !profile.username && (
         <ProfileCompletion onComplete={refreshProfile} />
       )}

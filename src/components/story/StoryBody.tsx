@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { Maximize2, Minimize2 } from 'lucide-react'
 import type { StoryChapter } from '@/lib/stories/types'
 import styles from './Story.module.css'
 
@@ -21,6 +22,8 @@ export default function StoryBody({ places, city, children }: StoryBodyProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isNear, setIsNear] = useState(false)
   const [mapFailed, setMapFailed] = useState(false)
+  // Phones: the strip along the bottom opens into a bigger map
+  const [isExpanded, setIsExpanded] = useState(false)
 
   const handleMapError = useCallback(() => setMapFailed(true), [])
 
@@ -67,15 +70,32 @@ export default function StoryBody({ places, city, children }: StoryBodyProps) {
     <div ref={containerRef} className={showMap ? styles.body : styles.bodyPlain}>
       <div className={styles.chapters}>{children}</div>
       {showMap && (
-        <aside className={styles.map} aria-label={`Map of places in ${city}`}>
-          <div className={styles.mapCanvas}>
+        <aside
+          className={styles.map}
+          aria-label={`Map of places in ${city}`}
+          data-expanded={isExpanded ? '' : undefined}
+        >
+          <div className={styles.mapCanvas} id="story-map">
             {isNear && (
               <StoryMap places={places} activeIndex={activeIndex} onError={handleMapError} />
             )}
           </div>
           <div className={styles.mapLabel}>
-            <strong>{activeIndex + 1}. {active.placeName}</strong>
-            {active.neighborhood && <span className={styles.small}>{active.neighborhood}</span>}
+            <span className={styles.stop} aria-hidden="true">{activeIndex + 1}</span>
+            <div>
+              <strong>{active.placeName}</strong>
+              {active.neighborhood && <span className={styles.small}>{active.neighborhood}</span>}
+            </div>
+            <button
+              type="button"
+              className={styles.mapToggle}
+              aria-expanded={isExpanded}
+              aria-controls="story-map"
+              aria-label={isExpanded ? 'Make the map smaller' : 'Make the map bigger'}
+              onClick={() => setIsExpanded(!isExpanded)}
+            >
+              {isExpanded ? <Minimize2 size={18} aria-hidden /> : <Maximize2 size={18} aria-hidden />}
+            </button>
           </div>
         </aside>
       )}

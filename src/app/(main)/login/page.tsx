@@ -6,8 +6,14 @@ import { useRouter } from 'next/navigation'
 import Auth from '@/components/Auth'
 import { useAuth } from '@/hooks/useAuth'
 
-// Only known pages, so a link can't send someone to another site
-const NEXT_PAGES = ['/write', '/saved']
+// Only pages on this site, so a link can't send someone somewhere else
+const NEXT_PREFIXES = ['/write', '/saved', '/map', '/s/', '/city/', '/profile', '/settings', '/friends']
+
+function getNextPage(next: string | null): string {
+  if (!next || !next.startsWith('/') || next.startsWith('//') || next.includes('\\')) return '/'
+  if (next === '/' || NEXT_PREFIXES.some(prefix => next.startsWith(prefix))) return next
+  return '/'
+}
 
 export default function LoginPage() {
   const router = useRouter()
@@ -16,13 +22,13 @@ export default function LoginPage() {
   useEffect(() => {
     if (!user) return
     const next = new URLSearchParams(window.location.search).get('next')
-    router.replace(next && NEXT_PAGES.includes(next) ? next : '/map')
+    router.replace(getNextPage(next))
   }, [user, router])
 
   return (
     <main style={{ maxWidth: '464px', margin: '0 auto', padding: '2rem' }}>
       <h1 style={{ marginBottom: '2rem', textAlign: 'center' }}>
-        <Link href="/map" style={{ color: 'inherit', textDecoration: 'none' }}>Travlr</Link>
+        <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Travlr</Link>
       </h1>
       <Auth />
       {/* Stories are open to everyone */}

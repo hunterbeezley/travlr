@@ -26,7 +26,7 @@ export default function AddToStory({ place, userId, myStories, onAdded }: AddToS
   const [error, setError] = useState('')
 
   if (!userId) {
-    return <Link className={styles.primary} href="/login">Sign in to add to a story</Link>
+    return <Link className={styles.primary} href="/login?next=%2Fmap">Sign in to add to a story</Link>
   }
 
   if (added) {

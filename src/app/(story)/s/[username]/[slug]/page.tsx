@@ -4,6 +4,7 @@ import StoryBody from '@/components/story/StoryBody'
 import StoryChapter from '@/components/story/StoryChapter'
 import StoryCover from '@/components/story/StoryCover'
 import StoryFooter from '@/components/story/StoryFooter'
+import StoryNav from '@/components/story/StoryNav'
 import { getStoryPath } from '@/lib/stories/links'
 import { getPublishedStory } from '@/lib/stories/queries'
 
@@ -58,16 +59,19 @@ export default async function StoryPage({ params }: StoryPageProps) {
   }))
 
   return (
-    <main>
-      <StoryCover story={story} />
-      {story.chapters.length > 0 && (
-        <StoryBody places={places} city={story.city}>
-          {story.chapters.map((chapter, index) => (
-            <StoryChapter key={chapter.id} chapter={chapter} number={index + 1} city={story.city} />
-          ))}
-        </StoryBody>
-      )}
-      <StoryFooter story={story} />
-    </main>
+    <>
+      <StoryNav />
+      <main>
+        <StoryCover story={story} />
+        {story.chapters.length > 0 && (
+          <StoryBody places={places} city={story.city}>
+            {story.chapters.map((chapter, index) => (
+              <StoryChapter key={chapter.id} chapter={chapter} number={index + 1} city={story.city} />
+            ))}
+          </StoryBody>
+        )}
+        <StoryFooter story={story} />
+      </main>
+    </>
   )
 }
