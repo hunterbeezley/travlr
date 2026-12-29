@@ -197,6 +197,11 @@
   padding-inline: 16px;
 }
 
+.shelfLinks {
+  display: flex;
+  gap: 16px;
+}
+
 .shelf > p {
   padding: 4px 16px 0;
 }

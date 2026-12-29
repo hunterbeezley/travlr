@@ -16,6 +16,15 @@ export async function getOwnStoryData() {
   return data
 }
 
+export async function getOwnSavedStories() {
+  const { data, error } = await supabase
+    .from('saved_stories')
+    .select('story_id, created_at')
+    .eq('user_id', await getUserId())
+  if (error) throw new Error(error.message)
+  return data
+}
+
 interface PhotoRow {
   cover_image_path: string | null
   chapters: { media: { path: string }[] }[]

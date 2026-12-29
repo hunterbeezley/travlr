@@ -53,7 +53,12 @@ export default function ProfileStories({ userId, username, isOwner = false }: Pr
     <section>
       <div className="profile-stories-header">
         <h2>Stories</h2>
-        {isOwner && <Link href="/write" className="btn btn-primary btn-small">Write a story</Link>}
+        {isOwner && (
+          <div className="profile-stories-links">
+            <Link href="/saved">Saved stories</Link>
+            <Link href="/write" className="btn btn-primary btn-small">Write a story</Link>
+          </div>
+        )}
       </div>
       {hasError && <p role="alert">Stories didn&apos;t load. Refresh to try again.</p>}
       {!stories && !hasError && <p className="text-muted">Loading stories…</p>}

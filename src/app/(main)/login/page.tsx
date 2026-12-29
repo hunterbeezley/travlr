@@ -6,15 +6,17 @@ import { useRouter } from 'next/navigation'
 import Auth from '@/components/Auth'
 import { useAuth } from '@/hooks/useAuth'
 
+// Only known pages, so a link can't send someone to another site
+const NEXT_PAGES = ['/write', '/saved']
+
 export default function LoginPage() {
   const router = useRouter()
   const { user } = useAuth()
 
   useEffect(() => {
     if (!user) return
-    // Only known pages, so a link can't send someone to another site
     const next = new URLSearchParams(window.location.search).get('next')
-    router.replace(next === '/write' ? '/write' : '/map')
+    router.replace(next && NEXT_PAGES.includes(next) ? next : '/map')
   }, [user, router])
 
   return (

@@ -1,12 +1,13 @@
 import 'server-only'
 import { cache } from 'react'
 import { getPlaceCoordinates } from './coordinates'
-import { createPublicClient, toImage } from './publicClient'
+import { toImage } from './images'
+import { createPublicClient } from './publicClient'
 import { SAMPLE_STORY } from './sample'
 import type { Story, StoryChapter } from './types'
 
 const STORY_COLUMNS = `
-  slug, title, intro, city, cover_image_path, cover_image_alt,
+  id, slug, title, intro, city, cover_image_path, cover_image_alt,
   author:users!inner(username, full_name, bio),
   chapters:story_chapters(
     id, sort_order, place_name, neighborhood, body, what_to_get, best_time,
@@ -37,6 +38,7 @@ interface ChapterRow {
 }
 
 interface StoryRow {
+  id: string
   slug: string
   title: string
   intro: string
@@ -102,6 +104,7 @@ export const getPublishedStory = cache(
     if (!data) return null
 
     return {
+      id: data.id,
       slug: data.slug,
       title: data.title,
       intro: data.intro,

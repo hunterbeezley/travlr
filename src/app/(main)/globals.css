@@ -1744,6 +1744,12 @@ a.card,
 }
 
 /* Stories on a profile */
+.profile-stories-links {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
 .profile-stories-header .btn {
   flex: none;
   width: auto;

@@ -1,6 +1,6 @@
 // src/lib/database.ts
 import { removePhotos } from './stories/photos'
-import { getOwnStoryData, getOwnStoryPhotoPaths } from './stories/accountData'
+import { getOwnSavedStories, getOwnStoryData, getOwnStoryPhotoPaths } from './stories/accountData'
 import { supabase } from './supabase'
 import { logger } from './logger'
 
@@ -192,7 +192,7 @@ export class DatabaseService {
         throw new Error(error.message)
       }
 
-      return { ...data, stories: await getOwnStoryData() }
+      return { ...data, stories: await getOwnStoryData(), saved_stories: await getOwnSavedStories() }
     } catch (error) {
       logger.error('Error in exportUserData:', error)
       throw error
