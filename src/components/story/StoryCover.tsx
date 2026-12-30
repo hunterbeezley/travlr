@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import FollowButton from '@/components/FollowButton'
-import { getCityPath, getCreatorPath, getStoryPath } from '@/lib/stories/links'
+import { getCityPath, getCreatorPath, getEditPath, getStoryPath } from '@/lib/stories/links'
 import type { Story } from '@/lib/stories/types'
+import OwnerSwitch from './OwnerSwitch'
 import SaveButton from './saved/SaveButton'
 import ShareButton from './share/ShareButton'
 import RouteLine from './RouteLine'
@@ -51,7 +52,12 @@ export default function StoryCover({ story, isPreview = false }: StoryCoverProps
         </div>
         {!isPreview && (
           <div className={styles.actions}>
-            {!story.sample && <SaveButton storyId={story.id} title={story.title} />}
+            <OwnerSwitch
+              authorId={author.id}
+              owner={<Link className={styles.edit} href={getEditPath(story.id)}>Edit story</Link>}
+            >
+              {!story.sample && <SaveButton storyId={story.id} title={story.title} />}
+            </OwnerSwitch>
             <ShareButton title={story.title} path={getStoryPath(author.username, story.slug)} />
             {cityPath && <Link href={cityPath}>More {story.city} stories</Link>}
           </div>
