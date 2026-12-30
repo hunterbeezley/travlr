@@ -114,8 +114,21 @@ img.avatar {
   transition: border-color 0.15s ease, transform 0.15s var(--ease-out);
 }
 
+/* The author's way back into the editor: an action, so blue */
+.edit {
+  composes: button;
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
 .button:hover {
   border-color: var(--ink);
+}
+
+.edit:hover {
+  border-color: var(--blue);
+  background: color-mix(in oklab, var(--blue) 88%, var(--ink));
 }
 
 .button:active {

@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import FollowButton from '@/components/FollowButton'
-import { getCityPath, getCreatorPath } from '@/lib/stories/links'
+import { getCityPath, getCreatorPath, getEditPath } from '@/lib/stories/links'
 import type { Story } from '@/lib/stories/types'
+import OwnerSwitch from './OwnerSwitch'
 import SaveButton from './saved/SaveButton'
 import styles from './Story.module.css'
 
@@ -11,12 +12,25 @@ export default function StoryFooter({ story }: { story: Story }) {
   return (
     <footer className={styles.footer}>
       {story.author.id && (
-        <div className={styles.footerAuthor}>
-          <p className={styles.reading}>
-            Like {story.author.name}&apos;s picks? Follow to hear when they publish the next one.
-          </p>
-          <FollowButton userId={story.author.id} name={story.author.name} />
-        </div>
+        <OwnerSwitch
+          authorId={story.author.id}
+          owner={
+            <div className={styles.footerAuthor}>
+              <p className={styles.reading}>This is your story, as readers see it.</p>
+              <div className={styles.actions}>
+                <Link className={styles.edit} href={getEditPath(story.id)}>Edit story</Link>
+                <Link href="/write">Your stories</Link>
+              </div>
+            </div>
+          }
+        >
+          <div className={styles.footerAuthor}>
+            <p className={styles.reading}>
+              Like {story.author.name}&apos;s picks? Follow to hear when they publish the next one.
+            </p>
+            <FollowButton userId={story.author.id} name={story.author.name} />
+          </div>
+        </OwnerSwitch>
       )}
       <h2>{cityPath ? `Find more in ${story.city}` : 'Find more on Travlr'}</h2>
       <p className={styles.reading}>Travlr is where locals share the places they&apos;d send a friend.</p>

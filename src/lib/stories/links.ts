@@ -39,3 +39,8 @@ export function getChapterAnchor(chapterId: string): string {
 export function getCityPath(city: string): string | null {
   return city === LAUNCH_CITY.name ? `/city/${LAUNCH_CITY.slug}` : null
 }
+
+/** The editor for one of your own stories */
+export function getEditPath(storyId: string): string {
+  return `/write/${encodeURIComponent(storyId)}`
+}
