@@ -5,7 +5,25 @@ import { NextRequest, NextResponse } from 'next/server'
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN
 const GITHUB_OWNER = process.env.GITHUB_OWNER || 'hunterbeezley'
-const GITHUB_REPO = process.env.GITHUB_REPO || 'travlr'
+// No default: messages carry usernames, so they must never reach the public code repository
+const GITHUB_REPO = process.env.GITHUB_FEEDBACK_REPO
+
+const GITHUB_HEADERS = {
+  'Authorization': `Bearer ${GITHUB_TOKEN}`,
+  'Accept': 'application/vnd.github.v3+json',
+  'User-Agent': 'Travlr-Feedback-Bot',
+}
+
+/** Asks GitHub each time, as a repository can be made public later */
+async function isPrivateRepo(repoUrl: string): Promise<boolean> {
+  const response = await fetch(repoUrl, { headers: GITHUB_HEADERS, cache: 'no-store' })
+  if (!response.ok) {
+    logger.error('Could not check the feedback repository:', response.status)
+    return false
+  }
+  const repo = (await response.json()) as { private?: boolean }
+  return repo.private === true
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -39,9 +57,9 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Check if GitHub token is configured
-    if (!GITHUB_TOKEN) {
-      logger.error('GITHUB_TOKEN is not configured')
+    const repoUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`
+    if (!GITHUB_TOKEN || !GITHUB_REPO || !(await isPrivateRepo(repoUrl))) {
+      logger.error('Feedback needs GITHUB_TOKEN, and GITHUB_FEEDBACK_REPO set to a private repository')
       return NextResponse.json(
         { error: 'Feedback system is not configured' },
         { status: 500 }
@@ -79,14 +97,12 @@ ${sanitizedFeedback}
 
     // Create GitHub issue
     const response = await fetch(
-      `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/issues`,
+      `${repoUrl}/issues`,
       {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${GITHUB_TOKEN}`,
-          'Accept': 'application/vnd.github.v3+json',
+          ...GITHUB_HEADERS,
           'Content-Type': 'application/json',
-          'User-Agent': 'Travlr-Feedback-Bot'
         },
         body: JSON.stringify({
           title: issueTitle,
@@ -102,13 +118,7 @@ ${sanitizedFeedback}
       throw new Error(`GitHub API returned ${response.status}`)
     }
 
-    const issue = await response.json()
-
-    return NextResponse.json({
-      success: true,
-      issueNumber: issue.number,
-      issueUrl: issue.html_url
-    })
+    return NextResponse.json({ success: true })
   } catch (error) {
     logger.error('Error creating GitHub issue:', error)
     return NextResponse.json(
