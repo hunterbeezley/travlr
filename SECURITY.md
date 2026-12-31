@@ -62,24 +62,11 @@ Performs comprehensive audit including:
 
 **Results Location:** `security-reports/audit-[timestamp].md`
 
-### Automated Audits (GitHub Actions)
+### Automated Checks
 
-The repository includes a GitHub Actions workflow that runs security audits:
-
-**Location:** `.github/workflows/security-audit.yml`
-
-**Triggers:**
-- Manual trigger via GitHub Actions UI
-- Weekly on Mondays at 9 AM UTC
-- On pull requests to main branch
-
-**What it checks:**
-- npm audit for vulnerabilities
-- ESLint security rules
-- Secret scanning with Trufflehog
-- Trivy vulnerability scanning
-- Unsafe React patterns
-- Environment variable usage
+- **CI** (`.github/workflows/ci.yml`): lint and type check on every pull request and on pushes to main
+- **Dependabot** (`.github/dependabot.yml`): weekly npm updates and monthly GitHub Actions updates
+- **Vercel**: builds every pull request
 
 ## 🚨 Remaining Security Tasks
 
