@@ -2,10 +2,10 @@
 
 ## 📋 Project Context
 
-**Project Name:** Travlr - Social Pin & Collection Platform
-**Tech Stack:** Next.js 15, TypeScript, Google Maps API, Supabase
+**Project Name:** Travlr - Stories by locals about the places they love
+**Tech Stack:** Next.js 16, TypeScript, Google Maps API, Supabase
 **Architecture:** Server-side rendering, PostgreSQL with RLS, Supabase Auth + Storage
-**Goal:** Compete with Pinbox as a more social alternative for discovering and sharing places
+**Goal:** A personal project, passion first and business second: a lovely way for locals to share the places they'd send a friend. Portland first.
 
 ## 🎯 Core Principles
 
@@ -457,31 +457,28 @@ Before proposing changes:
 
 ## 🎯 Current Project State
 
-**Status:** Development - Core features complete, social features in progress
-**Production Ready:** No - Needs social features + legal docs (5-6 weeks)
-**Goal:** Compete with Pinbox as a more social alternative
+**Status:** Live but not announced. Stories replaced collections, pins, voting and the trip planner in December 2026.
+**Stage:** Getting ready for a small, invite-only beta with friends. Fully public comes later.
+**Constraint:** Hosting must stay free. Weigh every new API call, photo size and paid service against that.
+
 **Priority:**
-1. Add voting/comments system (Issue #30)
-2. Add city-based discovery feed (Issue #29)
-3. Legal compliance (Issue #21)
+1. Get ready for friends: invite-only sign-up (#215), usage caps (#216), privacy page (#21), PR #193, first real stories (#218)
+2. Run the friends beta and learn from it (#219)
+3. Before going public: finish the legal documents (#21), story reporting (#217), accessibility (#24)
 
-**Implemented Features:**
-- Pin creation with Google Places integration (up to 5 images)
-- Collections (public/private, custom colors)
-- Follow system and notifications
-- User profiles with stats
-- Friends/Discover tabs
-- Interactive Google Maps with multiple styles
-- GDPR compliance (data export, account deletion)
+**Wait until someone in the beta asks:**
+- Creator links (#207) and video embeds (#208)
+- More cities, more social features, another redesign, making money
 
-**Missing Critical Features (vs Pinbox):**
-- Voting/rating system (Issue #30) ⭐ CRITICAL
-- Comments on collections (Issue #30) ⭐ CRITICAL
-- City-based discovery feed (Issue #29) ⭐ CRITICAL
-- Mobile optimization (Issue #26)
-- UX polish (Issue #31)
+**What exists:**
+- Stories: ordered Google places with photos and notes, drafts, publishing, saving
+- Portland page with search, a map, and a public page for each writer
+- Sharing: link previews and pictures for Instagram
+- Following people, whose new stories appear on the home page
+- Page and story counts without cookies
+- Data export and account deletion
 
-**See:** COMPETITIVE_ANALYSIS.md for full feature comparison
+**See:** docs/COMPETITIVE_ANALYSIS_2026.md for the market and what it means for us
 
 ## 💡 Communication Preferences
 
@@ -529,7 +526,7 @@ gh pr create --title "..." --body "Closes #30"  # Create PR
 - **README.md** - Project overview, setup, and feature list
 - **TODO.md** - Quick reference to GitHub issues (not source of truth)
 - **CLAUDE.md** - This file - project conventions and workflow
-- **COMPETITIVE_ANALYSIS.md** - Feature comparison with Pinbox
+- **docs/COMPETITIVE_ANALYSIS_2026.md** - The market and what it means for us
 - **SECURITY.md** - Security overview and status
 - **LEGAL_COMPLIANCE_CHECKLIST.md** - Legal requirements tracker
 - **GitHub Issues** - Source of truth for all tasks (gh issue list)
@@ -561,7 +558,7 @@ gh pr create --title "..." --body "Closes #30"  # Create PR
 
 ---
 
-**Last Updated:** March 17, 2026
+**Last Updated:** December 31, 2026
 
 This file defines how we work together on this project. Following these guidelines ensures:
 - Clean, maintainable codebase
