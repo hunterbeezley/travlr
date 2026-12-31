@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { countAction } from '@/lib/analytics'
 import { PICTURE_SHAPES, type PictureShape } from './shapes'
 import styles from './Share.module.css'
 
@@ -18,7 +17,12 @@ interface Picture {
   file: File | null
 }
 
-export default function SharePicture({ path }: { path: string }) {
+interface SharePictureProps {
+  path: string
+  onShared: () => void
+}
+
+export default function SharePicture({ path, onShared }: SharePictureProps) {
   const [shape, setShape] = useState<PictureShape>('story')
   const [picture, setPicture] = useState<Picture | null>(null)
   const [message, setMessage] = useState('')
@@ -54,7 +58,7 @@ export default function SharePicture({ path }: { path: string }) {
     try {
       // The picture alone. Phones may drop it when a link comes along.
       await navigator.share({ files: [file] })
-      countAction('Shared', { method: 'picture' })
+      onShared()
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return
       setMessage("Sharing didn't open. Press and hold the picture to save it, then add it in Instagram.")
@@ -92,7 +96,7 @@ export default function SharePicture({ path }: { path: string }) {
             className={styles.primary}
             href={src}
             download={file.name}
-            onClick={() => countAction('Shared', { method: 'picture' })}
+            onClick={onShared}
           >
             Save picture
           </a>

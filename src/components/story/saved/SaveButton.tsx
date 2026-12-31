@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { countAction } from '@/lib/analytics'
+import { countStoryAction } from '@/lib/stories/countStory'
 import { useSavedStories } from '@/lib/stories/useSavedStories'
 import styles from './Saved.module.css'
 
@@ -24,7 +25,10 @@ export default function SaveButton({ storyId, title, showLink = true }: SaveButt
     setError('')
     try {
       await setSaved(storyId, !isSaved)
-      if (!isSaved) countAction('Story saved')
+      if (!isSaved) {
+        countAction('Story saved')
+        void countStoryAction(storyId, 'save')
+      }
     } catch {
       setError("That didn't save. Check your connection and try again.")
     } finally {

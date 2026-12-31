@@ -8,9 +8,11 @@ interface ShareButtonProps {
   title: string
   /** Path of the page being shared */
   path: string
+  /** The story to count this for, if it's one */
+  storyId?: string
 }
 
-export default function ShareButton({ title, path }: ShareButtonProps) {
+export default function ShareButton({ title, path, storyId }: ShareButtonProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   // Pictures are only drawn for people who ask to share
   const [isOpen, setIsOpen] = useState(false)
@@ -33,6 +35,7 @@ export default function ShareButton({ title, path }: ShareButtonProps) {
         isOpen={isOpen}
         title={title}
         path={path}
+        storyId={storyId}
         onClose={() => setIsOpen(false)}
       />
     </>

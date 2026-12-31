@@ -1,0 +1,100 @@
+.counts {
+  display: grid;
+  gap: 14px;
+}
+
+.periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.periods legend {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.periods label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 12px 0 12px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th:first-child {
+  padding-left: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.table thead th {
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.note {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+/* On phones the title gets its own line, with the numbers below it */
+@media (max-width: 599px) {
+  .table thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .table tbody td {
+    padding-top: 8px;
+    font-size: 20px;
+  }
+
+  .table tbody td::before {
+    display: block;
+    color: var(--soft);
+    content: attr(data-label);
+    font-size: 14px;
+  }
+}
