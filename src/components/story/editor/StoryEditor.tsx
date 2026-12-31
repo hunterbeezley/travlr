@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { countAction } from '@/lib/analytics'
 import {
   createChapter,
   getPublishProblem,
@@ -126,6 +127,8 @@ export default function StoryEditor({ initialDraft, userId }: StoryEditorProps) 
     run(getPublishProblem(draft), async () => {
       await save()
       markStored(draft, { ...(await publishStory(draft)), isPublished: true })
+      // Putting a story back up isn't a new one
+      if (!draft.publishedAt) countAction('Story published')
       setView('published')
     })
 

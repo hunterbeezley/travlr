@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { countAction } from '@/lib/analytics'
 import { PICTURE_SHAPES, type PictureShape } from './shapes'
 import styles from './Share.module.css'
 
@@ -53,6 +54,7 @@ export default function SharePicture({ path }: { path: string }) {
     try {
       // The picture alone. Phones may drop it when a link comes along.
       await navigator.share({ files: [file] })
+      countAction('Shared', { method: 'picture' })
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return
       setMessage("Sharing didn't open. Press and hold the picture to save it, then add it in Instagram.")
@@ -86,7 +88,14 @@ export default function SharePicture({ path }: { path: string }) {
       </div>
       {file && !canShare ? (
         <>
-          <a className={styles.primary} href={src} download={file.name}>Save picture</a>
+          <a
+            className={styles.primary}
+            href={src}
+            download={file.name}
+            onClick={() => countAction('Shared', { method: 'picture' })}
+          >
+            Save picture
+          </a>
           <p>This browser can&apos;t send pictures to other apps. Save it, then add it in Instagram.</p>
         </>
       ) : (

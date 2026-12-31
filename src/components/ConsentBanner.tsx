@@ -42,7 +42,7 @@ export default function ConsentBanner() {
   return (
     <section className={styles.banner} aria-label="Cookies">
       <p>
-        Travlr uses essential cookies. By continuing, you agree to our{' '}
+        Travlr uses essential cookies and counts visits. By continuing, you agree to our{' '}
         <a href="/privacy">Privacy Policy</a>.
       </p>
       <div className={styles.buttons}>

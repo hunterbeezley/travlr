@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type RefObject } from 'react'
+import { countAction } from '@/lib/analytics'
 import SharePicture from './SharePicture'
 import styles from './Share.module.css'
 
@@ -19,6 +20,7 @@ export default function ShareDialog({ dialogRef, isOpen, title, path, onClose }:
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${path}`)
       setMessage('Link copied')
+      countAction('Shared', { method: 'copy' })
     } catch {
       setMessage('Copy the link from your address bar instead')
     }
@@ -27,6 +29,7 @@ export default function ShareDialog({ dialogRef, isOpen, title, path, onClose }:
   const sendLink = async () => {
     try {
       await navigator.share({ title, url: `${window.location.origin}${path}` })
+      countAction('Shared', { method: 'link' })
     } catch (error) {
       // Closing the share sheet is not a failure
       if (error instanceof DOMException && error.name === 'AbortError') return

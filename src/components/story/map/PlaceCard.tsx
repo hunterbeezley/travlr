@@ -4,6 +4,7 @@ import { X } from 'lucide-react'
 import { getChapterAnchor, getMapsUrl, getStoryPath } from '@/lib/stories/links'
 import type { MapStory, Mention } from '@/lib/stories/mapPlaces'
 import type { GooglePlace } from '@/lib/stories/usePlaceSearch'
+import MapsLink from '../MapsLink'
 import AddToStory from './AddToStory'
 import styles from './StoriesMap.module.css'
 
@@ -57,7 +58,7 @@ export default function PlaceCard(props: PlaceCardProps) {
         <div className={styles.actions}>
           <AddToStory place={place} userId={userId} myStories={myStories} onAdded={onAdded} />
           {mapsUrl && (
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer">Hours and directions in Google Maps</a>
+            <MapsLink href={mapsUrl}>Hours and directions in Google Maps</MapsLink>
           )}
         </div>
       )}

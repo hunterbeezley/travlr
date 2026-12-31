@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
+import { countAction } from '@/lib/analytics'
 import { DatabaseService } from '@/lib/database'
 import { logger } from '@/lib/logger'
 import styles from './FollowButton.module.css'
@@ -62,6 +63,7 @@ export default function FollowButton({ userId, name, onFollowChange }: FollowBut
       const ok = next ? await DatabaseService.followUser(userId) : await DatabaseService.unfollowUser(userId)
       if (!ok) throw new Error('Follow change was refused')
       setIsFollowing(next)
+      if (next) countAction('Followed')
       onFollowChange?.(next)
     } catch (caught) {
       logger.error('Error changing follow:', caught)
