@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import StoryBody from '@/components/story/StoryBody'
 import StoryChapter from '@/components/story/StoryChapter'
 import StoryCover from '@/components/story/StoryCover'
+import StoryFacts from '@/components/story/StoryFacts'
 import StoryFooter from '@/components/story/StoryFooter'
 import StoryNav from '@/components/story/StoryNav'
 import { getStoryPath } from '@/lib/stories/links'
@@ -61,6 +62,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
   return (
     <>
       <StoryNav />
+      {!story.sample && <StoryFacts story={story} />}
       <main>
         <StoryCover story={story} />
         {story.chapters.length > 0 && (

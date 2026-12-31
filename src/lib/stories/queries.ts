@@ -7,7 +7,7 @@ import { SAMPLE_STORY } from './sample'
 import type { Story, StoryChapter } from './types'
 
 const STORY_COLUMNS = `
-  id, slug, title, intro, city, cover_image_path, cover_image_alt,
+  id, slug, title, intro, city, cover_image_path, cover_image_alt, published_at, updated_at,
   author:users!stories_user_id_fkey!inner(id, username, full_name, bio, profile_image),
   chapters:story_chapters(
     id, sort_order, place_name, neighborhood, body, what_to_get, best_time,
@@ -45,6 +45,8 @@ interface StoryRow {
   city: string
   cover_image_path: string | null
   cover_image_alt: string
+  published_at: string
+  updated_at: string
   author: { id: string; username: string; full_name: string | null; bio: string | null; profile_image: string | null }
   chapters: ChapterRow[]
 }
@@ -110,6 +112,8 @@ export const getPublishedStory = cache(
       intro: data.intro,
       city: data.city,
       cover: data.cover_image_path ? toImage(data.cover_image_path, data.cover_image_alt) : null,
+      publishedAt: data.published_at,
+      updatedAt: data.updated_at,
       author: {
         id: data.author.id,
         username: data.author.username,

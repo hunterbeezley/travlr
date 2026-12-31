@@ -26,7 +26,7 @@ export default function StoryFooter({ story }: { story: Story }) {
         >
           <div className={styles.footerAuthor}>
             <p className={styles.reading}>
-              Like {story.author.name}&apos;s picks? Follow to hear when they publish the next one.
+              Like {story.author.name}&apos;s picks? Follow to see their next story on your home page.
             </p>
             <FollowButton userId={story.author.id} name={story.author.name} />
           </div>
