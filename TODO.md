@@ -13,7 +13,6 @@ A short guide to what comes first. [GitHub Issues](https://github.com/hunterbeez
 | [#215](https://github.com/hunterbeezley/travlr/issues/215) | Make sign-up invite-only |
 | [#216](https://github.com/hunterbeezley/travlr/issues/216) | Set usage caps and alerts so hosting stays free |
 | [#21](https://github.com/hunterbeezley/travlr/issues/21) | Publish a plain privacy page, as the site already links to one |
-| [#192](https://github.com/hunterbeezley/travlr/issues/192) | Test PR #193 signed in, then merge it |
 | [#218](https://github.com/hunterbeezley/travlr/issues/218) | Replace the test story and write the first real ones |
 
 ## Next: learn

@@ -462,7 +462,7 @@ Before proposing changes:
 **Constraint:** Hosting must stay free. Weigh every new API call, photo size and paid service against that.
 
 **Priority:**
-1. Get ready for friends: invite-only sign-up (#215), usage caps (#216), privacy page (#21), PR #193, first real stories (#218)
+1. Get ready for friends: invite-only sign-up (#215), usage caps (#216), privacy page (#21), first real stories (#218)
 2. Run the friends beta and learn from it (#219)
 3. Before going public: finish the legal documents (#21), story reporting (#217), accessibility (#24)
 

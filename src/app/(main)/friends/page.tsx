@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import Navbar from '@/components/Navbar'
 import UserAvatar from '@/components/UserAvatar'
-import Auth from '@/components/Auth'
+import SignIn from '@/components/auth/SignIn'
 import EmptyState from '@/components/EmptyState'
 import { SearchX, UserPlus, Search, MapPin, Users, Folder } from 'lucide-react'
 
@@ -504,7 +504,7 @@ export default function FriendsPage() {
   }
 
   if (!user) {
-    return <Auth />
+    return <SignIn />
   }
 
   return (

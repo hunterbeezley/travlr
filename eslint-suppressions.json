@@ -32,11 +32,6 @@
       "count": 2
     }
   },
-  "src/components/Auth.tsx": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 3
-    }
-  },
   "src/components/PWAInstallPrompt.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1

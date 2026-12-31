@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import Auth from '@/components/Auth'
+import SignIn from '@/components/auth/SignIn'
 import { useAuth } from '@/hooks/useAuth'
 
 // Only pages on this site, so a link can't send someone somewhere else
@@ -30,7 +30,7 @@ export default function LoginPage() {
       <h1 style={{ marginBottom: '2rem', textAlign: 'center' }}>
         <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Travlr</Link>
       </h1>
-      <Auth />
+      <SignIn />
       {/* Stories are open to everyone */}
       <p style={{ textAlign: 'center', padding: '1.5rem 0' }}>
         Just visiting? <Link href="/city/portland">Browse Portland stories</Link>
