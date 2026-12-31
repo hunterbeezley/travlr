@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import type { User } from '@supabase/supabase-js'
 import UserAvatar from '@/components/UserAvatar'
-import { useAuth } from '@/hooks/useAuth'
+import { useAuth, type UserProfile } from '@/hooks/useAuth'
 import { logger } from '@/lib/logger'
 import { getPhotoProblem, uploadProfilePhoto } from '@/lib/profileImage'
 import { supabase } from '@/lib/supabase'
@@ -11,16 +12,18 @@ import styles from './Account.module.css'
 const NAME_LIMIT = 60
 const BIO_LIMIT = 200
 
-/** Name, bio and photo: the parts of a profile readers see on your page */
-export default function ProfileEditor() {
-  const { user, profile, refreshProfile } = useAuth()
-  const [name, setName] = useState(profile?.full_name ?? '')
-  const [bio, setBio] = useState(profile?.bio ?? '')
+interface ProfileFormProps {
+  user: User
+  profile: UserProfile
+  refreshProfile: () => Promise<void>
+}
+
+function ProfileForm({ user, profile, refreshProfile }: ProfileFormProps) {
+  const [name, setName] = useState(profile.full_name ?? '')
+  const [bio, setBio] = useState(profile.bio ?? '')
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
   const [isBusy, setIsBusy] = useState(false)
-
-  if (!user || !profile) return null
 
   const saveFields = async (fields: Record<string, string | null>, done: string) => {
     setIsBusy(true)
@@ -110,4 +113,17 @@ export default function ProfileEditor() {
       <button className={styles.primary} disabled={isBusy || !isChanged}>Save profile</button>
     </form>
   )
+}
+
+/**
+ * Name, bio and photo: the parts of a profile readers see on your page. The
+ * form waits for the profile, as starting empty would let a save erase it.
+ */
+export default function ProfileEditor() {
+  const { user, profile, loading, refreshProfile } = useAuth()
+  if (loading) return <p className={styles.hint}>Loading your profile…</p>
+  if (!user || !profile) {
+    return <p role="alert" className={styles.error}>Your profile didn&apos;t load. Close this and open it again.</p>
+  }
+  return <ProfileForm user={user} profile={profile} refreshProfile={refreshProfile} />
 }

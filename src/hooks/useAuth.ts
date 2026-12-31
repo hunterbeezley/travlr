@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { User } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
 
-interface UserProfile {
+export interface UserProfile {
   id: string
   email?: string
   username?: string | null
