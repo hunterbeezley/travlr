@@ -4,19 +4,6 @@ import { getOwnSavedStories, getOwnStoryData, getOwnStoryPhotoPaths } from './st
 import { supabase } from './supabase'
 import { logger } from './logger'
 
-export interface Notification {
-  id: string
-  type: 'new_follower' | 'friend_collection' | 'collection_comment' | 'mention'
-  title: string
-  message: string
-  actor_id: string | null
-  actor_username: string | null
-  actor_profile_image: string | null
-  related_id: string | null
-  is_read: boolean
-  created_at: string
-}
-
 export class DatabaseService {
   /**
    * Check if user is following another user
@@ -84,98 +71,6 @@ export class DatabaseService {
       return data as boolean
     } catch (error) {
       logger.error('💥 DatabaseService error:', error)
-      return false
-    }
-  }
-
-  /**
-   * Get user notifications
-   */
-  static async getUserNotifications(limit: number = 50): Promise<Notification[]> {
-    try {
-      const { data, error } = await supabase.rpc('get_user_notifications', {
-        limit_count: limit
-      })
-
-      if (error) {
-        logger.error('Error fetching notifications:', error)
-        return []
-      }
-
-      return data || []
-    } catch (error) {
-      logger.error('Error in getUserNotifications:', error)
-      return []
-    }
-  }
-
-  /**
-   * Get unread notification count
-   */
-  static async getUnreadNotificationCount(): Promise<number> {
-    try {
-      const { data, error } = await supabase.rpc('get_unread_notification_count')
-
-      if (error) {
-        logger.error('Error fetching unread count:', error)
-        return 0
-      }
-
-      return data || 0
-    } catch (error) {
-      logger.error('Error in getUnreadNotificationCount:', error)
-      return 0
-    }
-  }
-
-  /**
-   * Mark notification as read
-   */
-  static async markNotificationRead(notificationId: string): Promise<boolean> {
-    try {
-      const { error } = await supabase
-        .from('notifications')
-        .update({ is_read: true })
-        .eq('id', notificationId)
-
-      if (error) {
-        logger.error('Error marking notification as read:', error)
-        return false
-      }
-
-      return true
-    } catch (error) {
-      logger.error('Error in markNotificationRead:', error)
-      return false
-    }
-  }
-
-  /**
-   * Mark all notifications as read for current user
-   */
-  static async markAllNotificationsRead(): Promise<boolean> {
-    try {
-      const { data: { user } } = await supabase.auth.getUser()
-
-      if (!user) {
-        logger.error('No authenticated user')
-        return false
-      }
-
-      const { error } = await supabase
-        .from('notifications')
-        .update({ is_read: true })
-        .eq('user_id', user.id)
-        .eq('is_read', false)
-
-      if (error) {
-        logger.error('Error marking all notifications as read:', error)
-        return false
-      }
-
-      return true
-    } catch (error) {
-      logger.error('Error in markAllNotificationsRead:', error)
       return false
     }
   }
