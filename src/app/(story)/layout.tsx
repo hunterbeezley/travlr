@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import ConsentBanner from '@/components/ConsentBanner'
+import PasswordLinkRedirect from '@/components/PasswordLinkRedirect'
 import PWARegister from '@/components/PWARegister'
 import VisitCounter from '@/components/VisitCounter'
 import { SITE_URL } from '@/lib/siteUrl'
@@ -37,6 +38,7 @@ export default function StoryLayout({ children }: { children: React.ReactNode })
   return (
     <html lang="en" className={fontVariables}>
       <body>
+        <PasswordLinkRedirect />
         <PWARegister />
         {children}
         <ConsentBanner />

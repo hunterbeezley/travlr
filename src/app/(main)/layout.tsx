@@ -4,6 +4,7 @@ import { fontVariables } from "@/styles/fonts";
 import "@/styles/theme.css";
 import "./globals.css";
 import ConsentBanner from "@/components/ConsentBanner";
+import PasswordLinkRedirect from "@/components/PasswordLinkRedirect";
 import PWARegister from "@/components/PWARegister";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 import VisitCounter from "@/components/VisitCounter";
@@ -89,6 +90,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512.png" />
       </head>
       <body className="antialiased">
+        <PasswordLinkRedirect />
         <PWARegister />
         {children}
         <ConsentBanner />

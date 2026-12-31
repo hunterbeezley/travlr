@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
 import Navbar from '@/components/Navbar'
-import Auth from '@/components/Auth'
+import SignIn from '@/components/auth/SignIn'
 import { Mail, Bell } from 'lucide-react'
 
 interface NotificationPreferences {
@@ -95,7 +95,7 @@ export default function NotificationSettingsPage() {
   }
 
   if (!user) {
-    return <Auth />
+    return <SignIn />
   }
 
   if (loading) {
