@@ -240,20 +240,20 @@ $ npm run security:audit
 
 ### GitHub Actions
 
-The repository includes a GitHub Actions workflow that runs automatically.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to main:
 
-**File:** `.github/workflows/security-audit.yml`
+```bash
+npm run lint
+npm run typecheck
+```
 
-**When it runs:**
-- Manually via GitHub Actions UI
-- Weekly on Mondays at 9 AM UTC
-- On pull requests to main
+Vercel builds every pull request, so CI does not.
 
-**To trigger manually:**
-1. Go to GitHub repository
-2. Click "Actions" tab
-3. Select "Security Audit" workflow
-4. Click "Run workflow"
+Lint errors that existed when CI was added are recorded in
+`eslint-suppressions.json`, so only new ones fail. After fixing some, shrink the
+file with `npm run lint -- --prune-suppressions`.
+
+The scripts in this folder are only run by hand.
 
 ### Pre-commit Hook (Optional)
 
