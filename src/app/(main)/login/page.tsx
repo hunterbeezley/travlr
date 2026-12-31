@@ -7,7 +7,7 @@ import Auth from '@/components/Auth'
 import { useAuth } from '@/hooks/useAuth'
 
 // Only pages on this site, so a link can't send someone somewhere else
-const NEXT_PREFIXES = ['/write', '/saved', '/map', '/s/', '/city/', '/profile', '/settings', '/friends']
+const NEXT_PREFIXES = ['/write', '/saved', '/map', '/s/', '/city/', '/profile', '/you', '/settings', '/friends']
 
 function getNextPage(next: string | null): string {
   if (!next || !next.startsWith('/') || next.startsWith('//') || next.includes('\\')) return '/'

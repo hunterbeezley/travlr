@@ -27,6 +27,7 @@ import PhotoField from './PhotoField'
 import PlaceSearch from './PlaceSearch'
 import PublishedPanel from './PublishedPanel'
 import StoryPreview from './StoryPreview'
+import UsernameStep from './UsernameStep'
 import styles from './Editor.module.css'
 
 interface StoryEditorProps {
@@ -36,7 +37,13 @@ interface StoryEditorProps {
 
 type View = 'edit' | 'preview' | 'published'
 
-const timeFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' })
+const backupFormat = new Intl.DateTimeFormat(undefined, {
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+})
 
 export default function StoryEditor({ initialDraft, userId }: StoryEditorProps) {
   const router = useRouter()
@@ -156,6 +163,7 @@ export default function StoryEditor({ initialDraft, userId }: StoryEditorProps) 
 
   const handleRestore = () => {
     if (!backup.offer) return
+    if (isDirty && !window.confirm('Replace what you have typed since opening with the copy on this device?')) return
     // Writing comes from the copy; whether it's published comes from the account
     const { isPublished, publishedAt, slug, username } = saved
     setDraft({ ...backup.offer.draft, isPublished, publishedAt, slug, username })
@@ -191,7 +199,7 @@ export default function StoryEditor({ initialDraft, userId }: StoryEditorProps) 
         className={styles.back}
         href="/write"
         onClick={event => {
-          if (isDirty && !window.confirm('Leave without saving your changes?')) event.preventDefault()
+          if (isDirty && !window.confirm('Your changes are kept on this device but not saved to your account. Leave anyway?')) event.preventDefault()
         }}
       >
         Your stories
@@ -200,13 +208,21 @@ export default function StoryEditor({ initialDraft, userId }: StoryEditorProps) 
       {backup.offer && (
         <div className={styles.nudge} role="region" aria-label="Unsaved writing">
           <p>
-            You have unsaved writing from {timeFormat.format(backup.offer.savedAt)} on this device.
+            This device kept writing you hadn&rsquo;t saved, from {backupFormat.format(backup.offer.savedAt)}.
           </p>
           <div className={styles.nudgeActions}>
             <button type="button" className={styles.primary} onClick={handleRestore}>Bring it back</button>
-            <button type="button" className={styles.textButton} onClick={backup.dismiss}>Discard it</button>
+            <button type="button" className={styles.textButton} onClick={backup.clearOffer}>Discard it</button>
           </div>
         </div>
+      )}
+
+      {!draft.username && (
+        <UsernameStep
+          userId={userId}
+          heading="Pick a username so you can publish"
+          onDone={username => markStored(saved, { username })}
+        />
       )}
 
       <label className={styles.field}>

@@ -93,7 +93,7 @@ export function countMissingAlt(draft: StoryDraft): number {
 }
 
 export function getPublishProblem(draft: StoryDraft): string | null {
-  if (!draft.username) return 'Choose a username on your profile before you publish.'
+  if (!draft.username) return 'Pick a username at the top of this page before you publish.'
   if (draft.chapters.length === 0) return 'Add at least one place before you publish.'
   return getSaveProblem(draft)
 }
