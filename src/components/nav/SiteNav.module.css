@@ -65,7 +65,7 @@
   color: var(--ink);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--stop);
+  text-decoration-color: var(--ink);
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
 }
@@ -127,7 +127,8 @@
   gap: 3px;
   justify-items: center;
   align-content: center;
-  min-height: 56px;
+  /* With the 4px padding and 1px border, the bar is exactly --tabs-h tall */
+  min-height: 59px;
   color: var(--soft);
   font-size: 12px;
   font-weight: 500;
@@ -142,7 +143,7 @@
 
 .tabs a[aria-current='page'] span {
   text-decoration: underline;
-  text-decoration-color: var(--stop);
+  text-decoration-color: var(--ink);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }

@@ -22,4 +22,4 @@ export const NAV_ITEMS: NavItem[] = [
 ]
 
 export const isAccountPage = (path: string) =>
-  path.startsWith('/profile') || path.startsWith('/settings') || path.startsWith('/friends')
+  path === '/you' || path === '/profile' || path.startsWith('/settings') || path.startsWith('/friends')

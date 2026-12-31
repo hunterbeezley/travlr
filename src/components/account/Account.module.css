@@ -1,0 +1,239 @@
+/* The owner's tools on their writer page, and the account sheet they open */
+
+.write,
+.secondary,
+.photoButton span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid var(--edge);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 15px/1.4 var(--font-sans), system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s var(--ease-out);
+}
+
+.write {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.secondary:hover,
+.photoButton:hover span {
+  border-color: var(--ink);
+}
+
+.write:active,
+.secondary:active,
+.photoButton:active span {
+  transform: scale(0.97);
+}
+
+/* A sheet from the bottom on phones, a panel in the middle on wider screens */
+.sheet {
+  width: min(520px, 100vw);
+  max-width: 100vw;
+  max-height: min(92dvh, 860px);
+  margin: auto auto 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 18px 18px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+@media (min-width: 640px) {
+  .sheet {
+    margin: auto;
+    border-radius: 18px;
+  }
+}
+
+.content {
+  display: grid;
+  gap: 24px;
+  padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h2 {
+  margin: 0;
+  font: 500 26px/1.2 var(--font-serif), Georgia, serif;
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.quiet:disabled {
+  opacity: 0.5;
+}
+
+.profile {
+  display: grid;
+  gap: 16px;
+}
+
+.photoRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.photoButton {
+  position: relative;
+}
+
+/* The file input covers its label, so it stays reachable by keyboard */
+.photoButton input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.photoButton input:focus-visible + span {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field > span {
+  font-weight: 600;
+}
+
+.field small,
+.hint {
+  margin: 0;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.hint:empty {
+  display: none;
+}
+
+/* 16px or larger, or iPhones zoom the page when a field is tapped */
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--soft);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.45 var(--font-sans), system-ui, sans-serif;
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--soft);
+}
+
+.error {
+  margin: 0;
+  color: var(--red);
+}
+
+.primary {
+  justify-self: start;
+  min-height: 44px;
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--blue);
+  color: var(--on-blue);
+  font: 600 15px/1.4 var(--font-sans), system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.links li {
+  border-bottom: 1px solid var(--line);
+}
+
+.links a {
+  display: grid;
+  gap: 2px;
+  padding: 14px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.links a span {
+  font-weight: 600;
+}
+
+.links a small {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.links a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.signOut {
+  justify-self: start;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid var(--red);
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--red);
+  font: 600 15px/1.4 var(--font-sans), system-ui, sans-serif;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .write,
+  .secondary,
+  .photoButton span {
+    transition: none;
+  }
+}

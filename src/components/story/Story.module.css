@@ -274,11 +274,10 @@ img.avatar {
 }
 
 .mapLabel .stop {
-  display: none;
   flex: none;
-  width: 30px;
-  height: 30px;
-  font-size: 16px;
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
 }
 
 /* Phones: two lines at most beside the little map */
@@ -306,7 +305,9 @@ img.avatar {
 }
 
 .map[data-expanded] .mapLabel .stop {
-  display: grid;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
 }
 
 .footer {
@@ -418,10 +419,6 @@ img.avatar {
 
   .mapLabel {
     padding: 18px 28px;
-  }
-
-  .mapLabel .stop {
-    display: grid;
   }
 
   .mapLabel strong {

@@ -6,6 +6,7 @@ import { CircleUser } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import UserAvatar from '@/components/UserAvatar'
 import FeedbackButton from '@/components/FeedbackButton'
+import { getCreatorPath } from '@/lib/stories/links'
 import { isAccountPage, NAV_ITEMS } from './navItems'
 import styles from './SiteNav.module.css'
 
@@ -17,13 +18,16 @@ import styles from './SiteNav.module.css'
 export default function SiteNav() {
   const pathname = usePathname() ?? '/'
   const { user, profile, loading } = useAuth()
-  const onAccount = isAccountPage(pathname)
+  // "You" is your own writer page, once you have a username to have one at
+  const youHref = profile?.username ? getCreatorPath(profile.username) : '/you'
+  const onAccount = isAccountPage(pathname) || decodeURIComponent(pathname) === decodeURIComponent(youHref)
+  const isCurrent = (matches: (path: string) => boolean) => !onAccount && matches(pathname)
   const loginHref = `/login?next=${encodeURIComponent(pathname)}`
 
   const account = user ? (
     <Link
       className={styles.account}
-      href="/profile"
+      href={youHref}
       aria-current={onAccount ? 'page' : undefined}
     >
       <UserAvatar profileImageUrl={profile?.profile_image} email={user.email || ''} size="tiny" />
@@ -42,7 +46,7 @@ export default function SiteNav() {
             <Link
               key={item.href}
               href={item.href}
-              aria-current={item.matches(pathname) ? 'page' : undefined}
+              aria-current={isCurrent(item.matches) ? 'page' : undefined}
             >
               {item.label}
             </Link>
@@ -57,7 +61,7 @@ export default function SiteNav() {
 
       <nav className={styles.tabs} aria-label="Main">
         {NAV_ITEMS.map(({ href, label, icon: Icon, matches }) => {
-          const current = matches(pathname)
+          const current = isCurrent(matches)
           return (
             <Link key={href} href={href} aria-current={current ? 'page' : undefined}>
               <Icon size={22} strokeWidth={current ? 2.4 : 1.8} aria-hidden />
@@ -66,14 +70,15 @@ export default function SiteNav() {
           )
         })}
         {user ? (
-          <Link href="/profile" aria-current={onAccount ? 'page' : undefined}>
+          <Link href={youHref} aria-current={onAccount ? 'page' : undefined}>
             <UserAvatar profileImageUrl={profile?.profile_image} email={user.email || ''} size="tiny" />
             <span>You</span>
           </Link>
         ) : (
-          <Link href={loginHref}>
+          // While sign-in is still unknown, "You" holds the place; /you sorts it out
+          <Link href={loading ? '/you' : loginHref}>
             <CircleUser size={22} strokeWidth={1.8} aria-hidden />
-            <span>Sign in</span>
+            <span>{loading ? 'You' : 'Sign in'}</span>
           </Link>
         )}
       </nav>

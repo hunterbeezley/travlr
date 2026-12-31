@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from 'react'
 import { Status, Wrapper } from '@googlemaps/react-wrapper'
-import { getMapTheme, type MapTheme } from '@/lib/stories/mapTheme'
+import { drawRoute, getMapTheme, type MapTheme } from '@/lib/stories/mapTheme'
 import type { StoryPlace } from './StoryBody'
 
 const PLACE_ZOOM = 14
+const MIN_ROUTE_HEIGHT = 240
 
 interface StoryMapProps {
   places: StoryPlace[]
@@ -13,22 +14,27 @@ interface StoryMapProps {
   onError: () => void
 }
 
-/** Numbered stops, like the ones beside each place in the story */
+/**
+ * Numbered stops, like the ones beside each place in the story. Every stop
+ * is the stop color; the one you're reading is larger, with an ink ring, so
+ * it stands out by size and outline and not by color alone.
+ */
 function getMarkerOptions(theme: MapTheme, index: number, isActive: boolean): google.maps.MarkerOptions {
   return {
     label: {
       text: String(index + 1),
-      color: isActive ? theme.onStop : theme.onInk,
+      color: theme.onStop,
+      fontFamily: 'Georgia, serif',
       fontWeight: '600',
-      fontSize: isActive ? '15px' : '13px',
+      fontSize: isActive ? '16px' : '13px',
     },
     icon: {
       path: google.maps.SymbolPath.CIRCLE,
       scale: isActive ? 17 : 12,
-      fillColor: isActive ? theme.stop : theme.ink,
+      fillColor: theme.stop,
       fillOpacity: 1,
-      strokeColor: theme.ring,
-      strokeWeight: 2.5,
+      strokeColor: isActive ? theme.ink : theme.ring,
+      strokeWeight: isActive ? 3 : 2.5,
     },
     zIndex: isActive ? 2 : 1,
   }
@@ -39,6 +45,8 @@ function MapCanvas({ places, activeIndex }: Omit<StoryMapProps, 'onError'>) {
   const mapRef = useRef<google.maps.Map | null>(null)
   const markersRef = useRef<Map<number, google.maps.Marker>>(new Map())
   const themeRef = useRef<MapTheme | null>(null)
+  // The map opens showing every stop; it only follows the reader after that
+  const shownIndexRef = useRef(activeIndex)
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -57,6 +65,16 @@ function MapCanvas({ places, activeIndex }: Omit<StoryMapProps, 'onError'>) {
     })
     mapRef.current = map
 
+    const stops = places.flatMap(place => (place.location ? [place.location] : []))
+    const route = drawRoute(map, stops, theme)
+    // Only a map tall enough to show the whole route opens on all of it;
+    // the little strip on phones stays close in on the stop
+    if (stops.length > 1 && containerRef.current.clientHeight >= MIN_ROUTE_HEIGHT) {
+      const bounds = new google.maps.LatLngBounds()
+      stops.forEach(stop => bounds.extend(stop))
+      map.fitBounds(bounds, 48)
+    }
+
     places.forEach((place, index) => {
       if (!place.location) return
       markers.set(
@@ -73,6 +91,7 @@ function MapCanvas({ places, activeIndex }: Omit<StoryMapProps, 'onError'>) {
     return () => {
       markers.forEach(marker => marker.setMap(null))
       markers.clear()
+      route?.setMap(null)
       mapRef.current = null
     }
   }, [places])
@@ -85,6 +104,8 @@ function MapCanvas({ places, activeIndex }: Omit<StoryMapProps, 'onError'>) {
       })
     }
 
+    if (shownIndexRef.current === activeIndex) return
+    shownIndexRef.current = activeIndex
     const location = places[activeIndex]?.location
     if (!mapRef.current || !location) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
