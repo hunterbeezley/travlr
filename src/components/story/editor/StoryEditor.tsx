@@ -209,7 +209,7 @@ export default function StoryEditor({ initialDraft, userId }: StoryEditorProps) 
           </p>
           <div className={styles.nudgeActions}>
             <button type="button" className={styles.primary} onClick={handleRestore}>Bring it back</button>
-            <button type="button" className={styles.textButton} onClick={backup.dismiss}>Discard it</button>
+            <button type="button" className={styles.textButton} onClick={backup.clearOffer}>Discard it</button>
           </div>
         </div>
       )}

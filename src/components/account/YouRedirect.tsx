@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/hooks/useAuth'
 import { getCreatorPath } from '@/lib/stories/links'
@@ -14,7 +15,8 @@ import styles from '@/components/story/editor/Editor.module.css'
  */
 export default function YouRedirect() {
   const router = useRouter()
-  const { user, profile, loading } = useAuth()
+  const { user, profile, loading, refreshProfile } = useAuth()
+  const [isRetrying, setIsRetrying] = useState(false)
   const username = profile?.username
 
   useEffect(() => {
@@ -35,6 +37,25 @@ export default function YouRedirect() {
           heading="Pick a username"
           onDone={chosen => router.replace(getCreatorPath(chosen))}
         />
+      </main>
+    )
+  }
+
+  // Signed in, but the profile didn't load
+  if (!loading && user && !profile && !isRetrying) {
+    const handleRetry = async () => {
+      setIsRetrying(true)
+      await refreshProfile()
+      setIsRetrying(false)
+    }
+    return (
+      <main className={styles.page}>
+        <h1>Your page</h1>
+        <p role="alert">Your page didn&apos;t load. Check your connection and try again.</p>
+        <div className={styles.nudgeActions}>
+          <button type="button" className={styles.primary} onClick={handleRetry}>Try again</button>
+          <Link href="/write">Your stories</Link>
+        </div>
       </main>
     )
   }
