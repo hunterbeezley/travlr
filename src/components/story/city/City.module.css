@@ -79,6 +79,18 @@
   gap: 38px 24px;
 }
 
+.sectionHeading {
+  color: var(--soft);
+  font: 600 16px/1.4 var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.followed {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 14px;
+}
+
 .tile,
 .lead {
   display: grid;
