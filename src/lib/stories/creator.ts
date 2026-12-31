@@ -1,5 +1,6 @@
 import 'server-only'
 import { cache } from 'react'
+import { getProfileLinks, type LinkValues, type ProfileLink } from '@/lib/profileLinks'
 import { CITY_STORY_COLUMNS, toCityStory, type CityStoryRow } from './cityStory'
 import { getAvatarUrl } from './images'
 import { createPublicClient } from './publicClient'
@@ -9,10 +10,11 @@ import type { StoryAuthor } from './types'
 const MAX_STORIES = 200
 
 export interface Creator extends StoryAuthor {
+  links: ProfileLink[]
   stories: CityStory[]
 }
 
-interface CreatorRow {
+interface CreatorRow extends LinkValues {
   id: string
   username: string
   full_name: string | null
@@ -25,7 +27,7 @@ export const getCreator = cache(async (username: string): Promise<Creator | null
   const client = createPublicClient()
   const { data: person, error } = await client
     .from('users')
-    .select('id, username, full_name, bio, profile_image')
+    .select('id, username, full_name, bio, profile_image, instagram, tiktok, youtube, website')
     .eq('username', username)
     .limit(1)
     .maybeSingle<CreatorRow>()
@@ -48,6 +50,7 @@ export const getCreator = cache(async (username: string): Promise<Creator | null
     name: person.full_name || person.username,
     bio: person.bio,
     avatarUrl: getAvatarUrl(person.profile_image),
+    links: getProfileLinks(person),
     stories: stories.map(toCityStory),
   }
 })

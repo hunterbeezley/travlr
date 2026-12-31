@@ -5,12 +5,28 @@ import type { User } from '@supabase/supabase-js'
 import UserAvatar from '@/components/UserAvatar'
 import { useAuth, type UserProfile } from '@/hooks/useAuth'
 import { logger } from '@/lib/logger'
+import { parseLink, type LinkField, type LinkValues } from '@/lib/profileLinks'
 import { getPhotoProblem, uploadProfilePhoto } from '@/lib/profileImage'
 import { supabase } from '@/lib/supabase'
+import LinkFields from './LinkFields'
 import styles from './Account.module.css'
 
 const NAME_LIMIT = 60
 const BIO_LIMIT = 200
+const LINK_FIELDS: LinkField[] = ['instagram', 'tiktok', 'youtube', 'website']
+
+type LinkInputs = Record<LinkField, string>
+
+/** Handles are shown with the @ people know them by */
+function toInputs(stored: Partial<LinkValues>): LinkInputs {
+  const show = (handle?: string | null) => (handle ? `@${handle}` : '')
+  return {
+    instagram: show(stored.instagram),
+    tiktok: show(stored.tiktok),
+    youtube: show(stored.youtube),
+    website: stored.website ?? '',
+  }
+}
 
 interface ProfileFormProps {
   user: User
@@ -21,6 +37,7 @@ interface ProfileFormProps {
 function ProfileForm({ user, profile, refreshProfile }: ProfileFormProps) {
   const [name, setName] = useState(profile.full_name ?? '')
   const [bio, setBio] = useState(profile.bio ?? '')
+  const [links, setLinks] = useState<LinkInputs>(() => toInputs(profile))
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
   const [isBusy, setIsBusy] = useState(false)
@@ -37,10 +54,11 @@ function ProfileForm({ user, profile, refreshProfile }: ProfileFormProps) {
     if (saveError) {
       logger.error('Failed to save profile:', saveError.message)
       setError("That didn't save. Check your connection and try again.")
-      return
+      return false
     }
     await refreshProfile()
     setStatus(done)
+    return true
   }
 
   const handlePhoto = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -60,19 +78,32 @@ function ProfileForm({ user, profile, refreshProfile }: ProfileFormProps) {
     }
   }
 
-  const isChanged = name.trim() !== (profile.full_name ?? '') || bio.trim() !== (profile.bio ?? '')
+  const storedLinks = toInputs(profile)
+  const changedLinks = LINK_FIELDS.filter(field => links[field].trim() !== storedLinks[field])
+  const isChanged =
+    name.trim() !== (profile.full_name ?? '') || bio.trim() !== (profile.bio ?? '') || changedLinks.length > 0
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault()
+    const changes: Partial<LinkValues> = {}
+    for (const field of changedLinks) {
+      const result = parseLink(field, links[field])
+      if ('problem' in result) {
+        setStatus('')
+        return setError(result.problem)
+      }
+      changes[field] = result.value
+    }
+    const isSaved = await saveFields(
+      { full_name: name.trim() || null, bio: bio.trim() || null, ...changes },
+      'Saved. Your page shows it within a minute.'
+    )
+    // Show what was kept, which may be tidier than what was pasted
+    if (isSaved) setLinks(toInputs({ ...profile, ...changes }))
+  }
 
   return (
-    <form
-      className={styles.profile}
-      onSubmit={event => {
-        event.preventDefault()
-        saveFields(
-          { full_name: name.trim() || null, bio: bio.trim() || null },
-          'Saved. Your page shows it within a minute.'
-        )
-      }}
-    >
+    <form className={styles.profile} onSubmit={handleSubmit}>
       <div className={styles.photoRow}>
         <UserAvatar profileImageUrl={profile.profile_image} email={user.email || ''} size="large" />
         <label className={styles.photoButton}>
@@ -108,6 +139,11 @@ function ProfileForm({ user, profile, refreshProfile }: ProfileFormProps) {
         <small>{BIO_LIMIT - bio.length} characters left</small>
       </label>
 
+      <LinkFields
+        values={links}
+        onChange={(field, value) => setLinks(current => ({ ...current, [field]: value }))}
+      />
+
       {error && <p role="alert" className={styles.error}>{error}</p>}
       <p role="status" className={styles.hint}>{isBusy ? 'Saving…' : status}</p>
       <button className={styles.primary} disabled={isBusy || !isChanged}>Save profile</button>
@@ -116,7 +152,7 @@ function ProfileForm({ user, profile, refreshProfile }: ProfileFormProps) {
 }
 
 /**
- * Name, bio and photo: the parts of a profile readers see on your page. The
+ * Name, bio, photo and links: the parts of a profile readers see on your page. The
  * form waits for the profile, as starting empty would let a save erase it.
  */
 export default function ProfileEditor() {

@@ -11,6 +11,9 @@ export interface UserProfile {
   bio?: string | null
   location?: string | null
   website?: string | null
+  instagram?: string | null
+  tiktok?: string | null
+  youtube?: string | null
   profile_image?: string | null
   preferences?: any // JSONB field for user preferences
   created_at: string
@@ -48,7 +51,7 @@ export function useAuth(): AuthData {
 
       const { data: profileData, error: profileError } = await supabase
         .from('users')
-        .select('id, username, full_name, bio, location, website, profile_image, preferences, created_at, updated_at')
+        .select('id, username, full_name, bio, location, website, instagram, tiktok, youtube, profile_image, preferences, created_at, updated_at')
         .eq('id', currentUser.id)
         .single()
 

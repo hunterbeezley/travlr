@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: CreatorPageProps): Promise<Me
 export default async function CreatorPage({ params }: CreatorPageProps) {
   const creator = await loadCreator(params)
   if (!creator) notFound()
-  const { name, bio, avatarUrl, stories } = creator
+  const { name, bio, avatarUrl, links, stories } = creator
 
   return (
     <>
@@ -55,6 +55,15 @@ export default async function CreatorPage({ params }: CreatorPageProps) {
           {avatarUrl && <Image src={avatarUrl} alt="" width={88} height={88} preload />}
           <h1>{name}</h1>
           {bio && <p>{bio}</p>}
+          {links.length > 0 && (
+            <ul className={styles.creatorLinks} aria-label={`${name} elsewhere`}>
+              {links.map(link => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener ugc">{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className={styles.creatorActions}>
             {creator.id && <FollowButton userId={creator.id} name={name} />}
             <ShareButton title={`Stories by ${name}`} path={getCreatorPath(creator.username)} />
