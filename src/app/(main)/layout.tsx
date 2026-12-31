@@ -6,6 +6,7 @@ import "./globals.css";
 import ConsentBanner from "@/components/ConsentBanner";
 import PWARegister from "@/components/PWARegister";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
+import VisitCounter from "@/components/VisitCounter";
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
@@ -92,6 +93,7 @@ export default function RootLayout({
         {children}
         <ConsentBanner />
         <PWAInstallPrompt />
+        <VisitCounter />
       </body>
     </html>
   );

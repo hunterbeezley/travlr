@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { getChapterAnchor, getMapsUrl } from '@/lib/stories/links'
 import type { StoryChapter as Chapter } from '@/lib/stories/types'
+import MapsLink from './MapsLink'
 import styles from './Story.module.css'
 
 interface StoryChapterProps {
@@ -56,9 +57,7 @@ export default function StoryChapter({ chapter, number, city }: StoryChapterProp
         </dl>
       )}
       {mapsUrl && (
-        <a className={styles.button} href={mapsUrl} target="_blank" rel="noopener noreferrer">
-          Open in Google Maps
-        </a>
+        <MapsLink className={styles.button} href={mapsUrl}>Open in Google Maps</MapsLink>
       )}
     </article>
   )

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import ConsentBanner from '@/components/ConsentBanner'
 import PWARegister from '@/components/PWARegister'
+import VisitCounter from '@/components/VisitCounter'
 import { SITE_URL } from '@/lib/siteUrl'
 import { fontVariables } from '@/styles/fonts'
 import '@/styles/theme.css'
@@ -39,6 +40,7 @@ export default function StoryLayout({ children }: { children: React.ReactNode })
         <PWARegister />
         {children}
         <ConsentBanner />
+        <VisitCounter />
       </body>
     </html>
   )
