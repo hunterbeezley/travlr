@@ -43,6 +43,9 @@ export interface Story {
   intro: string
   city: string
   cover: StoryImage | null
+  /** Missing on the sample story and previews */
+  publishedAt?: string
+  updatedAt?: string
   author: StoryAuthor
   chapters: StoryChapter[]
   /** Set only on the sample story */
