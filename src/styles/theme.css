@@ -62,6 +62,23 @@
   color: var(--ink);
 }
 
+/* The installed app runs under the phone's status bar. Every page starts
+   below it, and nothing shows behind the clock while scrolling. */
+body {
+  padding-top: env(safe-area-inset-top);
+}
+
+body::before {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1100;
+  height: env(safe-area-inset-top);
+  background: var(--bg);
+  content: '';
+}
+
 html {
   caret-color: var(--blue);
   accent-color: var(--blue);

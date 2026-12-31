@@ -1,8 +1,8 @@
-/* The body already leaves room for the tab bar on phones */
+/* The body already leaves room for the status bar and tab bar on phones */
 .page {
   display: flex;
   flex-direction: column;
-  height: calc(100svh - var(--tabs-h, 0px));
+  height: calc(100svh - env(safe-area-inset-top) - var(--tabs-h, 0px));
 }
 
 .map {

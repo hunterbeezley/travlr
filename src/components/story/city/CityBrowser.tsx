@@ -4,6 +4,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { searchCity, type CityStory } from '@/lib/stories/search'
+import FollowedStories from './FollowedStories'
 import SearchResults from './SearchResults'
 import StoryTile from './StoryTile'
 import styles from './City.module.css'
@@ -14,6 +15,8 @@ const ADDRESS_DELAY_MS = 400
 interface CityBrowserProps {
   stories: CityStory[]
   city: string
+  /** Adds a section for the people you follow */
+  isHome?: boolean
 }
 
 export function CityStories({ stories }: { stories: CityStory[] }) {
@@ -36,7 +39,7 @@ export function CityStories({ stories }: { stories: CityStory[] }) {
   )
 }
 
-export default function CityBrowser({ stories, city }: CityBrowserProps) {
+export default function CityBrowser({ stories, city, isHome = false }: CityBrowserProps) {
   const [query, setQuery] = useState(useSearchParams().get('q') ?? '')
   const deferredQuery = useDeferredValue(query.trim())
   const results = useMemo(() => searchCity(stories, deferredQuery), [stories, deferredQuery])
@@ -74,7 +77,10 @@ export default function CityBrowser({ stories, city }: CityBrowserProps) {
       {deferredQuery ? (
         <SearchResults query={deferredQuery} results={results} onClear={() => setQuery('')} />
       ) : (
-        <CityStories stories={stories} />
+        <>
+          {isHome && <FollowedStories />}
+          <CityStories stories={stories} />
+        </>
       )}
     </>
   )

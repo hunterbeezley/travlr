@@ -37,17 +37,7 @@
       "count": 3
     }
   },
-  "src/components/NotificationBadge.tsx": {
-    "react/no-unescaped-entities": {
-      "count": 1
-    }
-  },
   "src/components/PWAInstallPrompt.tsx": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "src/components/Profile/UserBadges.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
     }

@@ -1,195 +1,83 @@
-// Travlr Service Worker
-// Version 1.0.0
+// Shows pages you've already opened, or the offline page, when there's no
+// connection. While online, pages always come from the network.
 
-const CACHE_NAME = 'travlr-cache-v1';
-const RUNTIME_CACHE = 'travlr-runtime-v1';
+const VERSION = 'v2';
+const OFFLINE_CACHE = `travlr-offline-${VERSION}`;
+const PAGE_CACHE = `travlr-pages-${VERSION}`;
+const FILE_CACHE = `travlr-files-${VERSION}`;
+const CACHES = [OFFLINE_CACHE, PAGE_CACHE, FILE_CACHE];
 
-// Assets to cache on install
-const PRECACHE_ASSETS = [
-  '/',
-  '/map',
-  '/explore',
-  '/search',
-  '/profile',
-  '/offline',
-  '/manifest.json'
-];
+const OFFLINE_PAGE = '/offline';
+const MAX_PAGES = 30;
+const MAX_FILES = 200;
 
-// Install event - precache assets
+// The offline page is no use without its own styles and scripts, whose names
+// change with every build, so they're read from the page itself
+async function cacheOfflinePage() {
+  const response = await fetch(OFFLINE_PAGE, { cache: 'reload' });
+  if (!response.ok) throw new Error(`Offline page returned ${response.status}`);
+
+  const html = await response.clone().text();
+  const files = new Set(html.match(/\/_next\/static\/[^"'\\\s<>]+\.(?:js|css)[^"'\\\s<>]*/g));
+  const cache = await caches.open(OFFLINE_CACHE);
+  await cache.put(OFFLINE_PAGE, response);
+  // One missing file shouldn't stop the rest from working offline
+  await Promise.allSettled([...files].map((file) => cache.add(file)));
+}
+
+async function store(cacheName, request, response, limit) {
+  const cache = await caches.open(cacheName);
+  await cache.put(request, response);
+  const keys = await cache.keys();
+  await Promise.all(keys.slice(0, Math.max(0, keys.length - limit)).map((key) => cache.delete(key)));
+}
+
+async function getPage(event) {
+  try {
+    const response = await fetch(event.request);
+    if (response.ok) {
+      event.waitUntil(store(PAGE_CACHE, event.request, response.clone(), MAX_PAGES));
+    }
+    return response;
+  } catch {
+    return (await caches.match(event.request)) || (await caches.match(OFFLINE_PAGE)) || Response.error();
+  }
+}
+
+async function getFile(event) {
+  const cached = await caches.match(event.request);
+  if (cached) return cached;
+  const response = await fetch(event.request);
+  if (response.ok) {
+    event.waitUntil(store(FILE_CACHE, event.request, response.clone(), MAX_FILES));
+  }
+  return response;
+}
+
 self.addEventListener('install', (event) => {
-  console.log('[ServiceWorker] Install');
-
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => {
-        console.log('[ServiceWorker] Precaching assets');
-        return cache.addAll(PRECACHE_ASSETS);
-      })
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(cacheOfflinePage().then(() => self.skipWaiting()));
 });
 
-// Activate event - clean up old caches
 self.addEventListener('activate', (event) => {
-  console.log('[ServiceWorker] Activate');
-
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames
-          .filter((cacheName) => {
-            return cacheName !== CACHE_NAME && cacheName !== RUNTIME_CACHE;
-          })
-          .map((cacheName) => {
-            console.log('[ServiceWorker] Deleting old cache:', cacheName);
-            return caches.delete(cacheName);
-          })
-      );
-    }).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((names) => Promise.all(names.filter((name) => !CACHES.includes(name)).map((name) => caches.delete(name))))
+      .then(() => self.clients.claim())
   );
 });
 
-// Fetch event - network first, falling back to cache
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // Skip cross-origin requests
-  if (url.origin !== location.origin) {
-    return;
-  }
-
-  // Skip non-GET requests
-  if (request.method !== 'GET') {
-    return;
-  }
-
-  // API requests - network only
-  if (url.pathname.startsWith('/api/')) {
-    event.respondWith(fetch(request));
-    return;
-  }
-
-  // Supabase requests - network only
-  if (url.hostname.includes('supabase')) {
-    event.respondWith(fetch(request));
-    return;
-  }
-
-  // For navigation requests, use network-first strategy
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          // Cache successful navigation responses
-          const responseClone = response.clone();
-          caches.open(RUNTIME_CACHE).then((cache) => {
-            cache.put(request, responseClone);
-          });
-          return response;
-        })
-        .catch(() => {
-          // If offline, try cache, then offline page
-          return caches.match(request).then((cachedResponse) => {
-            return cachedResponse || caches.match('/offline');
-          });
-        })
-    );
-    return;
+    event.respondWith(getPage(event));
+  } else if (url.pathname.startsWith('/_next/static/')) {
+    // Safe to keep: a changed file gets a new name
+    event.respondWith(getFile(event));
   }
-
-  // For other requests (images, styles, scripts), use cache-first strategy
-  event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(request).then((response) => {
-        // Cache successful responses
-        if (response.status === 200) {
-          const responseClone = response.clone();
-          caches.open(RUNTIME_CACHE).then((cache) => {
-            cache.put(request, responseClone);
-          });
-        }
-        return response;
-      });
-    })
-  );
-});
-
-// Background sync for offline actions
-self.addEventListener('sync', (event) => {
-  console.log('[ServiceWorker] Background sync:', event.tag);
-
-  if (event.tag === 'sync-pins') {
-    event.waitUntil(syncPins());
-  }
-});
-
-// Push notifications (future feature)
-self.addEventListener('push', (event) => {
-  console.log('[ServiceWorker] Push notification received');
-
-  const options = {
-    body: event.data ? event.data.text() : 'New activity on Travlr',
-    icon: '/icons/icon-192.png',
-    badge: '/icons/icon-72.png',
-    vibrate: [200, 100, 200],
-    tag: 'travlr-notification',
-    actions: [
-      {
-        action: 'view',
-        title: 'View'
-      },
-      {
-        action: 'close',
-        title: 'Close'
-      }
-    ]
-  };
-
-  event.waitUntil(
-    self.registration.showNotification('Travlr', options)
-  );
-});
-
-// Notification click handler
-self.addEventListener('notificationclick', (event) => {
-  console.log('[ServiceWorker] Notification click:', event.action);
-
-  event.notification.close();
-
-  if (event.action === 'view') {
-    event.waitUntil(
-      clients.openWindow('/')
-    );
-  }
-});
-
-// Helper function for background sync
-async function syncPins() {
-  // TODO: Implement offline pin sync logic
-  console.log('[ServiceWorker] Syncing offline pins...');
-  return Promise.resolve();
-}
-
-// Message handler for communication with client
-self.addEventListener('message', (event) => {
-  console.log('[ServiceWorker] Message received:', event.data);
-
-  if (event.data.action === 'skipWaiting') {
-    self.skipWaiting();
-  }
-
-  if (event.data.action === 'clearCache') {
-    event.waitUntil(
-      caches.keys().then((cacheNames) => {
-        return Promise.all(
-          cacheNames.map((cacheName) => caches.delete(cacheName))
-        );
-      })
-    );
-  }
+  // Everything else, including the data Next.js loads for links, goes
+  // straight to the network so it's never out of date
 });

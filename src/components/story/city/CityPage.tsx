@@ -27,7 +27,7 @@ export default async function CityPage({ isHome = false }: CityPageProps) {
         </header>
         {/* The search comes from the address, which only the browser knows */}
         <Suspense fallback={<CityStories stories={stories} />}>
-          <CityBrowser stories={stories} city={LAUNCH_CITY.name} />
+          <CityBrowser stories={stories} city={LAUNCH_CITY.name} isHome={isHome} />
         </Suspense>
       </main>
     </>
