@@ -8,9 +8,11 @@ interface StoryChapterProps {
   chapter: Chapter
   number: number
   city: string
+  /** Left out in the editor's preview */
+  storyId?: string
 }
 
-export default function StoryChapter({ chapter, number, city }: StoryChapterProps) {
+export default function StoryChapter({ chapter, number, city, storyId }: StoryChapterProps) {
   const mapsUrl = getMapsUrl(chapter, city)
   const facts = [
     { label: 'What to get', value: chapter.whatToGet },
@@ -57,7 +59,7 @@ export default function StoryChapter({ chapter, number, city }: StoryChapterProp
         </dl>
       )}
       {mapsUrl && (
-        <MapsLink className={styles.button} href={mapsUrl}>Open in Google Maps</MapsLink>
+        <MapsLink className={styles.button} href={mapsUrl} storyId={storyId}>Open in Google Maps</MapsLink>
       )}
     </article>
   )

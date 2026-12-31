@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, type RefObject } from 'react'
-import { countAction } from '@/lib/analytics'
+import { countAction, type ShareMethod } from '@/lib/analytics'
+import { countStoryAction } from '@/lib/stories/countStory'
 import SharePicture from './SharePicture'
 import styles from './Share.module.css'
 
@@ -10,17 +11,23 @@ interface ShareDialogProps {
   isOpen: boolean
   title: string
   path: string
+  storyId?: string
   onClose: () => void
 }
 
-export default function ShareDialog({ dialogRef, isOpen, title, path, onClose }: ShareDialogProps) {
+export default function ShareDialog({ dialogRef, isOpen, title, path, storyId, onClose }: ShareDialogProps) {
   const [message, setMessage] = useState('')
+
+  const handleShared = (method: ShareMethod) => {
+    countAction('Shared', { method })
+    if (storyId) void countStoryAction(storyId, 'share')
+  }
 
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(`${window.location.origin}${path}`)
       setMessage('Link copied')
-      countAction('Shared', { method: 'copy' })
+      handleShared('copy')
     } catch {
       setMessage('Copy the link from your address bar instead')
     }
@@ -29,7 +36,7 @@ export default function ShareDialog({ dialogRef, isOpen, title, path, onClose }:
   const sendLink = async () => {
     try {
       await navigator.share({ title, url: `${window.location.origin}${path}` })
-      countAction('Shared', { method: 'link' })
+      handleShared('link')
     } catch (error) {
       // Closing the share sheet is not a failure
       if (error instanceof DOMException && error.name === 'AbortError') return
@@ -69,7 +76,7 @@ export default function ShareDialog({ dialogRef, isOpen, title, path, onClose }:
             <button type="button" className={styles.secondary} onClick={copyLink}>Copy link</button>
             <span role="status">{message}</span>
           </div>
-          <SharePicture path={path} />
+          <SharePicture path={path} onShared={() => handleShared('picture')} />
         </div>
       )}
     </dialog>

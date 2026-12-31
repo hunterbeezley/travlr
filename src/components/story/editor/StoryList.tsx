@@ -7,6 +7,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { LIMITS } from '@/lib/stories/draft'
 import { createStory, listStories, type StorySummary } from '@/lib/stories/editorApi'
 import StoryNav from '../StoryNav'
+import StoryCounts from './StoryCounts'
 import SignInPrompt from './SignInPrompt'
 import styles from './Editor.module.css'
 
@@ -75,6 +76,7 @@ export default function StoryList() {
             ))}
           </ul>
         )}
+        {stories && <StoryCounts stories={stories} />}
       </main>
     </>
   )

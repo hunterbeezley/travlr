@@ -58,7 +58,11 @@ export default function StoryCover({ story, isPreview = false }: StoryCoverProps
             >
               {!story.sample && <SaveButton storyId={story.id} title={story.title} />}
             </OwnerSwitch>
-            <ShareButton title={story.title} path={getStoryPath(author.username, story.slug)} />
+            <ShareButton
+              title={story.title}
+              path={getStoryPath(author.username, story.slug)}
+              storyId={story.sample ? undefined : story.id}
+            />
             {cityPath && <Link href={cityPath}>More {story.city} stories</Link>}
           </div>
         )}
