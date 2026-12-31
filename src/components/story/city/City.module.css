@@ -56,7 +56,7 @@
 /* Stays in reach while scrolling a long list */
 .search {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top);
   z-index: 5;
   margin-inline: calc(var(--gutter) * -1);
   padding: 10px var(--gutter);
